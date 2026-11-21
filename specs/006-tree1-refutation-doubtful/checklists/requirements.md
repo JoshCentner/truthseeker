@@ -15,10 +15,13 @@
 
 ## Requirement Completeness
 
-- [x] No [NEEDS CLARIFICATION] markers remain — the three raised on 2026-09-17 (strong silence,
-      `failed` on the existing adversarial status, counter-steelman inputs) were answered
-      2026-09-18 and are recorded in the spec's Clarifications section.
-- [x] Requirements are testable and unambiguous 
+- [x] No [NEEDS CLARIFICATION] markers remain — three raised 2026-09-17 (strong silence, `failed`
+      on the existing adversarial status, counter-steelman inputs) answered 2026-09-18; four more
+      surfaced and answered across 2026-09-19, 10-04 and 10-23 (Doubtful's two axes, what may set
+      `failed`, what makes a cluster decisive, migration provenance). All recorded in the spec's
+      Clarifications section.
+- [x] Requirements are testable and unambiguous — 44 numbered requirements; every band path names
+      the protocol clause it implements
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
 - [x] All acceptance scenarios are defined
@@ -39,3 +42,8 @@
 - This is a methodology change. The spec quotes the protocol clauses it implements verbatim so the
   eventual engine diff can be reviewed against the text, per the constitution's Development
   Workflow.
+- Clarification grew the feature's scope beyond its four original rulings: Doubtful gained a
+  mandatory qualifier (FR-011a), the engine's band ordering is corrected (FR-038), `failed` gained
+  an evidentiary constraint (FR-020a/b), and records gain `originalSchemaVersion` (FR-003a). Each
+  shares this feature's single schema bump rather than forcing a later one. Scope is larger than
+  TASKS.md F-16 describes; F-16 should be updated to match before planning.

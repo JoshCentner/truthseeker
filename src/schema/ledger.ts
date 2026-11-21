@@ -31,7 +31,40 @@ export type ContaminationChannel = 'data' | 'method' | 'institution' | 'motive';
 
 export type DiagnosticMark = 'consistent' | 'inconsistent' | 'not_applicable';
 
-export type AdversarialStatus = 'survived' | 'untested';
+/**
+ * The outcome of the steelman AGAINST the claim, applied to the claim-supporting
+ * lead evidence. Protocol Step 7's three outputs.
+ *
+ * `failed` MAY be set only on a cited, retrievable record of a real-world serious
+ * attempt in which the lead evidence did not hold up — a failed replication, an
+ * adverse regulatory or court finding, a published adversarial review. That record
+ * must itself be an origin in the same ledger. A model's own reasoning may NEVER
+ * set it, however decisive the weakness it finds: Principle II says training memory
+ * "MAY generate hypotheses and rival explanations; it MUST NOT serve as evidence."
+ * A weakness with no citation behind it is `untested` plus a trace finding.
+ *
+ * The engine cannot enforce that constraint — it cannot tell which origin is the
+ * attempt — so it lives in the pipeline (`src-pipeline/adversarial.ts`) and as this
+ * precondition. 006's FR-020a/FR-020b.
+ */
+export type AdversarialStatus = 'survived' | 'failed' | 'untested';
+
+/**
+ * The outcome of the counter-steelman — the strongest case FOR the claim against
+ * the contrary evidence. The mirror of `AdversarialStatus`, and deliberately a
+ * distinct type despite identical members: the two describe different findings
+ * about different evidence, and a future divergence should not require splitting a
+ * shared type under pressure.
+ *
+ * Consumed only by Tree 1's Refuted and Doubtful paths (FR-018). It can never
+ * raise a band.
+ *
+ * `survived` is what permits Refuted from counter-evidence; `failed` and `untested`
+ * both cap at Doubtful. The asymmetry is deliberate: refuting a claim is the most
+ * consequential output the protocol produces, and contrary evidence that has not
+ * been attacked has not earned it.
+ */
+export type CounterAdversarialStatus = 'survived' | 'failed' | 'untested';
 
 export type ClaimType = 'simple_factual' | 'causal' | 'predictive' | 'complex_system';
 
@@ -45,7 +78,35 @@ export type Band =
   | 'unresolvable'
   | 'unfalsifiable';
 
-export type Qualifier = 'insufficient_evidence' | 'conflicting_evidence';
+/**
+ * Mandatory on Contested and, from engine 0.3.0, on Doubtful too.
+ *
+ * The Doubtful qualifiers exist because the bands mix two axes: an evidential one
+ * (what the surviving evidence says) and a burden one (whether anything survives in
+ * the claim's favour at all). A claim with no surviving support AND surviving
+ * contrary evidence sits on both, and naming only one band throws away a fact the
+ * reader needs. Carrying the burden state as a qualifier keeps the band itself on
+ * the evidential axis — the same thing Contested's qualifiers already do.
+ *
+ * Precedence where more than one applies: burden, then weight, then silence. See
+ * `src/trees/tree1-simple-factual.ts`.
+ */
+export type Qualifier =
+  | 'insufficient_evidence'
+  | 'conflicting_evidence'
+  | 'doubtful_no_surviving_support'
+  | 'doubtful_outweighed'
+  | 'doubtful_strong_silence';
+
+/** The three Doubtful qualifiers, for the verdict-assembly invariant (FR-011a). */
+export const DOUBTFUL_QUALIFIERS: readonly Qualifier[] = [
+  'doubtful_no_surviving_support',
+  'doubtful_outweighed',
+  'doubtful_strong_silence',
+];
+
+/** The two Contested qualifiers, for the same invariant. */
+export const CONTESTED_QUALIFIERS: readonly Qualifier[] = ['insufficient_evidence', 'conflicting_evidence'];
 
 export type TreeId =
   | 'tree1_simple_factual'
@@ -172,6 +233,16 @@ export interface LedgerInput {
   rivals: Rival[];
   diagnosticityEntries: DiagnosticityEntry[];
   adversarialStatus: AdversarialStatus;
+  /**
+   * The counter-steelman's outcome. Required, never optional: a ledger that omits
+   * it is refused by name rather than defaulted, because a default of 'untested'
+   * would silently compute a band from a field nobody populated (FR-004). The
+   * migration supplies the value for records written before the field existed; the
+   * reader never does.
+   *
+   * Placed here, immediately after its mirror, so the two read adjacently.
+   */
+  counterAdversarialStatus: CounterAdversarialStatus;
   silenceFinding: 'none' | 'weak' | 'strong';
   steelman: { performed: boolean; revisionOccurred: boolean };
   /** null unless screens.priorPlausibility === 'extraordinary' (FR-031). */

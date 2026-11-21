@@ -160,6 +160,7 @@ describe('the deterministic source gate (constitution: "no origin\'s domain is c
           diagnostics: [{ markAgainstClaim: 'inconsistent', marksAgainstRivals: {} }],
           rivals: [],
           adversarialStatus: 'untested',
+          counterAdversarialStatus: 'untested',
           steelmanPerformed: false,
           steelmanRevisionOccurred: false,
           extraordinaryClusterSurvivedAdversarialTesting: null,

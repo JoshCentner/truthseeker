@@ -1,46 +1,84 @@
 ---
-templateVersion: 0.1.0
+templateVersion: 0.2.0
 claimKind: origin
-id: <origin-id>
-retrieved: <YYYY-MM-DD>
+id: <origin-id: short kebab-case, unique within the case; file name = <id>.md>
 url: <where the origin itself was fetched, not a downstream copy>
+retrieved: <YYYY-MM-DD>
+retrievalStatus: <retrieved | could_not_retrieve>
+status: <current | retracted | corrected>
+correctedFormOf: <none | origin-id this origin is the corrected version of>
+startingGrade: <re_testable | physical_documentary | contemporaneous_record | testimony | assertion>
+reliability: <strong | mixed | unknown | poor | fabricator>
+channelData: <none | key for the underlying dataset>
+channelMethod: <none | key for the method or model>
+channelInstitution: <none | key for the producing institution>
+channelMotive: <none | key for the interest it shares with other origins>
 ---
 
 <!--
 FILL-IN RULES
-- One file per ORIGIN (where the evidence first entered the record), in origins/. Grade it once; every claim that cites it reuses the grade.
-- Only claim-INDEPENDENT facts go here. Claim-relative judgments (D3 indirectness, interested party, diagnostic marks) go in the citing claim's ledger row.
-- Everything below must be verified by fetching at evaluation time. Memory is not evidence. If you could not verify it, write "unverified" and grade accordingly.
+- One file per ORIGIN (where the evidence first entered the record), in origins/. Grade it once;
+  every claim that cites it reuses the grade.
+- Only claim-INDEPENDENT facts go here. Claim-relative judgments (interested party, D3
+  indirectness, diagnostic marks) go in the citing claim's Lines table and matrix.
+- Everything below must be verified by fetching at evaluation time. Memory is not evidence. If you
+  could not verify it, write "unverified" and grade accordingly.
+- Never write a final grade: the engine computes it from startingGrade, the fired triggers, the
+  verified upgrades, and the citing claim's interested-party and D3 entries.
+- Tables whose header row matches the template exactly are READ BY THE TOOL. Keep the header and
+  the row labels byte-for-byte; no `|` inside a cell.
+
+FIELD NOTES
+- retrievalStatus could_not_retrieve: graded as bare assertion whatever startingGrade says.
+- status retracted: the line is removed (and a load-bearing retraction refutes). status corrected:
+  this origin was superseded; cite the corrected one (whose correctedFormOf names this id). The
+  tool refuses a claim that cites a corrected origin.
+- startingGrade re_testable and physical_documentary are one engine grade (the top of the scale);
+  write the one that is true, so a reader sees which.
+- Channel keys: two origins sharing ANY non-none key fall into one cluster (protocol Step 4). Use
+  the same key for the same dataset, method, institution or motive across the whole case, e.g.
+  channelData: credit-suisse-gwr. One key per channel; if an origin rests on two datasets, key the
+  one that carries the claim and say so under Provenance.
 -->
 
 ## Provenance
 
 **What it is:** <study / filing / dataset / recording / person's account / ...>
 **Chain** (downstream source -> ... -> origin): <...>
-**Status:** <retrievable | not retrievable (=> bare assertion) | retracted (=> zero, line removed) | corrected | mutated downstream>
+**Status:** <retrievable | not retrievable (=> bare assertion) | retracted | corrected | mutated downstream>
 **If mutated:** origin says "<...>", circulating version says "<...>". Band the origin version only.
 
 ## Warrant
 
-**Starting grade:** <retestable | physical_or_documentary | contemporaneous_record | testimony | assertion>
+**Why this starting grade:** <...>
 **Dead-end derivative?** <no | yes -> graded as testimony (own work) / assertion (others' untraceable work)>
 
-| Trigger | Safeguard missing? | Named mechanism by which it could produce the result if the claim were false | Fired? |
-|---|---|---|---|
-| D1a comparison / control | | | |
-| D1b blinded / automated / independent measurement | | | |
-| D1c selection method stated and non-arbitrary (cannot determine = no) | | | |
-| D1d outcomes specified before results (cannot determine = no) | | | |
-| D2 imprecision as precision | | | |
-| D4 internal inconsistency | | | |
+### Downgrade triggers
 
-(D3 indirectness is claim-relative: record it in the citing claim.)
+| Trigger | Fired | Mechanism |
+|---|---|---|
+| D1a comparison or control | <yes / no / n/a> | <the named mechanism by which the missing safeguard could produce the result if the claim were false; required when yes> |
+| D1b blinded, automated or independent measurement | | |
+| D1c selection method stated and non-arbitrary | | |
+| D1d outcomes specified before results | | |
+| D2 imprecision presented as precision | | |
+| D4 internal inconsistency | | |
 
-**Upgrades verified** (independent replication, pre-registration; cannot go above physical_or_documentary): <none | what and where verified>
-**Final grade:** <starting grade, minus fired triggers, plus verified upgrades>
+For D1c and D1d, "cannot determine" counts as missing. A trigger fires only with a named mechanism.
+D3 indirectness is claim-relative: record it in the citing claim.
+
+### Upgrades
+
+| Upgrade | Verified | Where verified |
+|---|---|---|
+| independent replication | <yes / no> | <what and where; required when yes> |
+| pre-registration | <yes / no> | <what and where; required when yes> |
+
+Upgrades cannot lift a line above physical_documentary.
 
 ## Source reliability
 
-**Grade:** <strong | mixed | unknown | poor | fabricator>
+Record the grade in `reliability`.
+
 **Basis** (verified lookups only; domain-relevant where possible): <...>
 **Intent evidence if fabricator:** <...>

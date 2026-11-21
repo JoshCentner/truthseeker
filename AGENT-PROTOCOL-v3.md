@@ -100,6 +100,16 @@ A "serious attempt" requires competence to test, access to the relevant evidence
 
 Construct the strongest available case against the claim: best rival, strongest contrary evidence, sharpest attack on the load-bearing cluster. Full strength, in the main output, not an appendix. If writing it changes your assessment, return to the relevant step, re-run, and say so in the trace.
 
+## Counter-steelman (mandatory wherever contrary evidence exists)
+
+The mirror of the Steelman, and required for the same reason. Construct the strongest available case FOR the claim against the contrary evidence: the best innocent explanation of the opposing lines, the sharpest attack on the strongest opposing cluster, the most plausible account under which that evidence is consistent with the claim being true. Full strength, in the main output, not an appendix.
+
+Then report whether the contrary evidence withstood it. Output one of: **Survived** (the contrary evidence held up against the best case for the claim - who, when, what happened) / **Failed** (the contrary evidence did not hold up; it cannot carry a refutation) / **Untested** (no test was possible, or none was run - caps contrary evidence at Doubtful, because Refuted requires contrary evidence that survived this step).
+
+The Steelman alone tests only the evidence FOR the claim. Without this step the mirror rule is not honoured on the refutation path: a claim could be called false on contrary evidence that was never itself attacked, which is exactly the double standard the mirror rule exists to prevent. Refuting a claim is the most consequential output this protocol produces and it is held to the same standard as establishing one.
+
+Like every other step, this one may not treat your own reasoning as evidence. A weakness you reason your way to, with no retrievable record behind it, is a hypothesis: report it, and report the outcome as Untested.
+
 ## Bands (fixed meanings, all trees)
 
 - **Established**: a reasonable person should treat this as true and act on it without reservation.
@@ -108,8 +118,12 @@ Construct the strongest available case against the claim: best rival, strongest 
   - *Contested - conflicting evidence*: diagnostic evidence of comparable grade and cluster count on both sides.
   - *Contested - insufficient evidence*: surviving evidence is too thin, too low-grade, or entirely non-diagnostic to separate the claim from its rivals.
   Contested is an evidential finding only. Public controversy, political salience, and opinion volume are not evidence and can never produce Contested on their own; a claim whose diagnostic evidence decisively favours one side is banded on that evidence regardless of social dispute.
-- **Doubtful**: more likely false than not on the evidence that exists.
-- **Unsupported**: nothing survives the pipeline at any weight. Zero decision weight; do not repeat as fact. Not Refuted: Refuted is a falsity finding on evidence, Unsupported is a burden finding. Produce evidence and the claim re-enters.
+- **Doubtful**: more likely false than not on the evidence that exists. Mandatory qualifier, one of:
+  - *Doubtful - no surviving support*: nothing that survives scrutiny supports the claim, and surviving evidence points against it. Both facts are reported; neither replaces the other.
+  - *Doubtful - outweighed*: support survives, but contrary diagnostic evidence outweighs it on grade or cluster count.
+  - *Doubtful - strong silence*: an unexplained strong silence finding holds the band down, with support otherwise intact.
+  Where more than one applies, report the first in this list: burden before weight before silence. The capping conditions still record every clause that applied.
+- **Unsupported**: nothing survives the pipeline at any weight, on EITHER side - neither supporting nor contrary. Zero decision weight; do not repeat as fact. Not Refuted: Refuted is a falsity finding on evidence, Unsupported is a burden finding. Not Doubtful: a claim with no surviving support but surviving contrary evidence is Doubtful - no surviving support, because something did survive and it points against the claim. Produce evidence and the claim re-enters.
 - **Refuted**: affirmatively shown false, or load-bearing evidence collapsed (retraction, fabrication, decisive contrary evidence).
 - Non-band verdicts: **Unfalsifiable** (structure, not truth); **Unresolvable** (irreducibly complex-domain; a band would overclaim - state why, what would change it, and any banded sub-claims).
 
@@ -126,7 +140,7 @@ Bands are conduct-guiding categories, never presented with percentage equivalent
 - Contested - insufficient: a single post-dispute testimony cluster as sole support; or all surviving evidence non-diagnostic; or an unrebutted comparable rival with thin evidence on both sides.
 - Doubtful: contrary diagnostic evidence outweighs support on grade or count; or an unexplained strong silence finding.
 - Unsupported: nothing survives at any weight.
-- Refuted: load-bearing origin retracted or fabricated; decisive contrary physical/re-testable cluster; or adversarial Failed on the load-bearing evidence.
+- Refuted: load-bearing origin retracted or fabricated; decisive contrary physical/re-testable cluster that SURVIVED the counter-steelman; or adversarial Failed on the load-bearing evidence. A contrary cluster is "decisive" when its grade is at least the supporting side's best grade and its cluster count is not below the supporting side's - equal grade and equal count on both sides is Contested - conflicting, not Refuted. Contrary evidence that is decisive but whose counter-steelman is Untested or Failed caps at Doubtful; it never refutes.
 
 **Tree 2 - Causal** (prerequisite: the underlying factual claims must reach Probable+ on Tree 1, else the causal claim inherits the lower band and stops)
 Bradford Hill criteria grouped by role: **Necessary** - temporality (failure disqualifies everything above Doubtful). **Discriminating** (actively separate causation from confounding): experimental evidence; dose-response; strength of association. **Supportive** (equally consistent with a confounder; corroborate but cannot carry): consistency; mechanistic plausibility; coherence; analogy. Confounding is always a live rival in this tree.
@@ -167,10 +181,20 @@ Assess: verifiable calibration record on this class of prediction; base rates in
 5. Cluster count and dependence map.
 6. Completeness findings: contrary evidence found; silence gaps and their strength.
 7. Diagnosticity matrix; rivals with rebuttal status; non-diagnostic lines excluded.
-8. Adversarial history: Survived / Failed / Untested, with specifics.
-9. The steelman, full strength.
+8. Adversarial history: Survived / Failed / Untested, with specifics. Where Failed, the cited record of the serious attempt, as a retrieved origin.
+9. The steelman, full strength; and where contrary evidence exists, the counter-steelman at full strength with its outcome.
 10. The band with its mandatory qualifier where applicable, the tree used, conditions met, and the specific conditions that capped it.
 11. What evidence would most efficiently change this verdict.
 12. Scope and non-inference statement: exactly what was banded; the adjacent claims a reader is most likely to conflate with it; a statement that each is unevaluated here (or its separate band if evaluated). Verdicts do not transfer sideways.
 
 Begin by asking the user for the claim to evaluate (and any sources they want considered), unless they have already provided it.
+
+---
+
+## Amendment history
+
+**2026-10-23 - counter-steelman, Tree 1 refutation bar, mandatory Doubtful qualifier.** Added the Counter-steelman step; amended Tree 1's Refuted clause to require it and to define "decisive"; gave Doubtful a mandatory qualifier in the Bands section; and narrowed Unsupported to require that nothing survives on either side.
+
+Authorised by the methodology review of engine 0.2.0 recorded in `PROJECT-TRACKER.md` (Resolved, 2026-09-17) and specified as feature `specs/006-tree1-refutation-doubtful/`. The review found that engine 0.2.0 had implemented a refutation bar with no source in this document - two opposing clusters at contemporaneous-record, mirroring Established's own floors - while the Refuted clause here asks for one decisive physical/re-testable cluster, and that nothing in this protocol ever tested the contrary evidence. Three of the four changes above bring the protocol's own wording up to what it already implied; the Counter-steelman is the one genuinely new rule, and it exists because the mirror rule was not being honoured on the refutation path.
+
+Protocol changes are methodology changes. Every clause above is reproduced by deterministic code and locked by a fixture; see `specs/006-tree1-refutation-doubtful/contracts/tree1-decision-table.md` for the clause-to-fixture mapping a reviewer can diff against the engine.

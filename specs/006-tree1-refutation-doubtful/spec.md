@@ -85,7 +85,15 @@ From **Steelman (mandatory, before any band)**:
 ### Session 2026-09-19
 
 - Q: When no supporting evidence survives but contrary evidence survives below the refutation bar, which band — Unsupported (burden) or Doubtful (evidential)? → A: Doubtful, carrying a mandatory qualifier that records the burden state (the pattern Contested already uses), so neither axis is lost. Unsupported is reserved for nothing surviving on either side. The engine's band ordering, which placed Doubtful above Contested, is corrected to the protocol's sequence in the same feature (FR-011a–c, FR-038).
+
+### Session 2026-10-04
+
 - Q: What may set the adversarial status to failed, the route that refutes a claim via its own lead evidence? → A: Only a cited, retrievable record of a real-world serious attempt in which the lead evidence did not hold up; the record must itself be an origin in the ledger. A model's own steelman may at most yield untested with the weakness recorded on the trace (FR-020a, FR-020b).
+
+### Session 2026-10-23
+
+- Q: What makes an opposing cluster "decisive" for the protocol's Refuted clause? → A: Arithmetic comparison of the two sides — opposing best grade at least the supporting best grade, and opposing cluster count not below the supporting count. Physical grade on both sides at equal count is Contested-conflicting, not Refuted. The counter-steelman supplies the substantive test the word implies (FR-008).
+- Q: How does a record carry that a field's value came from migration rather than from a run? → A: One field, originalSchemaVersion, written once when a record is first created and never changed. Any field introduced after that version is known to be migration-supplied, so one field serves every future migration including F-03's provenance stamps (FR-003a, FR-027).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -287,11 +295,19 @@ the step, and the engine reaches Refuted only when the human's answer is "surviv
 - **FR-003**: A migration MUST exist that brings every stored run record at the previous schema
   version to the new one by setting the new field to untested and changing nothing else. It MUST be
   idempotent and MUST report each file it changed and each it skipped.
+- **FR-003a**: Every stored run record MUST carry `originalSchemaVersion`, the schema version in
+  force when the record was first written. It MUST be set once at creation and MUST NOT be
+  changed by any later migration. Records migrated by this feature MUST have it set to the
+  version they were created under. A field introduced after a record's `originalSchemaVersion` is
+  by definition migration-supplied, which is how FR-027 decides what to label; no per-field
+  provenance map is kept.
 - **FR-004**: Reading a stored run at a schema version the reader does not support MUST fail
   naming the file, the field, and the expected version. The field MUST NOT be defaulted at read
   time.
 - **FR-005**: The migration MUST be designed so that a later field addition (the provenance stamps
-  in F-03) can reuse its mechanism without a second copy of the version-walking logic.
+  in F-03) can reuse its mechanism without a second copy of the version-walking logic, and MUST
+  NOT require a new provenance field per addition — `originalSchemaVersion` (FR-003a) covers every
+  future addition unchanged.
 
 **Tree 1 refutation (ruling a; Principle I)**
 
@@ -302,9 +318,14 @@ the step, and the engine reaches Refuted only when the human's answer is "surviv
 - **FR-007**: The engine MUST NOT reach Refuted from counter-evidence on any weaker grade,
   regardless of opposing cluster count. The 0.2.0 rule (two or more clusters at
   contemporaneous-record or better) is withdrawn.
-- **FR-008**: "Decisive" MUST mean: the opposing side's best grade is at least the supporting
-  side's best grade, and the opposing side is not outweighed on cluster count. Two physical
-  clusters, one per side, with equal count is not decisive.
+- **FR-008**: "Decisive" MUST be decided by arithmetic comparison of the two sides, with no
+  judgement step: the opposing side's best grade MUST be at least the supporting side's best
+  grade, AND the opposing side's cluster count MUST NOT be below the supporting side's. Two
+  physical clusters, one per side, at equal count is NOT decisive — that is
+  Contested-conflicting. The word "decisive" in the protocol also carries a substantive sense;
+  that sense is supplied by the counter-steelman requirement in FR-006, not by a separate
+  decisiveness mark. No new judgement field is introduced for it.
+
 - **FR-009**: A strong silence finding MUST NOT block Refuted. Silence is evidence against the
   claim; the 0.2.0 condition that required "no strong silence" for refutation is withdrawn.
 - **FR-010**: Refuted by retraction of a load-bearing origin MUST remain reachable exactly as in
@@ -422,8 +443,10 @@ the step, and the engine reaches Refuted only when the human's answer is "surviv
 
 - **FR-026**: The claim report MUST show the counter-steelman status with a plain-language rendering
   and the exact protocol term alongside, and the glossary MUST define the term.
-- **FR-027**: When the field's value was supplied by migration rather than by a run, the report
-  MUST say so.
+- **FR-027**: When a field was introduced after a record's `originalSchemaVersion` (FR-003a), the
+  report MUST label its value as supplied by migration rather than reported by a run. For the
+  counter-steelman status this means the page says the contrary evidence was never tested because
+  the step did not exist when the run was made — not that a test returned nothing.
 - **FR-028**: The stability record MUST show the Great Wall record's drift from the recorded band
   to the current-engine band as superseded, with both bands and both engine versions visible, and
   MUST NOT modify the stored record.
@@ -488,8 +511,11 @@ the step, and the engine reaches Refuted only when the human's answer is "surviv
   unchanged here except for how the opposing side's strength is judged.
 - **Decisiveness**: the relation between the two sides that, combined with a physical/re-testable
   opposing grade and a survived counter-steelman, reaches Refuted (FR-008).
-- **Stored run record**: the machine-readable record of one run; gains one field and a new schema
-  version; migrated in place.
+- **Stored run record**: the machine-readable record of one run; gains the counter-steelman status
+  and `originalSchemaVersion`, and a new schema version; migrated in place.
+- **`originalSchemaVersion`**: the schema version a record was first written under. Immutable.
+  Lets any reader tell a migration-supplied value from a run-reported one without a per-field
+  provenance map.
 - **Protocol amendment**: a dated change to the protocol document adding the counter-steelman step
   and citing this feature.
 
@@ -505,17 +531,20 @@ the step, and the engine reaches Refuted only when the human's answer is "surviv
   from their committed form.
 - **SC-003**: The 0.2.0 refutation input (two opposing clusters at contemporaneous-record, no
   physical cluster) produces Doubtful, never Refuted, under 0.3.0.
-- **SC-004**: Both committed corpus records migrate, regenerate, and display without error; a
+- **SC-004**: All three committed corpus records migrate, regenerate, and display without error; a
   second migration pass changes zero files.
-- **SC-005**: The Great Wall report shows recorded band Refuted (0.2.0) and current band Doubtful
-  (0.3.0), marked superseded, with the counter-steelman named as the capping condition — and a
-  reader unfamiliar with the project can say, from the page alone, why the claim is not marked
-  false.
+- **SC-005**: Both affected reports — the Great Wall record and the wealth-concentration record
+  (`in-2016-80-of-the-world-s-wealth-was-owned-by-020e0082`) — show recorded band Refuted
+  (0.2.0) and current band Doubtful (0.3.0), marked superseded, with the counter-steelman named
+  as the capping condition; and a reader unfamiliar with the project can say, from the page
+  alone, why the claim is not marked false. No third record's band moves.
 - **SC-006**: A stored run that skips migration is refused with a message naming the file, the
   field, and the version expected — verified by a test.
 - **SC-006a**: No input consisting only of model-generated reasoning can produce Refuted. Verified
   by a test: an adversarial step output reporting a decisive weakness with no cited attempt origin
   yields untested, and the band does not reach Refuted.
+- **SC-006b**: A reader of a migrated record can tell, from the page alone, that the
+  counter-steelman value was supplied by migration rather than reported by a run.
 - **SC-007**: The protocol document contains the counter-steelman step and the amended Refuted
   clause, dated and citing this feature.
 - **SC-008**: Where the pipeline step is built: replaying the Great Wall transcript with the step's

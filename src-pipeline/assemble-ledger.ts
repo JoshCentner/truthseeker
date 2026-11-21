@@ -20,7 +20,9 @@ export interface AssembleLedgerInput {
   grades: GradingOutput[];
   diagnostics: DiagnosticityOutput[];
   rivals: RivalHypothesis[];
-  adversarialStatus: 'survived' | 'untested';
+  adversarialStatus: 'survived' | 'failed' | 'untested';
+  /** The counter-steelman's outcome. 'untested' until the step exists (FR-033). */
+  counterAdversarialStatus: 'survived' | 'failed' | 'untested';
   steelmanPerformed: boolean;
   steelmanRevisionOccurred: boolean;
   extraordinaryClusterSurvivedAdversarialTesting: boolean | null;
@@ -104,6 +106,7 @@ export function assembleLedger(input: AssembleLedgerInput): LedgerInput {
     rivals,
     diagnosticityEntries,
     adversarialStatus: input.adversarialStatus,
+    counterAdversarialStatus: input.counterAdversarialStatus,
     silenceFinding: 'none',
     // Reported by the adversarial step itself rather than inferred from
     // adversarialStatus: 'untested' covers both "no test was possible" and

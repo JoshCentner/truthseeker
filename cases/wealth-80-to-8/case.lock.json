@@ -1,0 +1,29 @@
+{
+  "lockVersion": 1,
+  "readerVersion": "0.2.0",
+  "engineVersion": "0.3.0",
+  "schemaVersion": "0.2.0",
+  "claims": {
+    "in-2016-80-of-the-world-s-wealth-was-owned-by-020e0082": {
+      "inputHash": "dcd98257fb2585caceb211ea29cca4f5e9d613374e1acc3c654d426c59656ed7",
+      "band": "unsupported",
+      "qualifier": null,
+      "tree": "aggregation",
+      "refusalReason": null
+    },
+    "in-2016-80-people-together-owned-80-of-the-e390ee93": {
+      "inputHash": "b902ff1801d035480f18cc5d45c794028655f2f22477d9276b6bf335ca4d6d99",
+      "band": "unsupported",
+      "qualifier": null,
+      "tree": "tree1_simple_factual",
+      "refusalReason": null
+    },
+    "in-2026-8-people-together-own-80-of-the-world-s-bcb97579": {
+      "inputHash": "e08d95bc3f70d35cee3b9e6f1569d934743f519712110d9a053f2fddbffb8bb9",
+      "band": "unsupported",
+      "qualifier": null,
+      "tree": "tree1_simple_factual",
+      "refusalReason": null
+    }
+  }
+}

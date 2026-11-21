@@ -1,0 +1,201 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { bandRank } from '../../src/schema/bandOrder.js';
+import { parseClaim, parseOrigin, parseTables, CaseError } from '../case-files.js';
+import { evaluateCase, lockFor, compareLock } from '../evaluate-case.js';
+import { renderReport } from '../report.js';
+
+const WEALTH = path.resolve('cases/wealth-80-to-8');
+const TOP = 'in-2016-80-of-the-world-s-wealth-was-owned-by-020e0082';
+const Y2016 = 'in-2016-80-people-together-owned-80-of-the-e390ee93';
+const Y2026 = 'in-2026-8-people-together-own-80-of-the-world-s-bcb97579';
+
+let tmp: string;
+beforeEach(() => {
+  tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'case-'));
+  fs.cpSync(WEALTH, tmp, { recursive: true });
+});
+afterEach(() => fs.rmSync(tmp, { recursive: true, force: true }));
+
+const file = (...parts: string[]) => path.join(tmp, ...parts);
+const edit = (rel: string, from: string | RegExp, to: string) => {
+  const p = file(rel);
+  const before = fs.readFileSync(p, 'utf8');
+  const after = before.replace(from, to);
+  expect(after, `edit to ${rel} did not apply`).not.toBe(before);
+  fs.writeFileSync(p, after);
+};
+const problemsOf = (dir: string): string[] => {
+  try {
+    evaluateCase(dir);
+  } catch (err) {
+    if (err instanceof CaseError) return err.problems;
+    throw err;
+  }
+  return [];
+};
+
+describe('worked example: cases/wealth-80-to-8', () => {
+  it('validates and bands every claim', () => {
+    const result = evaluateCase(WEALTH);
+    expect([...result.results.keys()].sort()).toEqual([TOP, Y2016, Y2026].sort());
+    for (const r of result.results.values()) {
+      expect(r.verdict.refusalReason).toBeNull();
+      expect(r.verdict.band).not.toBeNull();
+    }
+    expect(result.uncitedOrigins).toEqual([]);
+  });
+
+  it('evaluates sub-claims before the compound and aggregates to their minimum', () => {
+    const result = evaluateCase(WEALTH);
+    expect(result.order.indexOf(TOP)).toBeGreaterThan(result.order.indexOf(Y2016));
+    expect(result.order.indexOf(TOP)).toBeGreaterThan(result.order.indexOf(Y2026));
+    const band = (id: string) => result.results.get(id)!.verdict.band!;
+    expect(result.results.get(TOP)!.verdict.tree).toBe('aggregation');
+    expect(bandRank(band(TOP))).toBe(Math.min(bandRank(band(Y2016)), bandRank(band(Y2026))));
+  });
+
+  it('derives needed-by edges; nobody authors them', () => {
+    const result = evaluateCase(WEALTH);
+    expect(result.results.get(Y2016)!.neededBy).toEqual([TOP]);
+    expect(result.results.get(TOP)!.neededBy).toEqual([]);
+  });
+
+  it('computes clusters from channel keys rather than authored cluster labels', () => {
+    const result = evaluateCase(WEALTH);
+    const map = result.results.get(Y2016)!.verdict.dependenceMap!;
+    expect(map).toHaveLength(1);
+    expect(map[0]!.memberLineIds.sort()).toEqual(
+      ['oxfam-2015-80-people', 'oxfam-2016-62-people', 'oxfam-2017-8-men', 'politifact-2016'].sort(),
+    );
+  });
+
+  it('applies D3 only to the claim that records it, on a shared origin', () => {
+    const result = evaluateCase(WEALTH);
+    const triggers = (id: string) =>
+      result.results.get(id)!.ledger!.warrants.find((w) => w.originId === 'oxfam-2017-8-men')!.firedTriggers;
+    expect(triggers(Y2016).some((t) => t.mechanism.startsWith('D3'))).toBe(false);
+    expect(triggers(Y2026).some((t) => t.mechanism.startsWith('D3'))).toBe(true);
+  });
+
+  it('maps template values onto the engine schema', () => {
+    const ledger = evaluateCase(WEALTH).results.get(Y2016)!.ledger!;
+    const politifact = ledger.warrants.find((w) => w.originId === 'politifact-2016')!;
+    expect(politifact.startingGrade).toBe('physical_documentary'); // re_testable
+    expect(politifact.sourceReliabilityGrade).toBe('reliable'); // strong
+    expect(ledger.screens.priorPlausibility).toBe('extraordinary');
+    expect(ledger.rivals.map((r) => r.id).sort()).toEqual(['borrowed-80-percent', 'fabrication', 'mundane']);
+    expect(ledger.counterAdversarialStatus).toBe('untested');
+  });
+
+  it('is deterministic: same lock and same report on every run', () => {
+    const a = evaluateCase(WEALTH);
+    const b = evaluateCase(WEALTH);
+    expect(lockFor(a)).toEqual(lockFor(b));
+    expect(renderReport(a)).toBe(renderReport(b));
+  });
+});
+
+describe('staleness', () => {
+  it('a fresh evaluation against its own lock is current', () => {
+    const result = evaluateCase(tmp);
+    expect(compareLock(result, lockFor(result))).toEqual({ stale: [], added: [], removed: [] });
+  });
+
+  it('an origin change marks every claim above it stale, and nothing else', () => {
+    const lock = lockFor(evaluateCase(tmp));
+    edit('origins/oxfam-2015-80-people.md', 'reliability: mixed', 'reliability: unknown');
+    const stale = compareLock(evaluateCase(tmp), lock).stale.map((s) => s.id).sort();
+    expect(stale).toEqual([TOP, Y2016].sort());
+  });
+
+  it('a shared origin change reaches both parents', () => {
+    const lock = lockFor(evaluateCase(tmp));
+    edit('origins/oxfam-2017-8-men.md', 'reliability: mixed', 'reliability: unknown');
+    const stale = compareLock(evaluateCase(tmp), lock).stale.map((s) => s.id).sort();
+    expect(stale).toEqual([TOP, Y2016, Y2026].sort());
+  });
+
+  it('prose-only edits still count: the band rests on the whole file a reviewer signs off', () => {
+    const lock = lockFor(evaluateCase(tmp));
+    edit(`claims/${Y2026}.md`, '## 7. Adversarial history', '## 7. Adversarial history\n\nReviewed.');
+    const stale = compareLock(evaluateCase(tmp), lock).stale.map((s) => s.id).sort();
+    expect(stale).toEqual([TOP, Y2026].sort());
+  });
+
+  it('reports claims added and removed since the lock', () => {
+    const lock = lockFor(evaluateCase(tmp));
+    delete lock.claims[TOP];
+    lock.claims['gone'] = { inputHash: 'x', band: null, qualifier: null, tree: null, refusalReason: null };
+    const s = compareLock(evaluateCase(tmp), lock);
+    expect(s.added).toEqual([TOP]);
+    expect(s.removed).toEqual(['gone']);
+  });
+});
+
+describe('authoring errors are reported, all at once, naming the file', () => {
+  it('refuses an unfilled template', () => {
+    const problems: string[] = [];
+    const source = fs.readFileSync('protocol-template/claim.template.md', 'utf8');
+    parseClaim(source, 'claims/x.md', problems);
+    expect(problems.some((p) => p.includes('placeholder'))).toBe(true);
+    const originProblems: string[] = [];
+    parseOrigin(fs.readFileSync('protocol-template/origin.template.md', 'utf8'), 'origins/x.md', originProblems);
+    expect(originProblems.some((p) => p.includes('placeholder'))).toBe(true);
+  });
+
+  it('refuses an id that is not the one the restatement derives', () => {
+    edit(`claims/${Y2026}.md`, 'own 80% of the world', 'own 81% of the world');
+    expect(problemsOf(tmp).join('\n')).toMatch(/is not the id this restatement derives/);
+  });
+
+  it('refuses a citation with no origin file', () => {
+    fs.rmSync(file('origins/ubs-gwr-2026.md'));
+    expect(problemsOf(tmp).join('\n')).toMatch(/cites "ubs-gwr-2026", which has no file in origins/);
+  });
+
+  it('refuses citing a corrected origin', () => {
+    edit('origins/ubs-gwr-2026.md', 'status: current', 'status: corrected');
+    expect(problemsOf(tmp).join('\n')).toMatch(/marked corrected; cite its corrected form/);
+  });
+
+  it('refuses a fired trigger with no named mechanism', () => {
+    edit('origins/politifact-2016.md', /\| D4 internal inconsistency \| no \| [^|]*\|/, '| D4 internal inconsistency | yes | |');
+    expect(problemsOf(tmp).join('\n')).toMatch(/fired with no named mechanism/);
+  });
+
+  it('refuses a matrix whose columns do not match the live rivals', () => {
+    edit(`claims/${Y2026}.md`, '| fabrication | The figure', '| fabrication | n/a: dropped for the test. | n/a |\n| unused | The figure');
+    const problems = problemsOf(tmp).join('\n');
+    expect(problems).toMatch(/no column for live rival\(s\): unused/);
+    expect(problems).toMatch(/not a live rival in the Rivals table: fabrication/);
+  });
+
+  it('refuses a cycle and names its members', () => {
+    edit(`claims/${Y2016}.md`, 'type: simple_factual', 'type: compound');
+    // A compound carries only needs; strip the evaluated fields so the cycle is the only problem.
+    const p = file('claims', `${Y2016}.md`);
+    const src = fs.readFileSync(p, 'utf8');
+    const head = src.split('---')[1]!;
+    const kept = head
+      .split('\n')
+      .filter((l) => /^(templateVersion|claimKind|id|canonicalRestatement|  In 2016|type|classificationConfidence|alternativeType):?/.test(l))
+      .join('\n');
+    fs.writeFileSync(p, `---\n${kept}\nneeds:\n  - ${TOP} | load_bearing\n---\n\nbody\n`);
+    expect(problemsOf(tmp).join('\n')).toMatch(/cycle in needs: .*in-2016-80-of-the-world-s-wealth-was-owned-by-020e0082/);
+  });
+
+  it('refuses a field that does not apply to the claim type', () => {
+    edit(`claims/${TOP}.md`, 'type: compound', 'type: compound\nsilenceFinding: none');
+    expect(problemsOf(tmp).join('\n')).toMatch(/field "silenceFinding" does not apply to an aggregated \(compound\) claim/);
+  });
+});
+
+describe('parseTables', () => {
+  it('ignores tables inside HTML comments', () => {
+    const tables = parseTables('<!--\n| A | B |\n|---|---|\n| 1 | 2 |\n-->\n\n| C | D |\n|---|---|\n| 3 | 4 |\n');
+    expect(tables).toEqual([{ header: ['C', 'D'], rows: [['3', '4']] }]);
+  });
+});

@@ -1,0 +1,84 @@
+---
+templateVersion: 0.2.0
+claimKind: claim
+id: in-2016-80-of-the-world-s-wealth-was-owned-by-020e0082
+canonicalRestatement: |
+  In 2016, 80% of the world's wealth was owned by 80 people; in 2026 it is owned by 8 people.
+type: compound
+classificationConfidence: high
+alternativeType: none
+needs:
+  - in-2016-80-people-together-owned-80-of-the-e390ee93 | load_bearing
+  - in-2026-8-people-together-own-80-of-the-world-s-bcb97579 | load_bearing
+---
+
+## 1. Restatement and decomposition
+
+**Ambiguity noted / reading chosen:** the restatement is byte-identical to the corpus record of the
+same id, so the two are one claim. "The world's wealth" is read as total personal (household) net
+wealth, the quantity every source in the case measures. "Owned by 80 people" is read as those
+people's combined net worth.
+
+**Falsifiability screen:** passes; both halves are checkable against published wealth estimates.
+
+**Prior-plausibility screen:** recorded on each sub-claim.
+
+**Decomposition:** two dated assertions joined by "and". Each is load-bearing: the sentence asserts
+a change from 80 people to 8, so it fails if either endpoint is false.
+
+## 2. Classification
+
+**Order checked:** causal? no (no cause named, "is owned by" describes a state). Predictive? no
+(2026 is the present of the claim). Complex-system? no. Simple factual, for each half.
+**Result and why:** compound of two simple-factual sub-claims, banded by aggregation.
+**If two types plausible:** n/a: none.
+
+## 3. Evidence ledger
+
+n/a: a compound claim cites nothing itself; every origin is cited by a sub-claim.
+
+## 4. Independence
+
+n/a: see the sub-claims.
+
+## 5. What is left out
+
+n/a: see the sub-claims.
+
+## 6. Rivals
+
+n/a: see the sub-claims.
+
+## 7. Adversarial history
+
+n/a: see the sub-claims.
+
+## 8. Steelman
+
+### Against the claim
+
+See the sub-claims. At the compound level the sharpest point is that both halves misdescribe one
+real series: Oxfam's annual "the richest N own as much as the poorest half", whose N fell from 80
+(January 2015) to 62 (2016) and 8 (2017). The circulating sentence keeps the numbers, swaps "as
+much as the poorest half" for "80% of the world's wealth", and moves the dates.
+
+### For the claim, against its contrary evidence
+
+See the sub-claims.
+
+## 9. Band
+
+<!-- COMPUTED. Do not write. See REPORT.md. -->
+
+## 10. What would change this verdict
+
+- Either sub-claim's band moving; the compound is their minimum.
+
+## 11. Scope and non-inference
+
+**Exactly what was banded:** the sentence as worded, read as total personal net wealth.
+**Adjacent claims a reader may conflate with it** (each is unevaluated here unless linked):
+- "The richest 80 (2015) / 62 (2016) / 8 (2017) people own as much as the poorest half of the
+  world." This is what the Oxfam origins actually say. Not banded here.
+- "Wealth inequality is rising." Not banded here.
+- "The top 1% own about half of global wealth." Not banded here.

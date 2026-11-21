@@ -26,6 +26,7 @@ function completedResult(): Extract<PipelineResult, { kind: 'completed' }> {
       rivals: [],
       diagnosticityEntries: [{ lineOriginId: 'https://real.example.com/article', against: 'claim', mark: 'consistent' }],
       adversarialStatus: 'untested',
+      counterAdversarialStatus: 'untested',
       silenceFinding: 'none',
       steelman: { performed: false, revisionOccurred: false },
       extraordinaryClusterSurvivedAdversarialTesting: null,

@@ -244,8 +244,25 @@ Priority order. Depends-on lines are hard blockers; everything else can be reord
   4. **Pipeline**: a `counter-steelman` step in `src-pipeline/` that receives the opposing
      origins only (blind to the ledger, same discipline as `gradeOrigin`), populates the field;
      stamp `skip-step:counter-steelman` until it exists.
-  Go through spec-kit as feature 006. The spec must quote the protocol clauses it implements so a
-  reviewer can diff engine against spec line by line.
+  **Specified and clarified** as `specs/006-tree1-refutation-doubtful/` (2026-10-23); seven
+  clarifications grew the scope beyond the four rulings, all sharing this feature's single schema
+  bump rather than forcing later ones:
+     - **Doubtful gains a mandatory qualifier** (no surviving support / outweighed / strong
+       silence), the pattern Contested already uses, so the burden axis and the evidential axis are
+       both carried. Unsupported now means nothing survives on EITHER side; no support plus
+       surviving contrary evidence is Doubtful, not Unsupported.
+     - **Band ordering corrected** to the protocol's sequence (`bandOrder.ts` places Doubtful above
+       Contested today, so aggregation picks the wrong minimum).
+     - **`failed` carries an evidentiary constraint**: only a cited, retrievable record of a
+       real-world serious attempt may set it, and that record must itself be an origin. A model's
+       own steelman yields `untested` with the weakness on the trace. Refuted is never reachable on
+       model reasoning alone.
+     - **Strong silence reaches Doubtful** (the second half of the protocol's Doubtful clause).
+     - **`originalSchemaVersion`** on every record, immutable, so any field introduced later is
+       known to be migration-supplied — one field covers F-03's stamps too.
+     - **Decisive is arithmetic**, not a new judgement field.
+  Next: `/speckit-plan`. The spec quotes the protocol clauses it implements so a reviewer can diff
+  engine against spec line by line.
 
 - [ ] **F-15 · Amend 003's research.md** — small
   §1's premise that a Flash-tier model stays inside the free tier no longer holds. Amend when

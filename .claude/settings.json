@@ -18,7 +18,23 @@
       "Bash(node scripts/validate_palette.js \"#b5452b,#2d6f8e\" --mode light)",
       "Bash(node scripts/validate_palette.js \"#e0775a,#6aaed0\" --mode dark)",
       "Bash(node scripts/validate_palette.js \"#b5452b,#1f6fae\" --mode light)",
-      "Bash(node scripts/validate_palette.js \"#c4583d,#3b86c4\" --mode dark --surface \"#17191c\")"
+      "Bash(node scripts/validate_palette.js \"#c4583d,#3b86c4\" --mode dark --surface \"#17191c\")",
+      "Bash(python -c ' *)",
+      "Read(//c/ZenDrive/My-Apps/Truthseeker/src/**)",
+      "PowerShell(git status --short; Select-String -Path specs\\\\006-tree1-refutation-doubtful\\\\spec.md -Pattern \"counterAdversarial|counter-steelman|steelman\" | Select-Object -First 25 | ForEach-Object { \"$\\($_.LineNumber\\): $\\($_.Line.Trim\\(\\)\\)\" })",
+      "PowerShell($j = Get-Content corpus\\\\claims\\\\in-2016-80-of-the-world-s-wealth-was-owned-by-020e0082\\\\runs\\\\6701836a-c37e-4384-b688-61762dc4bd0d.json -Raw | ConvertFrom-Json; $j.PSObject.Properties.Name; $j.ledger | ConvertTo-Json -Depth 6 | Select-Object -First 1 | ForEach-Object { $_.Substring\\(0, [Math]::Min\\(5000, $_.Length\\)\\) }; $j.verdict | ConvertTo-Json -Depth 5)",
+      "Read(//c/ZenDrive/My-Apps/Truthseeker/**)",
+      "Bash(perl -0pi -e 's/\\\\\\(`in-2016-80-of-the-world-s-wealth-was-owned-by-020e0082`\\\\\\) — show recorded band Refuted \\\\\\(0\\\\.2\\\\.0\\\\\\) and current band Doubtful\\\\n  \\\\\\(0\\\\.3\\\\.0\\\\\\)/\\(`in-2016-80-of-the-world-s-wealth-was-owned-by-020e0082`\\) — show recorded band Refuted\\\\n  \\(0.2.0\\) and current band Doubtful \\(0.3.0\\)/' specs/006-tree1-refutation-doubtful/spec.md)",
+      "Bash(perl -0pi -e 's/\\\\\\(0\\\\.2\\\\.0\\\\\\) and current band Doubtful \\\\\\(0\\\\.3\\\\.0\\\\\\), marked superseded, with the counter-steelman named as the capping condition — and a\\\\n  reader unfamiliar/\\(0.2.0\\) and current band Doubtful \\(0.3.0\\), marked superseded, with the counter-steelman named\\\\n  as the capping condition; and a reader unfamiliar/' specs/006-tree1-refutation-doubtful/spec.md)",
+      "PowerShell($j = Get-Content corpus\\\\claims\\\\in-2016-80-of-the-world-s-wealth-was-owned-by-020e0082\\\\runs\\\\6701836a-c37e-4384-b688-61762dc4bd0d.json -Raw | ConvertFrom-Json; $j.result.PSObject.Properties.Name; $l = $j.result.ledger; if \\(-not $l\\) { $l = $j.result }; $l | Select-Object classification, screens, adversarialStatus, silenceFinding, steelman, extraordinaryClusterSurvivedAdversarialTesting | ConvertTo-Json -Depth 4; $j.provenance | ConvertTo-Json -Depth 3)",
+      "Bash(npx eslint *)",
+      "Bash(npx tsc *)",
+      "Bash(perl -i -pe 's/^- \\\\[ \\\\] \\(T00[1-5]\\) /- [X] $1 /' specs/006-tree1-refutation-doubtful/tasks.md)",
+      "PowerShell(Get-Content src-corpus\\\\vocabulary.ts -TotalCount 60; Select-String -Path src-corpus\\\\vocabulary.ts -Pattern \"term: '\\(established|probable|contested|doubtful|unsupported|refuted|unresolvable|unfalsifiable\\)\" | ForEach-Object { $_.Line.Trim\\(\\) }; Select-String -Path src\\\\schema\\\\validate.ts -Pattern \"treeExtension\" -Context 0,3 | ForEach-Object { $_.ToString\\(\\) })",
+      "PowerShell(npm run --silent case -- check cases/wealth-80-to-8)",
+      "PowerShell(git status --short; git log --oneline -5; Get-Content src\\\\schema\\\\version.ts; Select-String -Path src\\\\schema\\\\ledger.ts -Pattern \"counterAdversarial|AdversarialStatus =|Qualifier =\" -Context 0,4 | ForEach-Object { $_.ToString\\(\\) })",
+      "Bash(echo \"=== exit: $? ===\")",
+      "PowerShell(npm run --silent case -- evaluate cases/wealth-80-to-8)"
     ]
   }
 }

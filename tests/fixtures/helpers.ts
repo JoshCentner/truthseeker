@@ -19,7 +19,7 @@ export function makeWarrant(originId: string, overrides: Partial<Warrant> = {}):
 
 export function baseLedger(overrides: Partial<LedgerInput> = {}): LedgerInput {
   return {
-    schemaVersion: '0.1.0',
+    schemaVersion: '0.2.0',
     claimRestatement: 'Test claim',
     classification: { primary: 'simple_factual', confidence: 'high' },
     screens: { falsifiability: 'pass', priorPlausibility: 'ordinary' },
@@ -28,6 +28,10 @@ export function baseLedger(overrides: Partial<LedgerInput> = {}): LedgerInput {
     rivals: [],
     diagnosticityEntries: [],
     adversarialStatus: 'survived',
+    // Default 'untested' is the honest baseline: a fixture that does not say the
+    // contrary evidence was tested has not tested it. Fixtures exercising the
+    // Refuted-from-counter-evidence path must set this explicitly.
+    counterAdversarialStatus: 'untested',
     silenceFinding: 'none',
     steelman: { performed: false, revisionOccurred: false },
     extraordinaryClusterSurvivedAdversarialTesting: null,

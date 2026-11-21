@@ -18,7 +18,8 @@
     "preview": "vite preview",
     "pipeline": "tsx src-pipeline/cli.ts",
     "dashboard:server": "tsx dashboard/server.ts",
-    "corpus:report": "tsx src-corpus/cli.ts"
+    "corpus:report": "tsx src-corpus/cli.ts",
+    "case": "tsx src-case/cli.ts"
   },
   "dependencies": {
     "@google/genai": "^2.22.0",

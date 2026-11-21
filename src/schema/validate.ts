@@ -10,7 +10,8 @@ const warrantGrade = z.enum(['assertion', 'testimony', 'contemporaneous_record',
 const reliabilityGrade = z.enum(['fabricator', 'poor', 'mixed', 'reliable', 'not_rated']);
 const contaminationChannel = z.enum(['data', 'method', 'institution', 'motive']);
 const diagnosticMark = z.enum(['consistent', 'inconsistent', 'not_applicable']);
-const adversarialStatus = z.enum(['survived', 'untested']);
+const adversarialStatus = z.enum(['survived', 'failed', 'untested']);
+const counterAdversarialStatus = z.enum(['survived', 'failed', 'untested']);
 const claimType = z.enum(['simple_factual', 'causal', 'predictive', 'complex_system']);
 const band = z.enum([
   'established',
@@ -119,12 +120,44 @@ const ledgerInputSchema = z
     rivals: z.array(rivalSchema),
     diagnosticityEntries: z.array(diagnosticityEntrySchema),
     adversarialStatus,
+    counterAdversarialStatus,
     silenceFinding: z.enum(['none', 'weak', 'strong']),
     steelman: z.object({ performed: z.boolean(), revisionOccurred: z.boolean() }),
     extraordinaryClusterSurvivedAdversarialTesting: z.boolean().nullable(),
     treeExtension: z.union([tree2ExtensionSchema, tree3ExtensionSchema, tree4ExtensionSchema]).nullable(),
   })
-  .strict();
+  .strict()
+  /**
+   * FR-017: a counter-steelman outcome of 'survived' or 'failed' asserts that a
+   * test was run against contrary evidence. If no line is marked inconsistent
+   * with the claim there was no contrary evidence to test, so the ledger is
+   * internally contradictory and is refused by name rather than quietly ignored.
+   *
+   * DELIBERATE NARROW GAP. The count below is over raw `diagnosticityEntries`, not
+   * over lines that survive normalization — Zod runs before the zero-weight rule
+   * and the cluster partition, and duplicating normalization inside the validator
+   * would create the second copy of ledger logic that `assemble-ledger.ts`
+   * explicitly warns against keeping in sync. So a ledger whose only inconsistent
+   * line is an `assertion` (zero weight, dropped at normalization) passes here and
+   * reaches Tree 1 with an empty opposing side and a non-'untested' status. That is
+   * harmless: no Refuted path can fire with zero opposing clusters, so the field is
+   * simply inert. Recorded so a reviewer does not read it as a hole.
+   */
+  .superRefine((ledger, ctx) => {
+    if (ledger.counterAdversarialStatus === 'untested') return;
+    const hasContraryLine = ledger.diagnosticityEntries.some(
+      (e) => e.against === 'claim' && e.mark === 'inconsistent',
+    );
+    if (hasContraryLine) return;
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ['counterAdversarialStatus'],
+      message:
+        `is '${ledger.counterAdversarialStatus}' but no diagnosticity entry marks any line ` +
+        `'inconsistent' against the claim — a steelman cannot have tested contrary evidence that ` +
+        `does not exist. Either record the contrary line that was tested, or set this to 'untested'.`,
+    });
+  });
 
 const compoundSubClaimSchema = z.object({
   id: z.string().min(1),
