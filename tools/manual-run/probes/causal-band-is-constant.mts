@@ -10,14 +10,14 @@ import path from 'node:path';
  * — it stays fixed only when real Tree 2/3/4 depth lands. Keep this probe until
  * then, so the claim "the band is a constant" is checkable rather than asserted.
  */
-const dir = 'corpus/runs';
-const file = fs.readdirSync(dir).find((f) => f.startsWith('vaccines-autism'));
-if (!file) {
-  console.error(`no vaccines-autism record under ${dir}/ — run tools/manual-run/run.mts first`);
+const file = path.join('tools', 'manual-run', 'transcripts', 'vaccines-autism', 'record.json');
+if (!fs.existsSync(file)) {
+  console.error(`no record at ${file} — run tools/manual-run/run.mts first`);
   process.exit(1);
 }
-const rec = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf-8'));
-const ledger = rec.result.ledger;
+const rec = JSON.parse(fs.readFileSync(file, 'utf-8'));
+// Recorded under schema 0.1.0, before counterAdversarialStatus existed; 'untested' is the migration value.
+const ledger = { counterAdversarialStatus: 'untested', ...rec.result.ledger };
 
 console.log('record:', file);
 console.log('as produced            ->', evaluate(ledger).band);

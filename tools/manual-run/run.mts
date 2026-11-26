@@ -135,16 +135,16 @@ async function main(): Promise<void> {
           recordedAt: new Date().toISOString(),
         },
       };
-      // 005 restructured the corpus into one directory per claim, with the
-      // claim's identity derived from its canonical restatement. Writing to the
-      // old flat corpus/runs/ would put the record somewhere nothing reads.
-      const claimId = claimIdFor(claim);
-      const outDir = path.join(ROOT, 'corpus', 'claims', claimId, 'runs');
-      fs.mkdirSync(outDir, { recursive: true });
-      const outPath = path.join(outDir, `${result.trace.runId}.json`);
+      // ADR 0001: the published record is a claim file in data/claims/, written
+      // in the template by a person from this run record. The run record is the
+      // working evidence behind it, so it is committed beside the transcript
+      // rather than published. One record per transcript: a re-run replaces it,
+      // and git keeps the earlier one.
+      const outPath = path.join(dir, 'record.json');
       fs.writeFileSync(outPath, `${JSON.stringify(record, null, 2)}\n`, 'utf-8');
       console.error(`\n[record] ${path.relative(ROOT, outPath)}`);
       console.error(`[band]   ${verdict.band}${verdict.qualifier ? ` (${verdict.qualifier})` : ''} via ${verdict.tree}`);
+      console.error(`[next]   write data/claims/${claimIdFor(claim)}.md from it (protocol-template/), then: npm run data -- evaluate`);
     }
     process.exit(0);
   } catch (err) {

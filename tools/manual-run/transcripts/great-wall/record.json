@@ -1,0 +1,344 @@
+{
+  "claim": "The Great Wall of China is visible from space with the naked eye.",
+  "slug": "great-wall",
+  "result": {
+    "kind": "completed",
+    "ledger": {
+      "schemaVersion": "0.1.0",
+      "claimRestatement": "The Great Wall of China is visible from space with the naked eye.",
+      "classification": {
+        "primary": "simple_factual",
+        "confidence": "high"
+      },
+      "screens": {
+        "falsifiability": "pass",
+        "priorPlausibility": "extraordinary"
+      },
+      "origins": [
+        {
+          "id": "https://earthobservatory.nasa.gov/images/1455/great-wall-of-china",
+          "retrievalStatus": "retrieved",
+          "retracted": false,
+          "correctedFormOfId": null
+        },
+        {
+          "id": "https://www.nasa.gov/vision/space/workinginspace/great_wall.html",
+          "retrievalStatus": "retrieved",
+          "retracted": false,
+          "correctedFormOfId": null
+        },
+        {
+          "id": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3972694",
+          "retrievalStatus": "retrieved",
+          "retracted": false,
+          "correctedFormOfId": null
+        },
+        {
+          "id": "https://www.tandfonline.com/doi/pdf/10.1080/10824000609480619",
+          "retrievalStatus": "could_not_retrieve",
+          "retracted": false,
+          "correctedFormOfId": null
+        }
+      ],
+      "warrants": [
+        {
+          "originId": "https://earthobservatory.nasa.gov/images/1455/great-wall-of-china",
+          "startingGrade": "physical_documentary",
+          "firedTriggers": [],
+          "interestedParty": false,
+          "partyControlledCreationAfterStakesVisible": false,
+          "sourceReliabilityGrade": "reliable",
+          "channelKeys": {
+            "data": null,
+            "method": null,
+            "institution": null,
+            "motive": null
+          }
+        },
+        {
+          "originId": "https://www.nasa.gov/vision/space/workinginspace/great_wall.html",
+          "startingGrade": "physical_documentary",
+          "firedTriggers": [],
+          "interestedParty": false,
+          "partyControlledCreationAfterStakesVisible": false,
+          "sourceReliabilityGrade": "reliable",
+          "channelKeys": {
+            "data": null,
+            "method": null,
+            "institution": null,
+            "motive": null
+          }
+        },
+        {
+          "originId": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3972694",
+          "startingGrade": "physical_documentary",
+          "firedTriggers": [],
+          "interestedParty": false,
+          "partyControlledCreationAfterStakesVisible": false,
+          "sourceReliabilityGrade": "reliable",
+          "channelKeys": {
+            "data": null,
+            "method": null,
+            "institution": null,
+            "motive": null
+          }
+        },
+        {
+          "originId": "https://www.tandfonline.com/doi/pdf/10.1080/10824000609480619",
+          "startingGrade": "assertion",
+          "firedTriggers": [],
+          "interestedParty": false,
+          "partyControlledCreationAfterStakesVisible": false,
+          "sourceReliabilityGrade": "not_rated",
+          "channelKeys": {
+            "data": null,
+            "method": null,
+            "institution": null,
+            "motive": null
+          }
+        }
+      ],
+      "rivals": [
+        {
+          "id": "rival-0",
+          "description": "Reported sightings are misidentifications: observers resolve rivers, roads, canals or other linear landscape features and take them for the Wall, or are recalling telephoto photographs rather than unaided views.",
+          "rebutted": false,
+          "plausibilityRelativeToClaim": "more_plausible"
+        },
+        {
+          "id": "rival-1",
+          "description": "The dispute is definitional rather than factual: 'space' spans altitudes from roughly 100 km to lunar distance, and at the very bottom of that range under ideal contrast (such as snow outlining the wall) some linear feature may be marginally perceptible, so both 'visible' and 'not visible' are defensible readings.",
+          "rebutted": false,
+          "plausibilityRelativeToClaim": "more_plausible"
+        }
+      ],
+      "diagnosticityEntries": [
+        {
+          "lineOriginId": "https://earthobservatory.nasa.gov/images/1455/great-wall-of-china",
+          "against": "claim",
+          "mark": "not_applicable"
+        },
+        {
+          "lineOriginId": "https://earthobservatory.nasa.gov/images/1455/great-wall-of-china",
+          "against": {
+            "rivalId": "rival-0"
+          },
+          "mark": "not_applicable"
+        },
+        {
+          "lineOriginId": "https://earthobservatory.nasa.gov/images/1455/great-wall-of-china",
+          "against": {
+            "rivalId": "rival-1"
+          },
+          "mark": "consistent"
+        },
+        {
+          "lineOriginId": "https://www.nasa.gov/vision/space/workinginspace/great_wall.html",
+          "against": "claim",
+          "mark": "inconsistent"
+        },
+        {
+          "lineOriginId": "https://www.nasa.gov/vision/space/workinginspace/great_wall.html",
+          "against": {
+            "rivalId": "rival-0"
+          },
+          "mark": "consistent"
+        },
+        {
+          "lineOriginId": "https://www.nasa.gov/vision/space/workinginspace/great_wall.html",
+          "against": {
+            "rivalId": "rival-1"
+          },
+          "mark": "not_applicable"
+        },
+        {
+          "lineOriginId": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3972694",
+          "against": "claim",
+          "mark": "inconsistent"
+        },
+        {
+          "lineOriginId": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3972694",
+          "against": {
+            "rivalId": "rival-0"
+          },
+          "mark": "consistent"
+        },
+        {
+          "lineOriginId": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3972694",
+          "against": {
+            "rivalId": "rival-1"
+          },
+          "mark": "inconsistent"
+        },
+        {
+          "lineOriginId": "https://www.tandfonline.com/doi/pdf/10.1080/10824000609480619",
+          "against": "claim",
+          "mark": "not_applicable"
+        }
+      ],
+      "adversarialStatus": "untested",
+      "silenceFinding": "none",
+      "steelman": {
+        "performed": true,
+        "revisionOccurred": true
+      },
+      "extraordinaryClusterSurvivedAdversarialTesting": false,
+      "treeExtension": null
+    },
+    "trace": {
+      "runId": "b604f5a0-bad4-430d-83d2-58d823bc8f44",
+      "requester": "josh-manual",
+      "modelIds": [
+        "claude-opus-5-manual-chat"
+      ],
+      "startedAt": "2026-09-16T14:09:00.097Z",
+      "completedAt": "2026-09-16T14:09:00.158Z",
+      "steps": [
+        {
+          "step": "harm-gate",
+          "modelId": "claude-opus-5-manual-chat",
+          "timestamp": "2026-09-16T14:09:00.098Z"
+        },
+        {
+          "step": "classify",
+          "modelId": "claude-opus-5-manual-chat",
+          "timestamp": "2026-09-16T14:09:00.099Z"
+        },
+        {
+          "step": "search",
+          "modelId": "claude-opus-5-manual-chat",
+          "timestamp": "2026-09-16T14:09:00.099Z"
+        },
+        {
+          "step": "source-gate:excluded-1",
+          "modelId": "claude-opus-5-manual-chat",
+          "timestamp": "2026-09-16T14:09:00.099Z"
+        },
+        {
+          "step": "retrieve",
+          "modelId": "claude-opus-5-manual-chat",
+          "timestamp": "2026-09-16T14:09:00.146Z"
+        },
+        {
+          "step": "grade",
+          "modelId": "claude-opus-5-manual-chat",
+          "timestamp": "2026-09-16T14:09:00.151Z"
+        },
+        {
+          "step": "rivals",
+          "modelId": "claude-opus-5-manual-chat",
+          "timestamp": "2026-09-16T14:09:00.152Z"
+        },
+        {
+          "step": "diagnosticity",
+          "modelId": "claude-opus-5-manual-chat",
+          "timestamp": "2026-09-16T14:09:00.155Z"
+        },
+        {
+          "step": "adversarial",
+          "modelId": "claude-opus-5-manual-chat",
+          "timestamp": "2026-09-16T14:09:00.156Z"
+        },
+        {
+          "step": "assemble-ledger",
+          "modelId": "claude-opus-5-manual-chat",
+          "timestamp": "2026-09-16T14:09:00.158Z"
+        }
+      ],
+      "remediationAttempts": [
+        {
+          "step": "harm-gate",
+          "attemptNumber": 1,
+          "violation": null,
+          "succeeded": true
+        },
+        {
+          "step": "classify",
+          "attemptNumber": 1,
+          "violation": null,
+          "succeeded": true
+        },
+        {
+          "step": "grade:https://earthobservatory.nasa.gov/images/1455/great-wall-of-china",
+          "attemptNumber": 1,
+          "violation": null,
+          "succeeded": true
+        },
+        {
+          "step": "grade:https://www.nasa.gov/vision/space/workinginspace/great_wall.html",
+          "attemptNumber": 1,
+          "violation": null,
+          "succeeded": true
+        },
+        {
+          "step": "grade:https://pmc.ncbi.nlm.nih.gov/articles/PMC3972694",
+          "attemptNumber": 1,
+          "violation": null,
+          "succeeded": true
+        },
+        {
+          "step": "rivals",
+          "attemptNumber": 1,
+          "violation": null,
+          "succeeded": true
+        },
+        {
+          "step": "diagnosticity:https://earthobservatory.nasa.gov/images/1455/great-wall-of-china",
+          "attemptNumber": 1,
+          "violation": null,
+          "succeeded": true
+        },
+        {
+          "step": "diagnosticity:https://www.nasa.gov/vision/space/workinginspace/great_wall.html",
+          "attemptNumber": 1,
+          "violation": null,
+          "succeeded": true
+        },
+        {
+          "step": "diagnosticity:https://pmc.ncbi.nlm.nih.gov/articles/PMC3972694",
+          "attemptNumber": 1,
+          "violation": null,
+          "succeeded": true
+        },
+        {
+          "step": "adversarial:https://www.nasa.gov/vision/space/workinginspace/great_wall.html",
+          "attemptNumber": 1,
+          "violation": null,
+          "succeeded": true
+        }
+      ],
+      "excludedSources": [
+        {
+          "url": "https://en.m.wikipedia.org/wiki/Artificial_structures_visible_from_space",
+          "registryClass": "aggregator",
+          "reason": "blocked by the structural source registry: domain is classed \"aggregator\". Tertiary reference work. Its own core editorial policy forbids original research and requires every claim to be attributed to a published source, so it is by definition a summary of evidence held elsewhere and never the evidence itself. Covers every language and mobile subdomain. An aggregator is a pointer to evidence, not evidence: admitting one lets it occupy a cluster and count toward corroboration, double-counting whatever original source it summarises. Cite that original instead."
+        }
+      ]
+    }
+  },
+  "verdict": {
+    "band": "refuted",
+    "qualifier": null,
+    "tree": "tree1_simple_factual",
+    "conditionsMet": [
+      {
+        "id": "T1-REFUTED-COUNTER",
+        "protocolClause": "counter-evidence clears the mirrored Established bar: 2 opposing clusters, best grade physical_documentary"
+      }
+    ],
+    "cappingConditions": [],
+    "engineVersion": "0.2.0",
+    "schemaVersion": "0.1.0",
+    "dependenceMap": [],
+    "residue": null,
+    "movedBy": null,
+    "refusalReason": null
+  },
+  "provenance": {
+    "producedBy": "tools/manual-run",
+    "llm": "claude-opus-5, answering each step prompt in an interactive session",
+    "reason": "Gemini Search grounding has no free-tier quota for accounts post-dating the 2.5 cutoff, blocking the automated path.",
+    "blindnessCaveat": "Principle II blindness is a discipline here, not an architectural guarantee: a single context answered every step. NOT a protocol-clean run.",
+    "recordedAt": "2026-09-16T14:09:00.161Z"
+  }
+}

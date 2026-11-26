@@ -39,6 +39,7 @@ describe('engine-bridge run()', () => {
       rivals: [],
       diagnosticityEntries: [{ lineOriginId: 'o1', against: 'claim', mark: 'consistent' }],
       adversarialStatus: 'untested',
+      counterAdversarialStatus: 'untested',
       silenceFinding: 'none',
       steelman: { performed: false, revisionOccurred: false },
       extraordinaryClusterSurvivedAdversarialTesting: null,

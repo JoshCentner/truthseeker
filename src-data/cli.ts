@@ -1,0 +1,103 @@
+#!/usr/bin/env node
+import fs from 'node:fs';
+import path from 'node:path';
+import { claimIdFor } from './identity.js';
+import { DataError } from './files.js';
+import { evaluateData, lockFor, compareLock, LOCK_FILE, type DataLock, type DataResult } from './evaluate.js';
+import { renderSite, writeSite } from './site/build.js';
+
+/**
+ * The data tool. No network, no key, no cost.
+ *
+ *   id "<restatement>"   print the claim id (and file name) a restatement derives
+ *   check [dir]          validate everything; report claims whose band is stale. Writes nothing.
+ *   evaluate [dir]       validate, evaluate, write the lock (data/verdicts.lock.json)
+ *   build [dir] [out]    check, then write the site and the dataset (default out: dist-site)
+ *
+ * dir defaults to data/. `check` and `build` exit non-zero on any invalid file or stale band,
+ * so CI can refuse a pull request that would publish a band the repository does not record.
+ */
+
+const EXIT = { ok: 0, stale: 1, invalid: 2, usage: 4 } as const;
+
+/** Used for "propose a correction" links. GitHub Actions sets GITHUB_REPOSITORY. */
+const DEFAULT_REPOSITORY = 'joshcentner/Truthseeker';
+
+function usage(): never {
+  console.error('Usage: npm run data -- id "<restatement>"');
+  console.error('       npm run data -- check [data-dir]');
+  console.error('       npm run data -- evaluate [data-dir]');
+  console.error('       npm run data -- build [data-dir] [out-dir]');
+  process.exit(EXIT.usage);
+}
+
+function readLock(file: string): DataLock | null {
+  if (!fs.existsSync(file)) return null;
+  return JSON.parse(fs.readFileSync(file, 'utf8')) as DataLock;
+}
+
+function evaluateOrExit(dir: string): DataResult {
+  try {
+    return evaluateData(dir);
+  } catch (err) {
+    if (err instanceof DataError) {
+      console.error(err.message);
+      process.exit(EXIT.invalid);
+    }
+    throw err;
+  }
+}
+
+function printBands(result: DataResult): void {
+  for (const id of [...result.order].reverse()) {
+    const r = result.results.get(id)!;
+    const band = r.verdict.band ?? `no band (${r.verdict.refusalReason})`;
+    console.log(`${band}${r.verdict.qualifier ? ` (${r.verdict.qualifier})` : ''}  ${id}`);
+  }
+  for (const o of result.uncitedOrigins) console.log(`note: origin "${o}" is cited by no claim`);
+}
+
+/** Prints staleness and returns how many claims are out of step with the lock. */
+function reportStaleness(result: DataResult, lockFile: string, dirArg: string): number {
+  const staleness = compareLock(result, readLock(lockFile));
+  for (const s of staleness.stale) {
+    const moved = s.lockedBand !== s.currentBand ? `, band ${s.lockedBand} -> ${s.currentBand}` : '';
+    console.log(`stale: ${s.id} (inputs changed${moved})`);
+  }
+  for (const id of staleness.added) console.log(`not in lock: ${id}`);
+  for (const id of staleness.removed) console.log(`in lock but no file: ${id}`);
+  const dirty = staleness.stale.length + staleness.added.length + staleness.removed.length;
+  console.log(dirty ? `${dirty} claim(s) need re-evaluation: npm run data -- evaluate ${dirArg}` : 'lock is current');
+  return dirty;
+}
+
+const [command, ...rest] = process.argv.slice(2);
+if (!command) usage();
+
+if (command === 'id') {
+  if (!rest[0]) usage();
+  console.log(claimIdFor(rest[0]));
+  process.exit(EXIT.ok);
+}
+if (command !== 'evaluate' && command !== 'check' && command !== 'build') usage();
+
+const dirArg = rest[0] ?? 'data';
+const dir = path.resolve(dirArg);
+const lockFile = path.join(dir, LOCK_FILE);
+const result = evaluateOrExit(dir);
+printBands(result);
+
+if (command === 'evaluate') {
+  fs.writeFileSync(lockFile, JSON.stringify(lockFor(result), null, 2) + '\n');
+  console.log(`wrote ${path.relative(process.cwd(), lockFile)}`);
+  process.exit(EXIT.ok);
+}
+
+const dirty = reportStaleness(result, lockFile, dirArg);
+if (command === 'check' || dirty) process.exit(dirty ? EXIT.stale : EXIT.ok);
+
+const outDir = path.resolve(rest[1] ?? 'dist-site');
+const files = renderSite(result, { repository: process.env.GITHUB_REPOSITORY || DEFAULT_REPOSITORY, branch: 'main' });
+writeSite(files, outDir);
+console.log(`wrote ${files.size} files to ${path.relative(process.cwd(), outDir) || outDir}`);
+process.exit(EXIT.ok);

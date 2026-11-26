@@ -12,14 +12,13 @@
     "build": "tsc -p tsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "eslint src",
+    "lint": "eslint src src-data",
     "dev": "vite",
     "ui:build": "vite build",
     "preview": "vite preview",
     "pipeline": "tsx src-pipeline/cli.ts",
     "dashboard:server": "tsx dashboard/server.ts",
-    "corpus:report": "tsx src-corpus/cli.ts",
-    "case": "tsx src-case/cli.ts"
+    "data": "tsx src-data/cli.ts"
   },
   "dependencies": {
     "@google/genai": "^2.22.0",

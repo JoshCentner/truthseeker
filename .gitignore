@@ -8,4 +8,7 @@ coverage/
 .DS_Store
 dist-ui/
 dist-site/
-runs/
+# The pipeline's local append-only logs (src-pipeline/storage.ts). Anchored to the
+# repository root: an unanchored `runs/` once matched corpus/claims/*/runs/ and
+# silently kept every stored run record out of git.
+/runs/

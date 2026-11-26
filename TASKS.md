@@ -1,7 +1,8 @@
 # Tasks
 
 The working backlog: reviews that need a human, features to build, refactors, and housekeeping.
-Ordered by priority within each section. Last revised 2026-09-17 against HEAD `85baf24`.
+Ordered by priority within each section. Last revised 2026-11-22 on branch `feat/flat-data-store`
+(F-17).
 
 How this relates to the other tracking documents:
 
@@ -54,7 +55,10 @@ against.
   it wants a second reader to say whether the argument holds or the constitution wording should
   be amended (PATCH) to say what it actually means.
 
-- [ ] **R-04 · Constitution vs. flat-file corpus** — *Architecture and Cost Constraints*
+- [ ] **R-04 · Constitution vs. flat-file corpus** — *Architecture and Cost Constraints* —
+  **storage decided by the owner 2026-11-22 (git + Markdown, no database; ADR 0001). Remaining:
+  sign off on, or reword, the amendment text drafted at the end of the ADR, then apply it to
+  `.specify/memory/constitution.md` (1.0.0 → 1.1.0).** Original note:
   The constitution mandates "Postgres with pgvector holds the claim graph, run schemas as jsonb,
   traces, snapshots, and embeddings" and forbids a separate store. Feature 005 built a flat-file
   git corpus (`corpus/claims/*/`) with no database at all. That is a good Phase-1 decision and it
@@ -84,13 +88,59 @@ against.
   They are worked examples, not protocol-clean runs, and the report says so. Decide whether the
   public corpus should hold them as claim records at all, or whether they belong under
   `tests/fixtures/` until a real run replaces them. Affects F-06 (site index) — an index whose
-  only two entries are caveated is a credibility question.
+  only two entries are caveated is a credibility question. **2026-11-22:** the site now exists
+  (F-17) and shows both remaining records as "worked example, not protocol-clean", with the
+  caveat above the evidence. Decide before the public launch whether that is enough.
+
+- [ ] **R-08 · Can a non-blind counter-steelman count?** — *Principle II*
+  `data/claims/in-2016-80-people-together-owned-80-of-the-e390ee93.md` §8 records a full attempt to
+  rescue the claim against its contrary evidence, which failed. It is recorded as
+  `counterAdversarialStatus: untested` because the same session that graded everything else
+  wrote it. Rule whether such an attempt may ever be recorded as `survived`, or must always wait
+  for a blind run. Under spec 006 this decides whether the record can reach Refuted.
 
 ---
 
-## F — Features (go through spec-kit; next feature number is 006)
+## F — Features (go through spec-kit; next feature number is 007)
 
 Priority order. Depends-on lines are hard blockers; everything else can be reordered.
+
+- [~] **F-17 · One flat data store in git, a navigable site, a dataset export** — *Architecture ·
+  Principle III* — branch `feat/flat-data-store`. Owner-directed on 2026-11-22, outside spec-kit:
+  the design record is `docs/adr/0001-git-markdown-data-store.md`. Decision: Markdown files in
+  git are the source of truth; the site and a JSONL dataset are build outputs; no database. Every
+  step was cut to what the system needs in order to work. Steps:
+  - [x] 1. Flat `data/claims/` + `data/origins/` + `data/verdicts.lock.json`; the wealth claims
+        moved there. "Case" folders are dropped: a top-level claim (one nothing needs) is the entry
+        point, which the tool works out for itself. Template 0.3.0 adds required `protocolClean`
+        and `provenance`.
+  - [x] 2. Great Wall rewritten in the template, carrying the stored run's judgments exactly, plus
+        one addition flagged for review: both NASA pages keyed `channelInstitution: nasa`. Band is
+        unchanged at Refuted. Vaccines-autism is **not** migrated (F-18).
+  - [x] 3. Retired `corpus/`, `cases/`, `src-corpus/`, `src-case/`, `tools/migrate-corpus.mts`.
+        Shared code is now in `src-data/`. The untracked run JSONs are committed as
+        `tools/manual-run/transcripts/<slug>/record.json`, `runs/` in `.gitignore` is anchored to
+        the root, and manual-run writes there now.
+  - [x] 4. Static HTML site (`src-data/site/`): an index of top-level claims plus every claim and
+        source, one page per claim (verdict, provenance warning, sub-claim cards, "part of" links
+        back up, evidence, clusters, rivals, the full authored record), one page per source with
+        "cited by". `npm run data -- build`. Checked in a browser. Tests assert every internal link
+        resolves and hostile markup renders inert.
+  - [x] 5. Dataset export (`claims`, `origins`, `citations`, `edges`, `verdicts` as JSONL) inside
+        the site; field reference in `docs/data-format.md`.
+  - [x] 6. CI (`.github/workflows/data.yml`): tests + `data check` on every PR and push; Pages
+        deploy on push to `main`. **Owner, once:** Settings → Pages → Source: GitHub Actions.
+  - [ ] ~~7. Issue templates for non-git contributors~~ — out of scope for MVP (owner, 2026-11-22).
+  - [x] 8. ADR 0001, `data/README.md`, root and template READMEs. The constitution amendment is
+        drafted in the ADR, not applied: it needs owner sign-off (R-04).
+
+- [ ] **F-18 · Re-author "Vaccines cause autism" in the template** — *Content · Principle I, II*
+  Its 2026-09-15 run skipped every evidence step (causal claims did), so the stored record has an
+  empty ledger, and it was not migrated in F-17. A causal claim needs a `prerequisite` factual
+  sub-claim with its own evidence, plus the Tree 2 fields (temporality, discriminating criterion,
+  supportive criteria). The transcript (`tools/manual-run/transcripts/vaccines-autism/`) holds
+  grades and marks for four sources from an earlier pass, which are a starting point, not a
+  finished record. Needs owner content review before it is published.
 
 - [ ] **F-01 · Real Tree 2/3/4 judgment depth** — *Methodology · Schema · Principle I*
   The highest-value unbuilt feature. Today `evaluateTree2/3/4` receive only their
@@ -142,6 +192,8 @@ Priority order. Depends-on lines are hard blockers; everything else can be reord
   hash check.
 
 - [ ] **F-05 · Snapshots and content hashes into the record** — *Schema · Principle V*
+  (2026-11-22: the gitignore half is fixed by F-17; `/runs/` is root-only and run records are
+  committed beside their transcripts. Hashes and snapshots are still missing.)
   `runs/` is gitignored, so the fetch archive (hash, status, final URL, timestamp) never reaches
   the repo. A cloner cannot offline-revalidate any committed record, and `evidenceFingerprint()`
   in `src-corpus/run-records.ts` cannot see a source that changed content at the same URL. Carry
@@ -150,7 +202,9 @@ Priority order. Depends-on lines are hard blockers; everything else can be reord
   answer; size and licensing of archived pages need a paragraph in the spec). Schema bump +
   migration.
 
-- [ ] **F-06 · Site-wide index across claims** — *Principle III*
+- [x] **F-06 · Site-wide index across claims** — *Principle III* — delivered by F-17 (the index
+  page lists top-level claims, every claim with its band and parents, and every source).
+  Original note:
   Explicitly out of scope in 005. A landing page listing every claim with its band (with
   definition inline, never a number), claim type, run date, caveats (manual-run, superseded,
   missing stamps), and parent/child links. Same renderer discipline as 005: escape at the
@@ -288,7 +342,8 @@ Priority order. Depends-on lines are hard blockers; everything else can be reord
   Add a `skippedSteps` list (or reuse the `skip-…` stamp convention) covering every hard-coded
   ledger field in `assembleLedger`. Render on the report under the process view. No band changes.
 
-- [ ] **RF-04 · Split `src-corpus/render-claim.ts`** (675 lines)
+- [x] **RF-04 · Split `src-corpus/render-claim.ts`** — obsolete: the file was retired in F-17;
+  its successor is `src-data/site/pages.ts`. Original note:
   One module per report section (`sections/verdict.ts`, `provenance.ts`, `evidence.ts`,
   `process.ts`, `stability.ts`), each a pure function returning the same allowlisted node
   structure `html.ts` accepts. Precondition for F-06 and F-07, which each add sections. Keep the

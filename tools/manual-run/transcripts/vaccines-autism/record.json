@@ -1,0 +1,111 @@
+{
+  "claim": "Vaccines cause autism.",
+  "slug": "vaccines-autism",
+  "result": {
+    "kind": "completed",
+    "ledger": {
+      "schemaVersion": "0.1.0",
+      "claimRestatement": "Vaccines cause autism.",
+      "classification": {
+        "primary": "causal",
+        "confidence": "high"
+      },
+      "screens": {
+        "falsifiability": "pass",
+        "priorPlausibility": "extraordinary"
+      },
+      "origins": [],
+      "warrants": [],
+      "rivals": [],
+      "diagnosticityEntries": [],
+      "adversarialStatus": "untested",
+      "silenceFinding": "none",
+      "steelman": {
+        "performed": false,
+        "revisionOccurred": false
+      },
+      "extraordinaryClusterSurvivedAdversarialTesting": false,
+      "treeExtension": {
+        "underlyingFactualBand": "contested",
+        "temporalityFinding": "absent",
+        "discriminatingCriterionMet": false,
+        "supportiveCriteriaCount": 0
+      }
+    },
+    "trace": {
+      "runId": "2cc229e5-c3c2-4600-9a56-00c57cc06fa8",
+      "requester": "josh-manual",
+      "modelIds": [
+        "claude-opus-5-manual-chat"
+      ],
+      "startedAt": "2026-09-15T13:11:38.084Z",
+      "completedAt": "2026-09-15T13:11:38.086Z",
+      "steps": [
+        {
+          "step": "harm-gate",
+          "modelId": "claude-opus-5-manual-chat",
+          "timestamp": "2026-09-15T13:11:38.085Z"
+        },
+        {
+          "step": "classify",
+          "modelId": "claude-opus-5-manual-chat",
+          "timestamp": "2026-09-15T13:11:38.086Z"
+        },
+        {
+          "step": "skip-evidence-steps:causal",
+          "modelId": "claude-opus-5-manual-chat",
+          "timestamp": "2026-09-15T13:11:38.086Z"
+        },
+        {
+          "step": "assemble-ledger",
+          "modelId": "claude-opus-5-manual-chat",
+          "timestamp": "2026-09-15T13:11:38.086Z"
+        }
+      ],
+      "remediationAttempts": [
+        {
+          "step": "harm-gate",
+          "attemptNumber": 1,
+          "violation": null,
+          "succeeded": true
+        },
+        {
+          "step": "classify",
+          "attemptNumber": 1,
+          "violation": null,
+          "succeeded": true
+        }
+      ]
+    }
+  },
+  "verdict": {
+    "band": "contested",
+    "qualifier": null,
+    "tree": "tree2_causal",
+    "conditionsMet": [
+      {
+        "id": "T2-INHERIT",
+        "protocolClause": "FR-025: underlying factual band did not reach Probable"
+      }
+    ],
+    "cappingConditions": [
+      {
+        "id": "T2-CAP-INHERIT",
+        "protocolClause": "causal claim inherits underlying factual band 'contested'"
+      }
+    ],
+    "engineVersion": "0.2.0",
+    "schemaVersion": "0.1.0",
+    "dependenceMap": null,
+    "residue": null,
+    "movedBy": null,
+    "refusalReason": null
+  },
+  "provenance": {
+    "producedBy": "tools/manual-run",
+    "llm": "claude-opus-5, answering each step prompt in an interactive session",
+    "reason": "Gemini Search grounding has no free-tier quota for accounts post-dating the 2.5 cutoff, blocking the automated path.",
+    "blindnessCaveat": "Principle II blindness is a discipline here, not an architectural guarantee: a single context answered every step. NOT a protocol-clean run.",
+    "recordedAt": "2026-09-15T13:11:38.088Z"
+  }
+}

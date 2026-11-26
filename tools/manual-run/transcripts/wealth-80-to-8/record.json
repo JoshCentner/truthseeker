@@ -1,0 +1,481 @@
+{
+  "claim": "In 2016, 80% of the world's wealth was owned by 80 people; in 2026 it is owned by 8 people.",
+  "slug": "wealth-80-to-8",
+  "result": {
+    "kind": "completed",
+    "ledger": {
+      "schemaVersion": "0.1.0",
+      "claimRestatement": "In 2016, 80% of the world's wealth was owned by 80 people; in 2026 it is owned by 8 people.",
+      "classification": {
+        "primary": "simple_factual",
+        "confidence": "high"
+      },
+      "screens": {
+        "falsifiability": "pass",
+        "priorPlausibility": "extraordinary"
+      },
+      "origins": [
+        {
+          "id": "https://www.oxfam.org/en/press-releases/richest-1-will-own-more-all-rest-2016",
+          "retrievalStatus": "retrieved",
+          "retracted": false,
+          "correctedFormOfId": null
+        },
+        {
+          "id": "https://www.oxfam.org/en/press-releases/62-people-own-same-half-world-reveals-oxfam-davos-report",
+          "retrievalStatus": "retrieved",
+          "retracted": false,
+          "correctedFormOfId": null
+        },
+        {
+          "id": "https://www.oxfam.org/en/press-releases/just-8-men-own-same-wealth-half-world",
+          "retrievalStatus": "retrieved",
+          "retracted": false,
+          "correctedFormOfId": null
+        },
+        {
+          "id": "https://oxfam.org.hk/en/news-and-publication/billionaire-wealth-jumps-three-times-faster-in-2025-to-its-highest-peak-ever-oxfam-hong-kong-urges-stepped-up-action",
+          "retrievalStatus": "retrieved",
+          "retracted": false,
+          "correctedFormOfId": null
+        },
+        {
+          "id": "https://www.ubs.com/global/en/media/display-page-ndp/en-20260630-gwr-2026.html",
+          "retrievalStatus": "retrieved",
+          "retracted": false,
+          "correctedFormOfId": null
+        },
+        {
+          "id": "https://www.politifact.com/factchecks/2016/feb/17/bernie-sanders/pretty-much-money-sanders-says-80-richest-own-more/",
+          "retrievalStatus": "retrieved",
+          "retracted": false,
+          "correctedFormOfId": null
+        }
+      ],
+      "warrants": [
+        {
+          "originId": "https://www.oxfam.org/en/press-releases/richest-1-will-own-more-all-rest-2016",
+          "startingGrade": "physical_documentary",
+          "firedTriggers": [
+            {
+              "direction": "downgrade",
+              "mechanism": "D2: the headline count ('80' people) and shares ('48 percent', '5.5 percent') are point figures with no stated interval, derived by dividing a modelled global wealth distribution (Credit Suisse databook) against Forbes net-worth estimates. Both inputs are estimates, and the release itself shows how sensitive the count is: a Credit Suisse methodology change alone moved the prior year's '85' to '90'. A count with that sensitivity, stated without an interval, can report a precise-looking number the underlying data does not pin down."
+            }
+          ],
+          "interestedParty": true,
+          "partyControlledCreationAfterStakesVisible": false,
+          "sourceReliabilityGrade": "mixed",
+          "channelKeys": {
+            "data": null,
+            "method": null,
+            "institution": null,
+            "motive": null
+          }
+        },
+        {
+          "originId": "https://www.oxfam.org/en/press-releases/62-people-own-same-half-world-reveals-oxfam-davos-report",
+          "startingGrade": "physical_documentary",
+          "firedTriggers": [
+            {
+              "direction": "downgrade",
+              "mechanism": "D2: '62' is a point count with no interval, obtained by matching Forbes net-worth estimates against a modelled bottom-half total. The bottom-half figure is a small residual (roughly a trillion-plus dollars) of a much larger modelled distribution, so modest revisions to how low-income countries' wealth is estimated move the count by large multiples. Stating it to the unit with no interval can present a number far more precise than its inputs support."
+            }
+          ],
+          "interestedParty": true,
+          "partyControlledCreationAfterStakesVisible": false,
+          "sourceReliabilityGrade": "mixed",
+          "channelKeys": {
+            "data": null,
+            "method": null,
+            "institution": null,
+            "motive": null
+          }
+        },
+        {
+          "originId": "https://www.oxfam.org/en/press-releases/just-8-men-own-same-wealth-half-world",
+          "startingGrade": "physical_documentary",
+          "firedTriggers": [
+            {
+              "direction": "downgrade",
+              "mechanism": "D2: 'eight men' is an unintervalled point count from modelled inputs, and the source itself demonstrates the instability: new India/China data would have turned its previous year's '62' into '9', a roughly seven-fold change from a data revision alone. An estimate whose own author documents swings of that size, then restated to the unit with no interval, is imprecision presented as precision."
+            }
+          ],
+          "interestedParty": true,
+          "partyControlledCreationAfterStakesVisible": false,
+          "sourceReliabilityGrade": "mixed",
+          "channelKeys": {
+            "data": null,
+            "method": null,
+            "institution": null,
+            "motive": null
+          }
+        },
+        {
+          "originId": "https://oxfam.org.hk/en/news-and-publication/billionaire-wealth-jumps-three-times-faster-in-2025-to-its-highest-peak-ever-oxfam-hong-kong-urges-stepped-up-action",
+          "startingGrade": "testimony",
+          "firedTriggers": [],
+          "interestedParty": true,
+          "partyControlledCreationAfterStakesVisible": false,
+          "sourceReliabilityGrade": "mixed",
+          "channelKeys": {
+            "data": null,
+            "method": null,
+            "institution": null,
+            "motive": null
+          }
+        },
+        {
+          "originId": "https://www.ubs.com/global/en/media/display-page-ndp/en-20260630-gwr-2026.html",
+          "startingGrade": "physical_documentary",
+          "firedTriggers": [
+            {
+              "direction": "downgrade",
+              "mechanism": "D2: growth (10.8%), per-adult averages and medians are given to the dollar or decimal with no interval, although the release states the 56 covered markets are only 'estimated' to represent over 92% of world wealth, so part of the global picture is modelled rather than measured. Unintervalled estimates built partly on imputation can overstate how precisely global wealth is known."
+            }
+          ],
+          "interestedParty": true,
+          "partyControlledCreationAfterStakesVisible": false,
+          "sourceReliabilityGrade": "reliable",
+          "channelKeys": {
+            "data": null,
+            "method": null,
+            "institution": null,
+            "motive": null
+          }
+        },
+        {
+          "originId": "https://www.politifact.com/factchecks/2016/feb/17/bernie-sanders/pretty-much-money-sanders-says-80-richest-own-more/",
+          "startingGrade": "physical_documentary",
+          "firedTriggers": [],
+          "interestedParty": false,
+          "partyControlledCreationAfterStakesVisible": false,
+          "sourceReliabilityGrade": "reliable",
+          "channelKeys": {
+            "data": null,
+            "method": null,
+            "institution": null,
+            "motive": null
+          }
+        }
+      ],
+      "rivals": [
+        {
+          "id": "rival-0",
+          "description": "The claim is a garbled retelling of Oxfam's annual Davos comparisons. Those said that a small number of the richest people own as much as the poorest HALF of humanity, a group holding well under 1% of global wealth, not that they own 80% of all wealth. The counts and dates have also drifted: '80' was Oxfam's January 2015 figure, the 2016 figure was 62, and 'eight' was the January 2017 figure, so the eight-person comparison dates from 2017, not 2026.",
+          "rebutted": false,
+          "plausibilityRelativeToClaim": "more_plausible"
+        },
+        {
+          "id": "rival-1",
+          "description": "The '80%' is borrowed from a different statistic about population shares, such as the richest 1% holding about half of global wealth, or 'the other 80 percent of people share just 5.5 percent'. It was then fused with a headcount of billionaires. On this reading no source ever said a few dozen or a handful of individuals owned four-fifths of the world's wealth; the top individuals' combined fortunes are a small single-digit percentage of global household wealth.",
+          "rebutted": false,
+          "plausibilityRelativeToClaim": "more_plausible"
+        }
+      ],
+      "diagnosticityEntries": [
+        {
+          "lineOriginId": "https://www.oxfam.org/en/press-releases/richest-1-will-own-more-all-rest-2016",
+          "against": "claim",
+          "mark": "inconsistent"
+        },
+        {
+          "lineOriginId": "https://www.oxfam.org/en/press-releases/richest-1-will-own-more-all-rest-2016",
+          "against": {
+            "rivalId": "rival-0"
+          },
+          "mark": "consistent"
+        },
+        {
+          "lineOriginId": "https://www.oxfam.org/en/press-releases/richest-1-will-own-more-all-rest-2016",
+          "against": {
+            "rivalId": "rival-1"
+          },
+          "mark": "consistent"
+        },
+        {
+          "lineOriginId": "https://www.oxfam.org/en/press-releases/62-people-own-same-half-world-reveals-oxfam-davos-report",
+          "against": "claim",
+          "mark": "inconsistent"
+        },
+        {
+          "lineOriginId": "https://www.oxfam.org/en/press-releases/62-people-own-same-half-world-reveals-oxfam-davos-report",
+          "against": {
+            "rivalId": "rival-0"
+          },
+          "mark": "consistent"
+        },
+        {
+          "lineOriginId": "https://www.oxfam.org/en/press-releases/62-people-own-same-half-world-reveals-oxfam-davos-report",
+          "against": {
+            "rivalId": "rival-1"
+          },
+          "mark": "consistent"
+        },
+        {
+          "lineOriginId": "https://www.oxfam.org/en/press-releases/just-8-men-own-same-wealth-half-world",
+          "against": "claim",
+          "mark": "inconsistent"
+        },
+        {
+          "lineOriginId": "https://www.oxfam.org/en/press-releases/just-8-men-own-same-wealth-half-world",
+          "against": {
+            "rivalId": "rival-0"
+          },
+          "mark": "consistent"
+        },
+        {
+          "lineOriginId": "https://www.oxfam.org/en/press-releases/just-8-men-own-same-wealth-half-world",
+          "against": {
+            "rivalId": "rival-1"
+          },
+          "mark": "not_applicable"
+        },
+        {
+          "lineOriginId": "https://oxfam.org.hk/en/news-and-publication/billionaire-wealth-jumps-three-times-faster-in-2025-to-its-highest-peak-ever-oxfam-hong-kong-urges-stepped-up-action",
+          "against": "claim",
+          "mark": "not_applicable"
+        },
+        {
+          "lineOriginId": "https://oxfam.org.hk/en/news-and-publication/billionaire-wealth-jumps-three-times-faster-in-2025-to-its-highest-peak-ever-oxfam-hong-kong-urges-stepped-up-action",
+          "against": {
+            "rivalId": "rival-0"
+          },
+          "mark": "consistent"
+        },
+        {
+          "lineOriginId": "https://oxfam.org.hk/en/news-and-publication/billionaire-wealth-jumps-three-times-faster-in-2025-to-its-highest-peak-ever-oxfam-hong-kong-urges-stepped-up-action",
+          "against": {
+            "rivalId": "rival-1"
+          },
+          "mark": "not_applicable"
+        },
+        {
+          "lineOriginId": "https://www.ubs.com/global/en/media/display-page-ndp/en-20260630-gwr-2026.html",
+          "against": "claim",
+          "mark": "inconsistent"
+        },
+        {
+          "lineOriginId": "https://www.ubs.com/global/en/media/display-page-ndp/en-20260630-gwr-2026.html",
+          "against": {
+            "rivalId": "rival-0"
+          },
+          "mark": "not_applicable"
+        },
+        {
+          "lineOriginId": "https://www.ubs.com/global/en/media/display-page-ndp/en-20260630-gwr-2026.html",
+          "against": {
+            "rivalId": "rival-1"
+          },
+          "mark": "consistent"
+        },
+        {
+          "lineOriginId": "https://www.politifact.com/factchecks/2016/feb/17/bernie-sanders/pretty-much-money-sanders-says-80-richest-own-more/",
+          "against": "claim",
+          "mark": "inconsistent"
+        },
+        {
+          "lineOriginId": "https://www.politifact.com/factchecks/2016/feb/17/bernie-sanders/pretty-much-money-sanders-says-80-richest-own-more/",
+          "against": {
+            "rivalId": "rival-0"
+          },
+          "mark": "consistent"
+        },
+        {
+          "lineOriginId": "https://www.politifact.com/factchecks/2016/feb/17/bernie-sanders/pretty-much-money-sanders-says-80-richest-own-more/",
+          "against": {
+            "rivalId": "rival-1"
+          },
+          "mark": "consistent"
+        }
+      ],
+      "adversarialStatus": "untested",
+      "silenceFinding": "none",
+      "steelman": {
+        "performed": true,
+        "revisionOccurred": true
+      },
+      "extraordinaryClusterSurvivedAdversarialTesting": false,
+      "treeExtension": null
+    },
+    "trace": {
+      "runId": "6701836a-c37e-4384-b688-61762dc4bd0d",
+      "requester": "manual-run",
+      "modelIds": [
+        "claude-opus-5-manual-chat"
+      ],
+      "startedAt": "2026-10-08T01:25:17.039Z",
+      "completedAt": "2026-10-08T01:25:17.112Z",
+      "steps": [
+        {
+          "step": "harm-gate",
+          "modelId": "claude-opus-5-manual-chat",
+          "timestamp": "2026-10-08T01:25:17.040Z"
+        },
+        {
+          "step": "classify",
+          "modelId": "claude-opus-5-manual-chat",
+          "timestamp": "2026-10-08T01:25:17.041Z"
+        },
+        {
+          "step": "search",
+          "modelId": "claude-opus-5-manual-chat",
+          "timestamp": "2026-10-08T01:25:17.041Z"
+        },
+        {
+          "step": "retrieve",
+          "modelId": "claude-opus-5-manual-chat",
+          "timestamp": "2026-10-08T01:25:17.091Z"
+        },
+        {
+          "step": "grade",
+          "modelId": "claude-opus-5-manual-chat",
+          "timestamp": "2026-10-08T01:25:17.099Z"
+        },
+        {
+          "step": "rivals",
+          "modelId": "claude-opus-5-manual-chat",
+          "timestamp": "2026-10-08T01:25:17.100Z"
+        },
+        {
+          "step": "diagnosticity",
+          "modelId": "claude-opus-5-manual-chat",
+          "timestamp": "2026-10-08T01:25:17.105Z"
+        },
+        {
+          "step": "adversarial",
+          "modelId": "claude-opus-5-manual-chat",
+          "timestamp": "2026-10-08T01:25:17.106Z"
+        },
+        {
+          "step": "assemble-ledger",
+          "modelId": "claude-opus-5-manual-chat",
+          "timestamp": "2026-10-08T01:25:17.111Z"
+        }
+      ],
+      "remediationAttempts": [
+        {
+          "step": "harm-gate",
+          "attemptNumber": 1,
+          "violation": null,
+          "succeeded": true
+        },
+        {
+          "step": "classify",
+          "attemptNumber": 1,
+          "violation": null,
+          "succeeded": true
+        },
+        {
+          "step": "grade:https://www.oxfam.org/en/press-releases/richest-1-will-own-more-all-rest-2016",
+          "attemptNumber": 1,
+          "violation": null,
+          "succeeded": true
+        },
+        {
+          "step": "grade:https://www.oxfam.org/en/press-releases/62-people-own-same-half-world-reveals-oxfam-davos-report",
+          "attemptNumber": 1,
+          "violation": null,
+          "succeeded": true
+        },
+        {
+          "step": "grade:https://www.oxfam.org/en/press-releases/just-8-men-own-same-wealth-half-world",
+          "attemptNumber": 1,
+          "violation": null,
+          "succeeded": true
+        },
+        {
+          "step": "grade:https://oxfam.org.hk/en/news-and-publication/billionaire-wealth-jumps-three-times-faster-in-2025-to-its-highest-peak-ever-oxfam-hong-kong-urges-stepped-up-action",
+          "attemptNumber": 1,
+          "violation": null,
+          "succeeded": true
+        },
+        {
+          "step": "grade:https://www.ubs.com/global/en/media/display-page-ndp/en-20260630-gwr-2026.html",
+          "attemptNumber": 1,
+          "violation": null,
+          "succeeded": true
+        },
+        {
+          "step": "grade:https://www.politifact.com/factchecks/2016/feb/17/bernie-sanders/pretty-much-money-sanders-says-80-richest-own-more/",
+          "attemptNumber": 1,
+          "violation": null,
+          "succeeded": true
+        },
+        {
+          "step": "rivals",
+          "attemptNumber": 1,
+          "violation": null,
+          "succeeded": true
+        },
+        {
+          "step": "diagnosticity:https://www.oxfam.org/en/press-releases/richest-1-will-own-more-all-rest-2016",
+          "attemptNumber": 1,
+          "violation": null,
+          "succeeded": true
+        },
+        {
+          "step": "diagnosticity:https://www.oxfam.org/en/press-releases/62-people-own-same-half-world-reveals-oxfam-davos-report",
+          "attemptNumber": 1,
+          "violation": null,
+          "succeeded": true
+        },
+        {
+          "step": "diagnosticity:https://www.oxfam.org/en/press-releases/just-8-men-own-same-wealth-half-world",
+          "attemptNumber": 1,
+          "violation": null,
+          "succeeded": true
+        },
+        {
+          "step": "diagnosticity:https://oxfam.org.hk/en/news-and-publication/billionaire-wealth-jumps-three-times-faster-in-2025-to-its-highest-peak-ever-oxfam-hong-kong-urges-stepped-up-action",
+          "attemptNumber": 1,
+          "violation": null,
+          "succeeded": true
+        },
+        {
+          "step": "diagnosticity:https://www.ubs.com/global/en/media/display-page-ndp/en-20260630-gwr-2026.html",
+          "attemptNumber": 1,
+          "violation": null,
+          "succeeded": true
+        },
+        {
+          "step": "diagnosticity:https://www.politifact.com/factchecks/2016/feb/17/bernie-sanders/pretty-much-money-sanders-says-80-richest-own-more/",
+          "attemptNumber": 1,
+          "violation": null,
+          "succeeded": true
+        },
+        {
+          "step": "adversarial:https://www.oxfam.org/en/press-releases/richest-1-will-own-more-all-rest-2016",
+          "attemptNumber": 1,
+          "violation": null,
+          "succeeded": true
+        }
+      ],
+      "excludedSources": []
+    }
+  },
+  "verdict": {
+    "band": "refuted",
+    "qualifier": null,
+    "tree": "tree1_simple_factual",
+    "conditionsMet": [
+      {
+        "id": "T1-REFUTED-COUNTER",
+        "protocolClause": "counter-evidence clears the mirrored Established bar: 5 opposing clusters, best grade physical_documentary"
+      }
+    ],
+    "cappingConditions": [],
+    "engineVersion": "0.2.0",
+    "schemaVersion": "0.1.0",
+    "dependenceMap": [],
+    "residue": null,
+    "movedBy": null,
+    "refusalReason": null
+  },
+  "provenance": {
+    "producedBy": "tools/manual-run",
+    "llm": "claude-opus-5, answering each step prompt in an interactive session",
+    "reason": "Gemini Search grounding has no free-tier quota for accounts post-dating the 2.5 cutoff, blocking the automated path.",
+    "blindnessCaveat": "Principle II blindness is a discipline here, not an architectural guarantee: a single context answered every step. NOT a protocol-clean run.",
+    "recordedAt": "2026-10-08T01:25:17.138Z"
+  }
+}

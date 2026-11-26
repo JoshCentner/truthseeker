@@ -1,0 +1,36 @@
+{
+  "lockVersion": 1,
+  "readerVersion": "0.3.0",
+  "engineVersion": "0.3.0",
+  "schemaVersion": "0.2.0",
+  "claims": {
+    "in-2016-80-of-the-world-s-wealth-was-owned-by-020e0082": {
+      "inputHash": "e11b057772f520eee8d7563b665e17402898610154cc9404bac886cf24dc8ea2",
+      "band": "unsupported",
+      "qualifier": null,
+      "tree": "aggregation",
+      "refusalReason": null
+    },
+    "in-2016-80-people-together-owned-80-of-the-e390ee93": {
+      "inputHash": "dddd1d352560f26778e330e6004e6d7d8a69886d06df42597b194d19074256bd",
+      "band": "unsupported",
+      "qualifier": null,
+      "tree": "tree1_simple_factual",
+      "refusalReason": null
+    },
+    "in-2026-8-people-together-own-80-of-the-world-s-bcb97579": {
+      "inputHash": "57154327d2461849d12cf90abf4b39d59a7370d829d6cc2e9fbecb9b9f720418",
+      "band": "unsupported",
+      "qualifier": null,
+      "tree": "tree1_simple_factual",
+      "refusalReason": null
+    },
+    "the-great-wall-of-china-is-visible-from-space-3df4fb19": {
+      "inputHash": "aa0a26c65057c8680ca2f91d5edab15ed4d17f51681bc7e6f3d299fd4be001ce",
+      "band": "refuted",
+      "qualifier": null,
+      "tree": "tree1_simple_factual",
+      "refusalReason": null
+    }
+  }
+}

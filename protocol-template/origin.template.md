@@ -1,7 +1,7 @@
 ---
-templateVersion: 0.2.0
+templateVersion: 0.3.0
 claimKind: origin
-id: <origin-id: short kebab-case, unique within the case; file name = <id>.md>
+id: <origin-id: short kebab-case, unique across data/origins/; file name = <id>.md>
 url: <where the origin itself was fetched, not a downstream copy>
 retrieved: <YYYY-MM-DD>
 retrievalStatus: <retrieved | could_not_retrieve>
@@ -17,8 +17,9 @@ channelMotive: <none | key for the interest it shares with other origins>
 
 <!--
 FILL-IN RULES
-- One file per ORIGIN (where the evidence first entered the record), in origins/. Grade it once;
-  every claim that cites it reuses the grade.
+- One file per ORIGIN (where the evidence first entered the record), in data/origins/. Grade it
+  once; every claim in the project that cites it reuses the grade. Check data/origins/ before
+  adding one: the same source must never have two files.
 - Only claim-INDEPENDENT facts go here. Claim-relative judgments (interested party, D3
   indirectness, diagnostic marks) go in the citing claim's Lines table and matrix.
 - Everything below must be verified by fetching at evaluation time. Memory is not evidence. If you
@@ -36,7 +37,7 @@ FIELD NOTES
 - startingGrade re_testable and physical_documentary are one engine grade (the top of the scale);
   write the one that is true, so a reader sees which.
 - Channel keys: two origins sharing ANY non-none key fall into one cluster (protocol Step 4). Use
-  the same key for the same dataset, method, institution or motive across the whole case, e.g.
+  the same key for the same dataset, method, institution or motive across the whole project, e.g.
   channelData: credit-suisse-gwr. One key per channel; if an origin rests on two datasets, key the
   one that carries the claim and say so under Provenance.
 -->

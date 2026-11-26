@@ -36,13 +36,13 @@ export default [
     },
   },
   {
-    // 005: the report generator carries the same determinism requirement as the
+    // 005/F-17: the site generator carries the same determinism requirement as the
     // engine (FR-030), for the same reason — if regenerating the site produces a
     // noisy diff, nobody reviews it. The single permitted exception is the
     // stamped generation timestamp, which carries an explicit disable and a
     // stated reason at its call site.
-    files: ['src-corpus/**/*.ts'],
-    ignores: ['src-corpus/tests/**'],
+    files: ['src-data/**/*.ts'],
+    ignores: ['src-data/tests/**'],
     languageOptions: {
       parser: tsParser,
       parserOptions: { sourceType: 'module' },

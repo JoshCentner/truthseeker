@@ -1,0 +1,62 @@
+# Checks every change, and publishes the claim site when main changes.
+#
+# Free on a public repository: GitHub Actions minutes and GitHub Pages hosting
+# cost nothing there. One-time setup, in the repository's Settings -> Pages:
+# set "Source" to "GitHub Actions". Nothing else is needed.
+name: data
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time; a newer push supersedes a queued one.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      # The engine's fixture suite plus the data reader and site tests. No key, no network.
+      - run: npm test
+      # Refuses any invalid record, and any band the committed lock does not record.
+      # Fix with: npm run data -- evaluate, then commit data/verdicts.lock.json.
+      - run: npm run data -- check
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run data -- build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist-site
+      - id: deployment
+        uses: actions/deploy-pages@v4
