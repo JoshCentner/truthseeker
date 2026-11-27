@@ -105,8 +105,9 @@ against.
 
 Priority order. Depends-on lines are hard blockers; everything else can be reordered.
 
-- [~] **F-17 · One flat data store in git, a navigable site, a dataset export** — *Architecture ·
-  Principle III* — branch `feat/flat-data-store`. Owner-directed on 2026-11-22, outside spec-kit:
+- [x] **F-17 · One flat data store in git, a navigable site, a dataset export** — *Architecture ·
+  Principle III* — merged to `main` as `d1bf8e3` on 2026-11-28. Open follow-ups: R-04 (constitution
+  sign-off), R-07, R-08, F-18, and enabling Pages (step 6). Owner-directed on 2026-11-22, outside spec-kit:
   the design record is `docs/adr/0001-git-markdown-data-store.md`. Decision: Markdown files in
   git are the source of truth; the site and a JSONL dataset are build outputs; no database. Every
   step was cut to what the system needs in order to work. Steps:
