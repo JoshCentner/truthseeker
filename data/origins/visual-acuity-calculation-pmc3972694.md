@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.3.0
+templateVersion: 0.4.0
 claimKind: origin
 id: visual-acuity-calculation-pmc3972694
 url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3972694

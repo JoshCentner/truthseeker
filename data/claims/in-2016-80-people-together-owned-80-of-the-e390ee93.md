@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.3.0
+templateVersion: 0.4.0
 claimKind: claim
 id: in-2016-80-people-together-owned-80-of-the-e390ee93
 canonicalRestatement: |
@@ -11,6 +11,10 @@ provenance: |
   section 3 names every mark that changed. One session answered every step, so blind grading
   (Constitution Principle II) held as a discipline, not by construction. Read it as a worked
   example, not a protocol-clean run.
+point: in-2016-fewer-than-100-of-the-world-s-richest-d619ab8d
+quantity: share of world household wealth held by the richest 80 people, in 2016
+quantityUnit: %
+claimedValue: 80
 type: simple_factual
 classificationConfidence: high
 alternativeType: none
@@ -89,6 +93,15 @@ Each mark is made on what the origin's own page says, plus arithmetic. Nothing f
 - **borrowed-80-percent**: C where the line also carries a population-share statistic that could be
   the source of "80%" (the top 1% near half; "the other 80 percent share 5.5 percent"); N for the
   2017 release, whose headline does not.
+
+### Values
+
+| Origin | Low | High | How it was read |
+|---|---|---|---|
+| oxfam-2015-80-people | — | 1 | The richest 80 own as much as the poorest half, which the page puts at under 1% of global wealth. |
+| politifact-2016 | — | 0.76 | The richest 80 hold under $2 trillion of about $263 trillion in total personal wealth: under 0.76%. |
+
+oxfam-2016-62-people and oxfam-2017-8-men give no figure for 80 people, so they state no value here.
 
 ## 4. Independence
 

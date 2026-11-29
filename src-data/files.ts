@@ -17,8 +17,8 @@ import type { ClaimType, DiagnosticMark } from '../src/index.js';
  * Nothing here computes a grade, a cluster or a band. Those are the engine's.
  */
 
-/** 0.3.0 added protocolClean and provenance to claims (ADR 0001). */
-export const TEMPLATE_VERSION = '0.3.0';
+/** 0.3.0 added protocolClean and provenance (ADR 0001). 0.4.0 added point and quantity (ADR 0002). */
+export const TEMPLATE_VERSION = '0.4.0';
 
 export class DataError extends Error {
   constructor(readonly problems: string[]) {
@@ -113,9 +113,36 @@ export interface ClaimFile {
   confidence: 'high' | 'medium' | 'low';
   alternativeType: ClaimType | null;
   needs: { id: string; role: EdgeRole }[];
+  /**
+   * The claim stating the point this one was making, with its figures corrected to what the
+   * evidence supports (protocol Step 1, strongest reasonable reading; Step 2, band the
+   * origin-supported version). Banded separately and shown beside this claim's band. It never
+   * feeds this claim's band: a wrong number must not borrow credibility from a true point.
+   */
+  point: string | null;
   /** null for an aggregated claim. */
   evaluated: EvaluatedFields | null;
+  /** null when the claim states no figure (`quantity: none`) or is aggregated. */
+  quantity: QuantitySpec | null;
   treeFields: TreeFields;
+}
+
+/** One source's reading of the claim's quantity: a point (low = high) or an interval, either end open. */
+export interface ValueRow {
+  originId: string;
+  low: number | null;
+  high: number | null;
+  /** How the figure was read off the source's own page, including any arithmetic. */
+  how: string;
+}
+
+export interface QuantitySpec {
+  /** What is being measured, in words. */
+  name: string;
+  unit: string;
+  /** The figure the claim states, or null when it states only a bound or no single number. */
+  claimed: number | null;
+  values: ValueRow[];
 }
 
 // ---------------------------------------------------------------------------
@@ -517,13 +544,19 @@ export function parseClaim(source: string, file: string, problems: string[]): Cl
   const alt = f.oneOf('alternativeType', ['none', ...CLAIM_TYPES] as const);
   const needs = parseNeeds(f, file, problems);
 
+  const point = f.keyOrNone('point');
+  if (point && point === id) problems.push(`${file}: point names the claim itself`);
+  if (point && needs.some((n) => n.id === point)) problems.push(`${file}: point "${point}" is also in needs; a point is never a sub-claim`);
+
   const decomposable = type === 'complex_system' ? f.yesNo('decomposable') : false;
   const aggregated = type === 'compound' || decomposable;
 
   let evaluated: EvaluatedFields | null = null;
+  let quantity: QuantitySpec | null = null;
   let treeFields: TreeFields = null;
   if (!aggregated) {
     evaluated = parseEvaluated(f, parsed.body, file, problems, type !== 'complex_system');
+    quantity = parseQuantity(f, parsed.body, file, problems, evaluated);
     if (type === 'causal') {
       const count = f.scalar('supportiveCriteriaCount');
       if (!/^[0-4]$/.test(count)) problems.push(`${file}: supportiveCriteriaCount must be 0-4 (consistency, mechanism, coherence, analogy)`);
@@ -571,9 +604,69 @@ export function parseClaim(source: string, file: string, problems: string[]): Cl
     confidence,
     alternativeType: alt === 'none' ? null : alt,
     needs,
+    point,
     evaluated,
+    quantity,
     treeFields,
   };
+}
+
+const VALUES_HEADER = ['Origin', 'Low', 'High', 'How it was read'];
+const NUMBER = /^-?\d+(\.\d+)?$/;
+const OPEN = new Set(['—', '-', 'none']);
+
+/**
+ * The claim's figure and what each source says it is (template 0.4.0). Required as
+ * `quantity: none` when the claim states no figure, so leaving it out is a choice an
+ * author made, not a field they never saw.
+ */
+function parseQuantity(f: Fields, body: string, file: string, problems: string[], evaluated: EvaluatedFields): QuantitySpec | null {
+  const name = f.scalar('quantity');
+  if (name === '' || name === 'none') return null;
+
+  const unit = f.scalar('quantityUnit');
+  const claimedRaw = f.scalar('claimedValue');
+  let claimed: number | null = null;
+  if (claimedRaw !== 'none' && claimedRaw !== '') {
+    if (NUMBER.test(claimedRaw)) claimed = Number(claimedRaw);
+    else problems.push(`${file}: claimedValue must be a plain number (no commas or units) or "none"`);
+  }
+
+  const table = findTable(parseTables(body), VALUES_HEADER);
+  if (!table) {
+    problems.push(`${file}: a claim with a quantity needs a Values table with header | ${VALUES_HEADER.join(' | ')} |`);
+    return { name, unit, claimed, values: [] };
+  }
+
+  const cited = new Set(evaluated.lines.map((l) => l.originId));
+  const bound = (cell: string | undefined, originId: string, which: string): number | null | undefined => {
+    const v = (cell ?? '').trim();
+    if (OPEN.has(v)) return null;
+    if (NUMBER.test(v)) return Number(v);
+    problems.push(`${file}: Values "${originId}" ${which} must be a plain number, or — for no bound`);
+    return undefined;
+  };
+
+  const values: ValueRow[] = [];
+  for (const [originId, lowCell, highCell, how] of table.rows) {
+    if (!originId || isPlaceholder(originId)) {
+      problems.push(`${file}: Values row with no origin id`);
+      continue;
+    }
+    if (!cited.has(originId)) problems.push(`${file}: Values cites "${originId}", which is not in the Lines table`);
+    if (values.some((v) => v.originId === originId)) problems.push(`${file}: Values lists "${originId}" twice`);
+    if (!how || isPlaceholder(how)) problems.push(`${file}: Values "${originId}" must say how the figure was read`);
+    const low = bound(lowCell, originId, 'Low');
+    const high = bound(highCell, originId, 'High');
+    if (low === undefined || high === undefined) continue;
+    if (low === null && high === null) {
+      problems.push(`${file}: Values "${originId}" has neither a low nor a high bound`);
+      continue;
+    }
+    if (low !== null && high !== null && low > high) problems.push(`${file}: Values "${originId}" Low is above High`);
+    values.push({ originId, low, high, how: how ?? '' });
+  }
+  return { name, unit, claimed, values };
 }
 
 // ---------------------------------------------------------------------------

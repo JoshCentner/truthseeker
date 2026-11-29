@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.3.0
+templateVersion: 0.4.0
 claimKind: claim
 id: the-great-wall-of-china-is-visible-from-space-3df4fb19
 canonicalRestatement: |
@@ -11,6 +11,8 @@ provenance: |
   addition is that the two NASA pages are keyed as sharing an institution, which the run never
   assessed. One session answered every step, so blind grading (Constitution Principle II) held as a
   discipline, not by construction. Read it as a worked example, not a protocol-clean run.
+point: none
+quantity: none
 type: simple_factual
 classificationConfidence: high
 alternativeType: none

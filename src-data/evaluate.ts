@@ -13,6 +13,7 @@ import {
   type DiagnosticityEntry,
 } from '../src/index.js';
 import type { Band } from '../src/schema/ledger.js';
+import { normalize } from '../src/normalize/index.js';
 import { readDataFiles, DataError, type ClaimFile, type OriginFile, type DataFiles } from './files.js';
 
 /**
@@ -23,7 +24,7 @@ import { readDataFiles, DataError, type ClaimFile, type OriginFile, type DataFil
  */
 
 /** Bumped whenever the template-to-ledger mapping changes, so every lock goes stale. */
-export const READER_VERSION = '0.3.0';
+export const READER_VERSION = '0.4.0';
 
 /** The committed record of every computed band, beside the files it was computed from. */
 export const LOCK_FILE = 'verdicts.lock.json';
@@ -36,6 +37,56 @@ export interface ClaimResult {
   inputHash: string;
   /** Claims that `need` this one, derived — never authored. */
   neededBy: string[];
+  /** Claims whose `point` is this one, derived — never authored. */
+  pointOf: string[];
+  /** What the surviving evidence says the claim's figure is; null when the claim states none. */
+  supported: SupportedRange | null;
+}
+
+/**
+ * The claim's figure as the evidence supports it (ADR 0002). Computed, never authored: the
+ * envelope of the values stated by sources that survive the engine's own grading, so a bare
+ * assertion can never widen it. Not a statistical confidence interval: the protocol has no
+ * statistical model, and inventing one would be a precision the evidence does not carry.
+ */
+export interface SupportedRange {
+  name: string;
+  unit: string;
+  claimed: number | null;
+  /** null = open: some counted source gives no bound on that side. Both null = no source counted. */
+  low: number | null;
+  high: number | null;
+  counted: { originId: string; low: number | null; high: number | null; how: string; clusterId: string }[];
+  /** Sources that stated a value but did not survive grading, so the range ignores them. */
+  excluded: { originId: string; low: number | null; high: number | null; how: string }[];
+  /** How many independent clusters the counted sources form. */
+  clusterCount: number;
+}
+
+/**
+ * Reads survival and clustering from the engine's own normalisation, so the range uses exactly
+ * the evidence the band used. normalize() is internal to the engine; it is called here, not
+ * re-implemented, because a second copy of the survival rule could drift from the first.
+ */
+function supportedRange(claim: ClaimFile, ledger: LedgerInput): SupportedRange | null {
+  const q = claim.quantity;
+  if (!q) return null;
+  const normalized = normalize(ledger);
+  const clusterOf = new Map(normalized.survivingLines.map((l) => [l.originId, l.clusterId ?? l.originId]));
+  const counted = q.values.filter((v) => clusterOf.has(v.originId)).map((v) => ({ ...v, clusterId: clusterOf.get(v.originId)! }));
+  const excluded = q.values.filter((v) => !clusterOf.has(v.originId));
+  const lows = counted.map((v) => v.low);
+  const highs = counted.map((v) => v.high);
+  return {
+    name: q.name,
+    unit: q.unit,
+    claimed: q.claimed,
+    low: counted.length === 0 || lows.includes(null) ? null : Math.min(...(lows as number[])),
+    high: counted.length === 0 || highs.includes(null) ? null : Math.max(...(highs as number[])),
+    counted,
+    excluded,
+    clusterCount: new Set(counted.map((v) => v.clusterId)).size,
+  };
 }
 
 export interface DataResult {
@@ -64,6 +115,13 @@ function topologicalOrder(files: DataFiles, problems: string[]): string[] {
   for (const claim of claims.values()) {
     for (const need of claim.needs) {
       if (!claims.has(need.id)) problems.push(`${claim.file}: needs "${need.id}", which has no file in claims/`);
+    }
+    if (claim.point) {
+      const target = claims.get(claim.point);
+      if (!target) problems.push(`${claim.file}: point "${claim.point}" has no file in claims/`);
+      else if (target.point) {
+        problems.push(`${claim.file}: point "${claim.point}" itself names a point; a point is the corrected claim, so it has none`);
+      }
     }
     for (const line of claim.evaluated?.lines ?? []) {
       const origin = origins.get(line.originId);
@@ -215,8 +273,10 @@ export function evaluateData(dir: string): DataResult {
 
   const { claims, origins } = files;
   const neededBy = new Map<string, string[]>();
+  const pointOf = new Map<string, string[]>();
   for (const claim of claims.values()) {
     for (const need of claim.needs) neededBy.set(need.id, [...(neededBy.get(need.id) ?? []), claim.id]);
+    if (claim.point) pointOf.set(claim.point, [...(pointOf.get(claim.point) ?? []), claim.id]);
   }
 
   const originHash = new Map([...origins.values()].map((o) => [o.id, sha256(o.source)]));
@@ -262,6 +322,9 @@ export function evaluateData(dir: string): DataResult {
       verdict,
       inputHash: sha256(hashInput),
       neededBy: (neededBy.get(id) ?? []).sort(),
+      pointOf: (pointOf.get(id) ?? []).sort(),
+      // Only from a ledger the engine accepted: a refused ledger has no survival to read.
+      supported: ledger && !verdict.refusalReason ? supportedRange(claim, ledger) : null,
     });
   }
 

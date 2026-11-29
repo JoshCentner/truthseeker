@@ -46,6 +46,8 @@ export function buildDataset(data: DataResult): Dataset {
     steelmanRevisedAssessment: claim.evaluated?.steelmanRevisedAssessment ?? null,
     extraordinaryClusterSurvived: claim.evaluated?.extraordinaryClusterSurvived ?? null,
     treeFields: claim.treeFields,
+    point: claim.point,
+    quantity: claim.quantity ? { name: claim.quantity.name, unit: claim.quantity.unit, claimedValue: claim.quantity.claimed } : null,
     rivals: claim.evaluated?.rivals ?? [],
     sourceFile: `data/claims/${claim.id}.md`,
   }));
@@ -71,6 +73,7 @@ export function buildDataset(data: DataResult): Dataset {
     (claim.evaluated?.lines ?? [])
       .map((line) => {
         const row = claim.evaluated!.matrix.find((m) => m.originId === line.originId)!;
+        const value = claim.quantity?.values.find((v) => v.originId === line.originId) ?? null;
         return {
           claimId: claim.id,
           originId: line.originId,
@@ -79,14 +82,17 @@ export function buildDataset(data: DataResult): Dataset {
           d3Mechanism: line.d3Mechanism,
           claimMark: row.claim,
           rivalMarks: row.rivals,
+          value: value ? { low: value.low, high: value.high, how: value.how } : null,
         };
       })
       .sort((a, b) => a.originId.localeCompare(b.originId)),
   );
 
-  const edges = results.flatMap(({ claim }) =>
-    claim.needs.map((n) => ({ from: claim.id, to: n.id, role: n.role })).sort((a, b) => a.to.localeCompare(b.to)),
-  );
+  const edges = results.flatMap(({ claim }) => [
+    ...claim.needs.map((n) => ({ from: claim.id, to: n.id, role: n.role as string })).sort((a, b) => a.to.localeCompare(b.to)),
+    // Not a dependency: the point never feeds the claim's band (ADR 0002).
+    ...(claim.point ? [{ from: claim.id, to: claim.point, role: 'point' }] : []),
+  ]);
 
   const verdicts = results.map((r) => ({
     claimId: r.claim.id,
@@ -97,6 +103,16 @@ export function buildDataset(data: DataResult): Dataset {
     cappingConditions: r.verdict.cappingConditions,
     dependenceMap: r.verdict.dependenceMap,
     refusalReason: r.verdict.refusalReason,
+    supported: r.supported
+      ? {
+          low: r.supported.low,
+          high: r.supported.high,
+          unit: r.supported.unit,
+          clusterCount: r.supported.clusterCount,
+          countedOrigins: r.supported.counted.map((c) => c.originId),
+          excludedOrigins: r.supported.excluded.map((c) => c.originId),
+        }
+      : null,
     inputHash: r.inputHash,
     ...stamp,
   }));

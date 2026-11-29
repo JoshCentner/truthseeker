@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.3.0
+templateVersion: 0.4.0
 claimKind: origin
 id: ubs-gwr-2026
 url: https://www.ubs.com/global/en/media/display-page-ndp/en-20260630-gwr-2026.html

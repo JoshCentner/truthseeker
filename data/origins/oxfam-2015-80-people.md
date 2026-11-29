@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.3.0
+templateVersion: 0.4.0
 claimKind: origin
 id: oxfam-2015-80-people
 url: https://www.oxfam.org/en/press-releases/richest-1-will-own-more-all-rest-2016

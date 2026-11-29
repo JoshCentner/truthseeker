@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.3.0
+templateVersion: 0.4.0
 claimKind: origin
 id: oxfam-2016-62-people
 url: https://www.oxfam.org/en/press-releases/62-people-own-same-half-world-reveals-oxfam-davos-report

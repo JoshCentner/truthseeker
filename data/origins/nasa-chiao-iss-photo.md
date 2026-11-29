@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.3.0
+templateVersion: 0.4.0
 claimKind: origin
 id: nasa-chiao-iss-photo
 url: https://www.nasa.gov/vision/space/workinginspace/great_wall.html

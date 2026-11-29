@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.3.0
+templateVersion: 0.4.0
 claimKind: claim
 id: in-2016-80-of-the-world-s-wealth-was-owned-by-020e0082
 canonicalRestatement: |
@@ -11,6 +11,7 @@ provenance: |
   each sub-claim's section 3 names every mark that changed. One session answered every step, so blind grading
   (Constitution Principle II) held as a discipline, not by construction. Read it as a worked
   example, not a protocol-clean run.
+point: fewer-than-100-of-the-world-s-richest-people-86c53337
 type: compound
 classificationConfidence: high
 alternativeType: none
@@ -86,6 +87,7 @@ Computed by the engine, never written here. It is shown at the top of this recor
 **Exactly what was banded:** the sentence as worded, read as total personal net wealth.
 **Adjacent claims a reader may conflate with it** (each is unevaluated here unless linked):
 - "The richest 80 (2015) / 62 (2016) / 8 (2017) people own as much as the poorest half of the
-  world." This is what the Oxfam origins actually say. Not banded here.
+  world." This is what the Oxfam origins actually say. Banded separately as this claim's point
+  (`point` in the frontmatter), shown beside this claim's band.
 - "Wealth inequality is rising." Not banded here.
 - "The top 1% own about half of global wealth." Not banded here.

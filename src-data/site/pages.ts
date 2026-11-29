@@ -138,6 +138,119 @@ function renderVerdict(r: ClaimResult, terms: Terms): Html {
   ]);
 }
 
+/** A figure with its unit: "0.72%", "62 people". */
+function withUnit(n: number, unit: string): string {
+  return unit === '%' ? `${n}%` : `${n} ${unit}`;
+}
+
+/** An interval in words, either end possibly open. */
+export function describeRange(low: number | null, high: number | null, unit: string): string {
+  if (low !== null && high !== null) return low === high ? withUnit(low, unit) : `${unit === '%' ? low : withUnit(low, unit)} to ${withUnit(high, unit)}`;
+  if (high !== null) return `at most ${withUnit(high, unit)}`;
+  if (low !== null) return `at least ${withUnit(low, unit)}`;
+  return 'no bound stated';
+}
+
+/**
+ * ADR 0002: where the claim states a figure, what the surviving evidence says the figure is,
+ * directly under the band. A claim can be wrong on its number and right on its point; this is
+ * the number half, and renderPoint is the other.
+ */
+function renderSupported(r: ClaimResult): Html {
+  const s = r.supported;
+  if (!s) return empty;
+  const supported =
+    s.counted.length === 0
+      ? 'No source that survives grading states this figure.'
+      : `${describeRange(s.low, s.high, s.unit)}, across ${s.counted.length} ${s.counted.length === 1 ? 'source' : 'sources'} in ${s.clusterCount} independent ${s.clusterCount === 1 ? 'cluster' : 'clusters'}.`;
+  const row = (v: { originId: string; low: number | null; high: number | null; how: string }) =>
+    el(
+      'li',
+      {},
+      pageLink(originHref(v.originId, UP), escapeText(v.originId)),
+      escapeText(`: ${describeRange(v.low, v.high, s.unit)}. ${v.how}`),
+    );
+  return join([
+    el('h2', {}, escapeText('What the evidence supports')),
+    el(
+      'dl',
+      { class: 'meta' },
+      metaRow('Measured', escapeText(s.name)),
+      metaRow('The claim says', escapeText(s.claimed === null ? 'no single figure' : withUnit(s.claimed, s.unit))),
+      metaRow('The evidence supports', el('strong', {}, escapeText(supported))),
+    ),
+    s.counted.length ? el('ul', {}, join(s.counted.map(row))) : empty,
+    s.excluded.length
+      ? join([
+          el('p', { class: 'group-note' }, escapeText('Stated a figure but did not survive grading, so it is not counted:')),
+          el('ul', {}, join(s.excluded.map(row))),
+        ])
+      : empty,
+    el(
+      'p',
+      { class: 'group-note' },
+      escapeText(
+        'Computed from the figures each source states, counting only sources that survive grading, so a bare assertion cannot widen it. It is the spread of the surviving estimates, not a statistical confidence interval. Sources in one cluster share a dataset, method, institution or motive, so they are not independent checks on each other.',
+      ),
+    ),
+  ]);
+}
+
+/** ADR 0002: the point the claim was making, with corrected figures, banded on its own evidence. */
+function renderPoint(r: ClaimResult, data: DataResult, terms: Terms): Html {
+  const parts: Html[] = [];
+  if (r.claim.point) {
+    const p = data.results.get(r.claim.point)!;
+    parts.push(
+      el('h2', {}, escapeText('The point it was making')),
+      el(
+        'p',
+        { class: 'group-note' },
+        escapeText(
+          'The band above is for the claim exactly as worded. This is the point behind it, restated with figures the evidence supports and banded separately on its own evidence. Neither band borrows from the other.',
+        ),
+      ),
+      el(
+        'ul',
+        { class: 'cards' },
+        el(
+          'li',
+          { class: `card band-${p.verdict.band ?? 'none'}` },
+          pageLink(claimHref(p.claim.id, UP), escapeText(p.claim.restatement), { class: 'card-title' }),
+          el('p', { class: 'card-meta' }, chip(p.verdict.band, terms), escapeText('Open it for its evidence')),
+        ),
+      ),
+    );
+  }
+  if (r.pointOf.length) {
+    parts.push(
+      el(
+        'div',
+        { class: 'part-of' },
+        escapeText('The point behind:'),
+        el(
+          'ul',
+          {},
+          join(
+            r.pointOf.map((id) => {
+              const literal = data.results.get(id)!;
+              return el('li', {}, escapeText('← '), pageLink(claimHref(id, UP), escapeText(literal.claim.restatement)), escapeText(' — '), chip(literal.verdict.band, terms));
+            }),
+          ),
+        ),
+      ),
+    );
+  }
+  return join(parts);
+}
+
+/** "Its point: <band>" on a card, linking to the point claim. */
+function pointMeta(r: ClaimResult, data: DataResult, terms: Terms, prefix: string): Html {
+  if (!r.claim.point) return empty;
+  const p = data.results.get(r.claim.point)!;
+  return join([escapeText(' · its point: '), chip(p.verdict.band, terms), escapeText(' '), pageLink(claimHref(p.claim.id, prefix), escapeText('see'))]);
+}
+
 function renderProvenance(r: ClaimResult): Html {
   const body = renderMarkdown(r.claim.provenance);
   // SC-005: placed before any evidence and behind no interaction, so nobody
@@ -159,7 +272,7 @@ function renderRestsOn(r: ClaimResult, data: DataResult, terms: Terms): Html {
       'li',
       { class: `card band-${child.verdict.band ?? 'none'}` },
       pageLink(claimHref(need.id, UP), escapeText(child.claim.restatement), { class: 'card-title' }),
-      el('p', { class: 'card-meta' }, chip(child.verdict.band, terms), terms.pair(need.role)),
+      el('p', { class: 'card-meta' }, chip(child.verdict.band, terms), terms.pair(need.role), pointMeta(child, data, terms, UP)),
     );
   });
   return join([
@@ -408,6 +521,8 @@ export function renderClaimPage(r: ClaimResult, data: DataResult, options: SiteO
       el('p', { class: 'claim-id' }, escapeText(claim.id)),
     ),
     renderVerdict(r, terms),
+    renderSupported(r),
+    renderPoint(r, data, terms),
     renderProvenance(r),
     renderRestsOn(r, data, terms),
     renderConditions(r),
@@ -533,7 +648,8 @@ export const DATASET_TABLES = ['claims', 'origins', 'citations', 'edges', 'verdi
 export function renderIndexPage(data: DataResult, options: SiteOptions): string {
   const terms = new Terms();
   const all = [...data.results.values()].sort((a, b) => a.claim.id.localeCompare(b.claim.id));
-  const roots = all.filter((r) => r.neededBy.length === 0);
+  // A point claim is reached from the claim it corrects, so it is not a separate starting place.
+  const roots = all.filter((r) => r.neededBy.length === 0 && r.pointOf.length === 0);
 
   const rootCards = roots.map((r) => {
     const subs = r.claim.needs.length;
@@ -547,20 +663,24 @@ export function renderIndexPage(data: DataResult, options: SiteOptions): string 
         chip(r.verdict.band, terms),
         escapeText(terms.plain(r.claim.type)),
         subs ? escapeText(` · rests on ${subs} sub-${subs === 1 ? 'claim' : 'claims'}`) : empty,
+        pointMeta(r, data, terms, ''),
         r.claim.protocolClean ? empty : el('span', { class: 'caveat-mark' }, escapeText(' · worked example, not protocol-clean')),
       ),
     );
   });
 
   const claimRows = all.map((r) => {
-    const parents = parentsOf(r, data);
+    const links = [
+      ...parentsOf(r, data).map((p) => pageLink(claimHref(p.id, ''), escapeText(p.restatement))),
+      ...r.pointOf.map((id) => join([escapeText('the point behind: '), pageLink(claimHref(id, ''), escapeText(data.results.get(id)!.claim.restatement))])),
+    ];
     return el(
       'tr',
       {},
       el('td', {}, pageLink(claimHref(r.claim.id, ''), escapeText(r.claim.restatement))),
       el('td', {}, chip(r.verdict.band, terms)),
       el('td', {}, escapeText(terms.plain(r.claim.type))),
-      el('td', {}, parents.length ? join(parents.map((p) => pageLink(claimHref(p.id, ''), escapeText(p.restatement))), el('br', {})) : escapeText('—')),
+      el('td', {}, links.length ? join(links, el('br', {})) : escapeText('—')),
     );
   });
 
@@ -608,7 +728,7 @@ export function renderIndexPage(data: DataResult, options: SiteOptions): string 
     el(
       'div',
       { class: 'scroll-x' },
-      el('table', {}, el('thead', {}, el('tr', {}, th('Claim'), th('Band'), th('Type'), th('Part of'))), el('tbody', {}, join(claimRows))),
+      el('table', {}, el('thead', {}, el('tr', {}, th('Claim'), th('Band'), th('Type'), th('Part of, or the point behind'))), el('tbody', {}, join(claimRows))),
     ),
     el('h2', {}, escapeText('Sources')),
     el('p', { class: 'group-note' }, escapeText('Each source is graded once and shared by every claim that cites it.')),

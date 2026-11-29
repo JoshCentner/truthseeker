@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.3.0
+templateVersion: 0.4.0
 claimKind: claim
 id: in-2026-8-people-together-own-80-of-the-world-s-bcb97579
 canonicalRestatement: |
@@ -11,6 +11,10 @@ provenance: |
   section 3 names every mark that changed. One session answered every step, so blind grading
   (Constitution Principle II) held as a discipline, not by construction. Read it as a worked
   example, not a protocol-clean run.
+point: in-2026-fewer-than-100-of-the-world-s-richest-df5e3df1
+quantity: share of world household wealth held by the richest 8 people, in 2026
+quantityUnit: %
+claimedValue: 80
 type: simple_factual
 classificationConfidence: high
 alternativeType: none
@@ -89,6 +93,15 @@ Each mark is made on what the origin's own page says, plus arithmetic. Nothing f
   sub-claim), and for 2026 it is a decade-old proxy besides. It is the origin of the circulating "8",
   which is why fabrication is I and mundane is C. After D2 and D3 it grades at testimony, which still
   survives, so its I against fabrication counts.
+
+### Values
+
+| Origin | Low | High | How it was read |
+|---|---|---|---|
+| oxfam-hk-2026 | — | 22 | The richest person holds about $0.5 trillion, so the richest 8 hold at most about $4 trillion, while billionaires alone hold $18.3 trillion. $4 trillion is at most 22% of billionaire wealth, and world household wealth is far larger, so the real share is well under this. |
+
+A loose upper bound: the page gives no total for world household wealth. The Forbes 2026 list and a
+world wealth total from a source outside the wealth series would tighten it a great deal.
 
 ## 4. Independence
 
