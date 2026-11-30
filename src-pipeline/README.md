@@ -33,7 +33,8 @@ echo "$MY_KEY" | npm run pipeline -- "The claim you want checked" --key-stdin
 
 Never pass a key as a `--key` flag — it would be visible in shell history and `ps` output to any
 other process on the same machine (see `research.md` §5). Exit codes distinguish outcomes:
-`0` completed, `1` rejected, `2` needs human review, `3` authorization failed, `4` usage error.
+`0` completed, `1` rejected, `2` needs human review, `3` authorization failed, `4` usage error,
+`5` unexpected error, `6` needs clarification.
 
 ## Public contract
 

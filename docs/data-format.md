@@ -39,6 +39,8 @@ always produce identical bytes.
 | `provenance` | how the record was produced, in the contributor's words |
 | `falsifiable` … `extraordinaryClusterSurvived` | the claim's screens and tests; null for aggregated claims |
 | `treeFields` | Tree 2/3/4 inputs, or null |
+| `point` | id of the claim stating this claim's point with figures the evidence supports, or null. Banded separately; it never feeds this claim's band |
+| `quantity` | `{name, unit, claimedValue}` for a claim that states a figure (`claimedValue` null when it states only a bound), or null |
 | `rivals` | `[{id, statement, plausibility}]`; plausibility null for rivals marked n/a |
 | `sourceFile` | the Markdown file this row came from |
 
@@ -66,13 +68,14 @@ One row per (claim, origin) pair: the judgments that depend on which claim the s
 | `d3Mechanism` | the D3 indirectness downgrade for this claim only, or null |
 | `claimMark` | `consistent`, `inconsistent` or `not_applicable` against the claim |
 | `rivalMarks` | the same, per live rival id |
+| `value` | `{low, high, how}`: the figure this origin states for the claim's quantity (either bound null when open), or null |
 
 ### edges.jsonl
 
 | Field | Meaning |
 |---|---|
-| `from`, `to` | the parent claim needs the child claim |
-| `role` | `load_bearing`, `supplementary`, or `prerequisite` (a causal claim's underlying fact) |
+| `from`, `to` | the parent claim needs the child claim, or, for role `point`, `to` is the point `from` was making |
+| `role` | `load_bearing`, `supplementary`, or `prerequisite` (a causal claim's underlying fact); `point` is not a dependency and never feeds a band, so leave it out when walking what a band rests on |
 
 ### verdicts.jsonl
 
@@ -83,6 +86,7 @@ One row per (claim, origin) pair: the judgments that depend on which claim the s
 | `conditionsMet`, `cappingConditions` | `[{id, protocolClause}]`, each naming the rule that applied |
 | `dependenceMap` | clusters the engine computed: `[{clusterId, channels, memberLineIds}]` |
 | `refusalReason` | why no band, or null |
+| `supported` | for a claim with a quantity: `{low, high, unit, clusterCount, countedOrigins, excludedOrigins}`, the spread of the figures stated by origins that survive grading (a bound is null when open). Not a statistical confidence interval. null otherwise |
 | `inputHash` | hash of everything the band rests on; equals the entry in `verdicts.lock.json` |
 | `templateVersion`, `readerVersion`, `engineVersion`, `schemaVersion` | what produced it |
 
