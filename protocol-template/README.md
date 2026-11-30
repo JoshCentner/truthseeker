@@ -1,6 +1,6 @@
 # Protocol template
 
-Fill-in files for one run of `AGENT-PROTOCOL-v3.md` (template 0.3.0). Every record in the project
+Fill-in files for one run of `AGENT-PROTOCOL-v3.md` (template 0.4.0). Every record in the project
 lives in one flat folder, shared by all claims (`docs/adr/0001-git-markdown-data-store.md`):
 
 ```text
@@ -76,8 +76,12 @@ lists of literal strings; keys `[A-Za-z][A-Za-z0-9_]*`; no comments, no nesting,
 | `needs` prerequisite | `Tree2Extension.underlyingFactualBand` (computed band of that claim) |
 | `counterAdversarialStatus` | `counterAdversarialStatus` (consumed by Tree 1 once spec 006 lands) |
 | `protocolClean`, `provenance` | not read by the engine; shown on the site and in the dataset |
+| `point` | not read by the engine; the named claim is banded on its own and shown beside this one |
+| `quantity` + Values table | not read by the engine; the site shows the range the surviving origins support |
 
 Version history: 0.1.0 (first draft, no reader). 0.2.0: engine-complete fields, machine-read
 tables, derived claim ids, computed clusters and rival rebuttal, Tree 2/3/4 fields, steelman for
 the claim. 0.3.0: one project-wide `data/` folder instead of case folders; required
-`protocolClean` and `provenance`; origin `retrieved` must be a date.
+`protocolClean` and `provenance`; origin `retrieved` must be a date. 0.4.0: required `point` on
+every claim and `quantity` on every claim that is not aggregated, with a Values table when it
+states a figure.

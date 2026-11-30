@@ -4,7 +4,7 @@ import path from 'node:path';
 import { runOrchestration } from '../../src-pipeline/index.js';
 import { evaluate } from '../../src/index.js';
 import { ManualLlmClient, NeedsHumanResponse, type TranscriptEntry } from './manual-client.mjs';
-import { claimIdFor } from '../../src-corpus/identity.js';
+import { claimIdFor } from '../../src-data/identity.js';
 
 const ROOT = process.cwd();
 

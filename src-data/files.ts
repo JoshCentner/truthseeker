@@ -5,7 +5,7 @@ import { claimIdFor } from './identity.js';
 import type { ClaimType, DiagnosticMark } from '../src/index.js';
 
 /**
- * Reader for the fill-in templates in protocol-template/ (template 0.3.0).
+ * Reader for the fill-in templates in protocol-template/ (TEMPLATE_VERSION below).
  *
  * The data is one flat folder (docs/adr/0001-git-markdown-data-store.md):
  * data/claims/*.md and data/origins/*.md, shared by every claim in the

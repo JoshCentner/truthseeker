@@ -521,9 +521,10 @@ export function renderClaimPage(r: ClaimResult, data: DataResult, options: SiteO
       el('p', { class: 'claim-id' }, escapeText(claim.id)),
     ),
     renderVerdict(r, terms),
+    // SC-005: before the supported figure, which already lists sources and what they state.
+    renderProvenance(r),
     renderSupported(r),
     renderPoint(r, data, terms),
-    renderProvenance(r),
     renderRestsOn(r, data, terms),
     renderConditions(r),
     renderEvidence(r, data, terms),

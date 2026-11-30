@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.3.0
+templateVersion: 0.4.0
 claimKind: origin
 id: <origin-id: short kebab-case, unique across data/origins/; file name = <id>.md>
 url: <where the origin itself was fetched, not a downstream copy>

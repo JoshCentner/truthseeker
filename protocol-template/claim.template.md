@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.3.0
+templateVersion: 0.4.0
 claimKind: claim
 id: <derived from canonicalRestatement; run: npm run data -- id "<restatement>">
 canonicalRestatement: |
@@ -7,6 +7,10 @@ canonicalRestatement: |
 protocolClean: <yes | no>
 provenance: |
   <who or what produced this record, when, from what, and anything that weakens it>
+point: <none | claim-id of the point this claim was making, with figures the evidence supports>
+quantity: <none | what the claim's figure measures, in words>
+quantityUnit: <unit, e.g. % or people; omit when quantity is none>
+claimedValue: <the figure the claim states, a plain number, or none; omit when quantity is none>
 type: <compound | simple_factual | causal | predictive | complex_system>
 classificationConfidence: <high | medium | low>
 alternativeType: <none | simple_factual | causal | predictive | complex_system>
@@ -32,6 +36,12 @@ FILL-IN RULES
   step is `no`, and the site says so above the evidence. provenance says how, in plain words.
 - `needs` points DOWN at sub-claims. Never write who depends on this claim; the tool derives that.
   No sub-claims: write `needs: none`.
+- `point` names a separate claim: this one's point, restated with the figures the evidence supports
+  (protocol Step 1, strongest reasonable reading). It is banded on its own evidence and shown beside
+  this claim's band, and it never feeds this claim's band: a wrong number must not borrow
+  credibility from a true point. It is never also in `needs`. No such claim: `point: none`.
+- `quantity` is required on every claim that is not aggregated: `quantity: none` when the claim
+  states no figure. With a quantity, fill the Values table in section 3.
 - The origins this claim cites are the rows of the Lines table in section 3. There is no separate list.
 - Never write a band, a final warrant grade, a cluster, or whether a rival is rebutted. The engine
   computes all four from what you write here and in origins/.
@@ -40,7 +50,8 @@ FILL-IN RULES
 - Write "n/a: <why>" rather than leaving a prose section blank. Delete this comment block.
 
 WHICH FIELDS APPLY
-- type: compound    -> `needs` only (load_bearing / supplementary). No Lines, matrix or rivals.
+- type: compound    -> `needs` only (load_bearing / supplementary). No Lines, matrix, rivals,
+                       quantity fields or Values.
                        The band is the aggregation of the sub-claims (protocol: Aggregation).
 - simple_factual    -> Lines, matrix, rivals. `needs: none`.
 - causal            -> as simple_factual, plus exactly one `prerequisite` need (the underlying
@@ -116,6 +127,19 @@ and counts a rival as rebutted when any surviving line marks it I.
 ### Notes on the marks
 
 <why each non-obvious mark is what it is>
+
+### Values
+
+Only when `quantity` is not none. One row per cited origin that states the figure.
+
+| Origin | Low | High | How it was read |
+|---|---|---|---|
+| <origin-id> | <number, or — for no lower bound> | <number, or — for no upper bound> | <how the figure was read off the origin's own page, including any arithmetic> |
+
+A single figure has Low = High. Every origin must be in the Lines table. Plain numbers only: no
+commas or units. The site shows the spread across the origins that survive grading, so a source
+that is set aside does not widen it. If no origin states the figure, keep the header with no rows
+and say so here.
 
 ## 4. Independence
 

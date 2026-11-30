@@ -12,6 +12,10 @@ const TOP = 'in-2016-80-of-the-world-s-wealth-was-owned-by-020e0082';
 const Y2016 = 'in-2016-80-people-together-owned-80-of-the-e390ee93';
 const Y2026 = 'in-2026-8-people-together-own-80-of-the-world-s-bcb97579';
 const WALL = 'the-great-wall-of-china-is-visible-from-space-3df4fb19';
+/** The corrected-figure claims (template 0.4.0 `point`): 2016, 2026, and the compound over both. */
+const POINT = 'fewer-than-100-of-the-world-s-richest-people-86c53337';
+const POINT2016 = 'in-2016-fewer-than-100-of-the-world-s-richest-d619ab8d';
+const POINT2026 = 'in-2026-fewer-than-100-of-the-world-s-richest-df5e3df1';
 const SITE = { repository: 'example/truthseeker', branch: 'main' };
 
 let tmp: string;
@@ -43,7 +47,9 @@ const problemsOf = (dir: string): string[] => {
 describe('the committed data: data/', () => {
   it('validates and bands every claim', () => {
     const result = evaluateData(DATA);
-    expect([...result.results.keys()].sort()).toEqual([TOP, Y2016, Y2026, WALL].sort());
+    const onDisk = fs.readdirSync(path.join(DATA, 'claims')).map((f) => f.replace(/\.md$/, ''));
+    expect([...result.results.keys()].sort()).toEqual(onDisk.sort());
+    expect(onDisk).toEqual(expect.arrayContaining([TOP, Y2016, Y2026, WALL]));
     for (const r of result.results.values()) {
       expect(r.verdict.refusalReason).toBeNull();
       expect(r.verdict.band).not.toBeNull();
@@ -129,7 +135,8 @@ describe('staleness', () => {
     const lock = lockFor(evaluateData(tmp));
     edit('origins/oxfam-2017-8-men.md', 'reliability: mixed', 'reliability: unknown');
     const stale = compareLock(evaluateData(tmp), lock).stale.map((s) => s.id).sort();
-    expect(stale).toEqual([TOP, Y2016, Y2026].sort());
+    // Cited by both literal claims and both point claims; each compound above them follows.
+    expect(stale).toEqual([TOP, Y2016, Y2026, POINT, POINT2016, POINT2026].sort());
   });
 
   it('prose-only edits still count: the band rests on the whole file a reviewer signs off', () => {
@@ -158,6 +165,17 @@ describe('authoring errors are reported, all at once, naming the file', () => {
     const originProblems: string[] = [];
     parseOrigin(fs.readFileSync('protocol-template/origin.template.md', 'utf8'), 'origins/x.md', originProblems);
     expect(originProblems.some((p) => p.includes('placeholder'))).toBe(true);
+  });
+
+  it('keeps the templates in step with the reader: current version, every required field present', () => {
+    for (const [name, parse] of [
+      ['claim', parseClaim],
+      ['origin', parseOrigin],
+    ] as const) {
+      const problems: string[] = [];
+      parse(fs.readFileSync(`protocol-template/${name}.template.md`, 'utf8'), `${name}s/x.md`, problems);
+      expect(problems.filter((p) => /templateVersion must be|missing field/.test(p)), name).toEqual([]);
+    }
   });
 
   it('refuses a claim that does not say how it was produced', () => {

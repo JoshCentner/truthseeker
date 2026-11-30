@@ -67,14 +67,28 @@ describe('the site built from data/', () => {
   it('a shared source lists every claim that cites it', () => {
     const doc = docOf(site.get('origins/oxfam-2017-8-men.html')!);
     const citing = Array.from(doc.querySelectorAll('ul.cards a')).map((a) => a.getAttribute('href'));
-    expect(citing.sort()).toEqual([`../claims/${Y2016}.html`, `../claims/${Y2026}.html`].sort());
+    const expected = [...data.results.values()]
+      .filter((r) => r.claim.evaluated?.lines.some((l) => l.originId === 'oxfam-2017-8-men'))
+      .map((r) => `../claims/${r.claim.id}.html`);
+    expect(expected).toEqual(expect.arrayContaining([`../claims/${Y2016}.html`, `../claims/${Y2026}.html`]));
+    expect(citing.sort()).toEqual(expected.sort());
   });
 
-  it('shows the band the engine computed, and the not-protocol-clean warning before the evidence', () => {
+  it('shows the band the engine computed, and the not-protocol-clean warning before any evidence', () => {
     const doc = docOf(site.get(`claims/${Y2016}.html`)!);
     expect(doc.querySelector('.verdict-band')?.textContent).toBe('Unsupported');
-    const text = doc.body.textContent ?? '';
-    expect(text.indexOf('This is not a protocol-clean record.')).toBeLessThan(text.indexOf('The evidence'));
+    const warning = Array.from(doc.querySelectorAll('.notice')).find((n) =>
+      n.textContent?.startsWith('This is not a protocol-clean record.'),
+    )!;
+    expect(warning).toBeDefined();
+    // Both sections name sources and what they state, so both must come after the warning (SC-005).
+    const evidence = Array.from(doc.querySelectorAll('h2')).filter((h) =>
+      ['What the evidence supports', 'The evidence'].includes(h.textContent ?? ''),
+    );
+    expect(evidence).toHaveLength(2);
+    for (const h of evidence) {
+      expect(warning.compareDocumentPosition(h) & 4 /* DOCUMENT_POSITION_FOLLOWING */, h.textContent!).toBeTruthy();
+    }
   });
 
   it('renders the authored evidence tables as tables, not as pipe characters', () => {
@@ -88,7 +102,15 @@ describe('the site built from data/', () => {
     expect(rows('claims')).toHaveLength(data.results.size);
     expect(rows('verdicts')).toHaveLength(data.results.size);
     expect(rows('origins')).toHaveLength(data.files.origins.size);
-    expect(rows('edges').map((e) => `${e.from}>${e.to}`).sort()).toEqual([`${TOP}>${Y2016}`, `${TOP}>${Y2026}`].sort());
+    // One edge per `needs` entry and one per `point`, read back from the files themselves.
+    const declared = [...data.results.values()].flatMap(({ claim }) => [
+      ...claim.needs.map((n) => `${claim.id}>${n.id}>${n.role}`),
+      ...(claim.point ? [`${claim.id}>${claim.point}>point`] : []),
+    ]);
+    const exported = rows('edges').map((e) => `${e.from}>${e.to}>${e.role}`);
+    expect(exported.sort()).toEqual(declared.sort());
+    expect(exported).toEqual(expect.arrayContaining([`${TOP}>${Y2016}>load_bearing`, `${TOP}>${Y2026}>load_bearing`]));
+    expect(exported.filter((e) => e.endsWith('>point')).length).toBeGreaterThan(0);
     const cited = [...data.results.values()].reduce((n, r) => n + (r.claim.evaluated?.lines.length ?? 0), 0);
     expect(rows('citations')).toHaveLength(cited);
   });
@@ -173,6 +195,8 @@ steelmanPerformed: no
 steelmanRevisedAssessment: no
 extraordinaryClusterSurvived: n/a
 needs: none
+point: none
+quantity: none
 ---
 
 Inline script: ${ATTACK}
