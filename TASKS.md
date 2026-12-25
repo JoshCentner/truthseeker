@@ -323,9 +323,37 @@ Priority order. Depends-on lines are hard blockers; everything else can be reord
   §1's premise that a Flash-tier model stays inside the free tier no longer holds. Amend when
   F-12 touches the client; note it here so it is not forgotten.
 
+- [ ] **F-19 - Claim tree preview, first version** - *Architecture (token cost)*
+  Owner direction, 2026-12-25. When someone submits a claim, show its sub-claim tree **as a visual
+  tree, not a list**, before any evidence work, and ask them to confirm it is the right breakdown.
+  Kept plain: each node shows its depth, whether it already exists in the corpus or is new, and an
+  estimated token cost. People bring their own API keys, so the cost is seen before it is spent.
+  Depth is capped at 1-2 levels for this version (constitution allows 2-3); anything deeper is
+  marked "not yet examined". Each sub-claim is banded on its own evidence and feeds the claims
+  above it. To settle in the spec:
+  - "Confidence" in the outcome must not be a number or percentage (constitution, Principle III
+    area: no numeric score). Possible form: which nodes are assessed and which could still move
+    the band. Before a run it is a projection and must be labelled so.
+  - How a new sub-claim is matched to an existing one, since a claim's id comes from its wording.
+  - The decomposition step that proposes the tree does not exist yet (relates to F-01).
+  - Token estimates have no measured basis until F-14; bring-your-own-key relates to F-12.
+
+- [ ] **F-20 - Claim tree: node selection and highlighting** - after F-19
+  Include or exclude nodes and see the expected confidence and token cost change. Glow on nodes
+  to be assessed, the next best nodes in yellow, lower-value nodes in grey, existing claims marked
+  with their claim reference. Recompute as results come back.
+
 ---
 
-## RF — Refactors (no behaviour change; 338 tests stay green, fixtures untouched)
+## C - Content (public writing)
+
+- [ ] **C-01 - Infographic on the rationale** - for LinkedIn. Cover why the method works this way,
+  the claim tree, and seeing the cost before committing tokens.
+- [ ] **C-02 - Articles on the rationale** - for Josh to post on LinkedIn.
+
+---
+
+## RF - Refactors (no behaviour change; 338 tests stay green, fixtures untouched)
 
 - [ ] **RF-01 · Remove the unreachable aggregator NOTE in `grade.ts`**
   `src-pipeline/grade.ts:187-191` still builds a prompt note for `registryClass === 'aggregator'`.
@@ -393,6 +421,9 @@ Priority order. Depends-on lines are hard blockers; everything else can be reord
 ---
 
 ## Suggested sequence
+
+Fastest route to a working version (2026-12-25, proposed): **F-16**, then **F-19**, then F-20.
+C-01 and C-02 can run alongside. The list below is the earlier sequence.
 
 1. ~~R-01~~ done → **F-16** (engine 0.3.0) is the next build. **R-02, R-04** alongside.
 2. **H-01** (five minutes), **RF-02, RF-01, RF-05** — cheap, and they make the next changes smaller.

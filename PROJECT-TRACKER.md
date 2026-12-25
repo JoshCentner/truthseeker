@@ -10,6 +10,15 @@ The ordered, actionable backlog built from these items (plus reviews and refacto
 
 ## Open
 
+- **Claim tree preview, bring-your-own-key costs and public writing** - owner direction from a
+  2026-12-25 discussion. Goal: a working version as fast as possible. Sub-claims are banded on
+  their own evidence, including contrary evidence, and feed the claims above; doing this properly
+  takes time per claim and the owner accepts that for accuracy. First version shows the tree
+  visually with existing/new nodes and token estimates, depth capped at 1-2. Highlighting and node
+  selection follow. An infographic and LinkedIn articles will explain the rationale. Open: how to
+  express confidence without a numeric score. Queued as TASKS.md F-19, F-20, C-01, C-02.
+  Added 2026-12-25.
+
 - **Harm-gate review-queue management** — `003-judgment-pipeline-mvp`'s harm gate records a
   "needs human review" status for borderline claims (FR-002a), but the actual workflow for
   reviewing, resolving, and acting on that queue (who reviews it, how a resolution feeds back into
