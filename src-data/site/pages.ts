@@ -708,6 +708,38 @@ export function renderOriginPage(origin: OriginFile, data: DataResult, options: 
 
 export const DATASET_TABLES = ['claims', 'origins', 'citations', 'edges', 'verdicts'] as const;
 
+const HOW_STEPS = [
+  { icon: '✏️', title: 'Write down the claim', text: 'Say exactly what is being checked. Big claims are split into smaller ones.' },
+  { icon: '🔎', title: 'Look for clues', text: 'Find where the information comes from, for and against.' },
+  { icon: '⚖️', title: 'Weigh each clue', text: 'A photo or a measurement counts for more than “someone told me”.' },
+  { icon: '👯', title: 'Spot the copycats', text: 'Clues from the same place count as one. A rumour repeated ten times is still one rumour.' },
+  { icon: '📏', title: 'Follow the rule book', text: 'Fixed rules pick the answer, not an AI. The same clues always give the same answer.' },
+  { icon: '👀', title: 'Show the working', text: 'You get a word and the reasons, never a score. Anyone can check it and suggest a fix.' },
+] as const;
+
+/** F-24: the method as a picture, in words a child can follow. */
+function renderHowItWorks(): Html {
+  return el(
+    'section',
+    { class: 'how' },
+    el('h2', {}, escapeText('How it works')),
+    el(
+      'ol',
+      {},
+      join(
+        HOW_STEPS.map((step) =>
+          el(
+            'li',
+            {},
+            el('span', { class: 'how-icon' }, escapeText(step.icon)),
+            el('div', {}, el('strong', {}, escapeText(step.title)), el('p', {}, escapeText(step.text))),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
 export function renderIndexPage(data: DataResult, options: SiteOptions): string {
   const terms = new Terms();
   const all = [...data.results.values()].sort((a, b) => a.claim.id.localeCompare(b.claim.id));
@@ -774,17 +806,13 @@ export function renderIndexPage(data: DataResult, options: SiteOptions): string 
       'header',
       {},
       el('p', { class: 'eyebrow' }, escapeText('Truthseeker')),
-      el('h1', {}, escapeText('Claims, and the evidence behind them')),
-      el(
-        'p',
-        {},
-        escapeText(
-          'Each claim here is assessed against its sources by a published protocol. The verdict, called a band, is computed by a deterministic rule engine from the written evidence record: no model chooses it, and it is never a score. Every record is a plain text file in a public git repository, so anyone can read exactly why a claim landed where it did, and propose a correction.',
-        ),
-      ),
+      el('h1', {}, escapeText('Don’t just trust the answer. See why.')),
+      el('p', {}, escapeText('Truthseeker checks a claim like a careful referee, and shows you everything it looked at.')),
+      el('p', {}, pageLink('index.html#claims', escapeText('Skip to the claims ↓'))),
       el('p', {}, link(repoUrl, 'The project on GitHub')),
     ),
-    el('h2', {}, escapeText('Claims')),
+    renderHowItWorks(),
+    el('h2', { id: 'claims' }, escapeText('Claims')),
     el('p', { class: 'group-note' }, escapeText('Start here. Each one opens its full record, and links to the sub-claims it rests on.')),
     roots.length ? el('ul', { class: 'cards' }, join(rootCards)) : el('p', {}, escapeText('No claims yet.')),
     fold('Every claim, including sub-claims', el(

@@ -368,7 +368,8 @@ Priority order. Depends-on lines are hard blockers; everything else can be reord
 
 ## C - Content (public writing)
 
-- [ ] **C-01 - Infographic on the rationale** - for LinkedIn. Cover why the method works this way,
+- [~] **C-01 - Infographic on the rationale** - a plain "How it works" picture is on the site's
+  home page (2026-12-26). Still open for LinkedIn: Cover why the method works this way,
   the claim tree, and seeing the cost before committing tokens.
 - [ ] **C-02 - Articles on the rationale** - for Josh to post on LinkedIn.
 
