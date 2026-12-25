@@ -20,9 +20,24 @@ with a pull request.
 | [`src-data/`](src-data/) | Reads `data/`, runs the engine, builds the website and the dataset |
 | [`src-pipeline/`](src-pipeline/) | The automated pipeline that gathers and grades evidence with an LLM (needs a paid key) |
 | [`docs/`](docs/) | Decision records and the dataset field reference |
+| `proposals/` | Claim trees people have proposed. Not assessed yet |
 | [`TASKS.md`](TASKS.md) | What is being worked on, in order |
 
-## Quick start
+## Run it yourself
+
+Needs Node 20 or later.
+
+```bash
+npm install
+npm start          # opens the claim tree page in your browser
+```
+
+Press "Try an example" to see a recorded claim and its sub-claims with no API key. A claim that is
+not in the repo yet needs your own Gemini key, which stays on your machine apart from the call to
+Google. Confirming a tree writes it to `proposals/`: commit that file and open a pull request.
+The tree page only previews; it does not assess evidence yet.
+
+## Checks and the static site
 
 ```bash
 npm install

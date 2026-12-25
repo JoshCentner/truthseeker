@@ -10,7 +10,7 @@ export default defineConfig({
       // (research.md §5), not a Vite middleware, to keep the boundary between "static
       // frontend" and "the only process allowed to hold an API key" unambiguous.
       '/api': {
-        target: 'http://localhost:3001',
+        target: 'http://127.0.0.1:3001',
         changeOrigin: true,
       },
     },
@@ -21,6 +21,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: fileURLToPath(new URL('./ui/index.html', import.meta.url)),
+        tree: fileURLToPath(new URL('./ui/tree.html', import.meta.url)),
         dashboard: fileURLToPath(new URL('./ui/dashboard.html', import.meta.url)),
       },
     },

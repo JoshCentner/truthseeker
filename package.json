@@ -18,7 +18,8 @@
     "preview": "vite preview",
     "pipeline": "tsx src-pipeline/cli.ts",
     "dashboard:server": "tsx dashboard/server.ts",
-    "data": "tsx src-data/cli.ts"
+    "data": "tsx src-data/cli.ts",
+    "start": "node tools/start.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.22.0",

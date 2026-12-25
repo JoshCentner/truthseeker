@@ -1,0 +1,12 @@
+.tree-layout { max-width: 70rem; margin: 0 auto; padding: 1rem; }
+.tree { overflow-x: auto; }
+.tree ul { list-style: none; margin: 0; padding-left: 2rem; }
+.tree > ul { padding-left: 0; }
+.tree li { position: relative; padding: .5rem 0 0; }
+.tree ul ul li::before { content: ''; position: absolute; left: -1.25rem; top: 0; width: 1.25rem; height: 1.8rem; border-left: 2px solid #999; border-bottom: 2px solid #999; }
+.tree ul ul li:not(:last-child)::after { content: ''; position: absolute; left: -1.25rem; top: 0; bottom: 0; border-left: 2px solid #999; }
+.node { border: 2px solid #888; border-radius: 8px; padding: .5rem .75rem; max-width: 36rem; }
+.node.existing { border-style: solid; border-color: #2f7d4f; }
+.node.new { border-style: dashed; }
+.node textarea { width: 100%; min-height: 2.6rem; font: inherit; }
+.node-meta { font-size: .85rem; margin: .25rem 0; }

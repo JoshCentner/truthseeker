@@ -1,4 +1,6 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
+import { pathToFileURL } from 'node:url';
+import { handleTree, type TreeOptions } from './tree-handler.js';
 import { runWithProgress } from './run-with-progress.js';
 import { startEventStream, writeEvent } from './sse.js';
 import type { RunRequest } from './types.js';
@@ -69,8 +71,15 @@ async function handleRun(req: IncomingMessage, res: ServerResponse, llm?: LlmCli
   res.end();
 }
 
-export function createDashboardServer(options: { llm?: LlmClient } = {}) {
+export function createDashboardServer(options: TreeOptions = {}) {
   return createServer((req, res) => {
+    if (req.method === 'POST' && req.url === '/api/tree') {
+      handleTree(req, res, options).catch((err) => {
+        res.writeHead(500, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: err instanceof Error ? err.message : String(err) }));
+      });
+      return;
+    }
     if (req.method === 'POST' && req.url === '/api/run') {
       handleRun(req, res, options.llm).catch((err) => {
         // A genuine server fault before/during handling — distinct from any
@@ -90,8 +99,8 @@ export function createDashboardServer(options: { llm?: LlmClient } = {}) {
   });
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
-  createDashboardServer().listen(PORT, () => {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  createDashboardServer().listen(PORT, '127.0.0.1', () => {
     console.log(`Dashboard server listening on http://localhost:${PORT}`);
   });
 }

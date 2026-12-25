@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Truthseeker - Claim tree</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./dashboard-style.css" />
+    <link rel="stylesheet" href="./tree-style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Claim tree</h1>
+      <p class="subtitle">See how a claim breaks down, what is already assessed, and roughly what the rest would cost.</p>
+    </header>
+    <main class="tree-layout">
+      <form id="tree-form">
+        <label for="claim-input">Claim</label>
+        <textarea id="claim-input" required></textarea>
+        <label for="key-input">Your Gemini API key (only needed for a claim not yet in the repo)</label>
+        <input id="key-input" type="password" autocomplete="off" />
+        <button type="submit">Show the tree</button>
+        <button type="button" id="example">Try an example (no key needed)</button>
+      </form>
+      <p id="tree-status" role="status"></p>
+      <div id="tree-view" class="tree"></div>
+      <div id="tree-actions" hidden>
+        <button type="button" id="recheck">Update after editing</button>
+        <button type="button" id="confirm">Confirm tree and save</button>
+      </div>
+    </main>
+    <script type="module" src="./tree-main.ts"></script>
+  </body>
+</html>

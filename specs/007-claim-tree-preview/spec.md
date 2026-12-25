@@ -29,6 +29,7 @@ that breakdown, and sees what already exists and roughly what the rest will cost
 - **FR-007** No number or percentage for confidence. Show coverage: how many nodes are assessed and
   which unassessed nodes could still change the result. No band is predicted before a run.
 - **FR-008** The person's key is never stored, logged or written to a record.
+- **FR-009** A confirmed tree can be saved to a file in the repo for a pull request.
 
 ## Out of scope
 
@@ -43,8 +44,9 @@ Running the evidence work from the tree, including or excluding nodes, glow and 
 
 ## Assumptions and open decisions
 
-- **Where it runs (needs the owner).** The public site is static and cannot safely make model calls.
-  Proposed: first version runs in the existing local dashboard (`dashboard/`, `ui/`), which already
-  takes the person's own key. A hosted version (about $5 a month in the platform brief) comes later.
+- **Where it runs (decided 2026-12-25).** Locally, from a clone of the repo. No hosted version.
+- **Sharing (decided 2026-12-25).** Claims people run are saved to the public repo by pull request.
+  This feature saves a confirmed tree to `proposals/`, never to `data/`, because nothing in it has
+  been assessed. Turning a completed run into a `data/` record is separate work (TASKS F-21).
 - Gemini is the only provider today (F-12). Tree generation needs no search, so it may not need paid
   billing; not verified.

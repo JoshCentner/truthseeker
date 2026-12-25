@@ -342,6 +342,11 @@ Priority order. Depends-on lines are hard blockers; everything else can be reord
   - The decomposition step that proposes the tree does not exist yet (relates to F-01).
   - Token estimates have no measured basis until F-14; bring-your-own-key relates to F-12.
 
+- [ ] **F-21 - Save a completed run as a claim record** - *Principle III*
+  Owner direction, 2026-12-25: claims people run are saved to the public repo by pull request.
+  Today a pipeline run is not written in the `data/` template. Build the export: claim and origin
+  files plus the lock update, marked with who ran it and whether it is protocol-clean.
+
 - [ ] **F-20 - Claim tree: node selection and highlighting** - after F-19
   Include or exclude nodes and see the expected confidence and token cost change. Glow on nodes
   to be assessed, the next best nodes in yellow, lower-value nodes in grey, existing claims marked
