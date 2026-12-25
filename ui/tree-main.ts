@@ -104,6 +104,8 @@ async function post(body: object): Promise<{ tree: AnnotatedTree; savedTo?: stri
 async function propose(): Promise<void> {
   actions.hidden = true;
   view.replaceChildren();
+  // Keeps the progress line in view on a phone.
+  status.scrollIntoView({ block: 'nearest' });
   const data = await post({ claim: claimInput.value, apiKey: keyInput.value });
   if (data) show(data.tree, 'Check the breakdown.');
 }

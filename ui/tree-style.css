@@ -11,3 +11,20 @@
 .node textarea { width: 100%; min-height: 2.6rem; font: inherit; }
 .node-meta { font-size: .85rem; margin: .25rem 0; }
 #claim-input { min-height: 4rem; height: 4.5rem; }
+
+#tree-form { display: flex; flex-direction: column; gap: .5rem; }
+#tree-form input, #tree-form textarea { width: 100%; padding: .5rem; border: 1px solid var(--line); border-radius: 3px; }
+#tree-form textarea, .node textarea { font-family: var(--sans); field-sizing: content; }
+.node button { margin: .25rem .5rem 0 0; }
+.node-meta { overflow-wrap: anywhere; }
+#tree-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+#tree-actions[hidden] { display: none; }
+
+@media (max-width: 800px) {
+  .tree-layout { padding: 1rem; }
+  .tree ul { padding-left: 1rem; }
+  .tree > ul { padding-left: 0; }
+  .tree ul ul li::before, .tree ul ul li:not(:last-child)::after { left: -.75rem; }
+  .tree ul ul li::before { width: .75rem; }
+  .node { padding: .5rem; }
+}

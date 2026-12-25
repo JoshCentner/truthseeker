@@ -180,3 +180,13 @@ textarea:focus-visible {
   font-family: var(--mono);
   margin-top: 0.75rem;
 }
+
+.app-header nav { display: flex; gap: 1.25rem; margin-top: 0.5rem; }
+.app-header nav a { color: var(--accent); padding: 0.5rem 0; }
+
+/* Phones. 16px fields stop iOS zooming on focus; 44px targets suit a thumb. */
+@media (max-width: 800px) {
+  .app-header, .app-layout { padding-left: 1rem; padding-right: 1rem; }
+  input, textarea, select, #claim-form input[type='password'] { font-size: 16px; }
+  button, input[type='password'] { min-height: 44px; }
+}

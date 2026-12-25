@@ -115,3 +115,11 @@
   border-left: 3px solid var(--danger);
   padding-left: 0.5rem;
 }
+
+.evidence-url, .saved-note, .version-stamp { overflow-wrap: anywhere; min-width: 0; }
+
+@media (max-width: 800px) {
+  .dashboard-layout { padding: 1rem; grid-template-columns: minmax(0, 1fr); }
+  .evidence-item { flex-wrap: wrap; row-gap: 0.25rem; }
+  .evidence-url { flex-basis: 100%; }
+}
