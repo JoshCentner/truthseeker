@@ -483,6 +483,62 @@ function renderScreens(r: ClaimResult, terms: Terms): Html {
   return join([el('h2', {}, escapeText('Screens and tests')), el('dl', { class: 'meta' }, join(rows))]);
 }
 
+/** A source a reader can recognise: the site it is on, and its record's own first sentence about it. */
+function describeSource(origin: OriginFile): { site: string; what: string } {
+  const site = /^https?:\/\/(?:www\.)?([^/?#]+)/i.exec(origin.url)?.[1] ?? origin.id;
+  const authored = /\*\*What it is:\*\*\s*([\s\S]*?)(?:\n\s*\n|\n\*\*|$)/.exec(origin.body)?.[1] ?? '';
+  const what = authored.replace(/\s+/g, ' ').replace(/[*`]/g, '').split(/(?<=\.)\s(?=[A-Z])/)[0]!.trim();
+  // A one-word note such as "unverified." describes nothing to a reader.
+  return { site, what: what.length < 20 ? '' : what };
+}
+
+/**
+ * F-23: the answer to "why?" on one screen, for a reader on a phone. It restates the evidence
+ * marks already in the record, and adds no judgment of its own.
+ */
+function renderBrief(r: ClaimResult, data: DataResult): Html {
+  const ev = r.claim.evaluated;
+  if (!ev || ev.matrix.length === 0) return empty;
+  const groups = [
+    { mark: 'inconsistent', css: 'opposes', heading: 'Against the claim' },
+    { mark: 'consistent', css: 'supports', heading: 'For the claim' },
+    { mark: 'not_applicable', css: 'neither', heading: 'Does not settle it either way' },
+  ] as const;
+  return join([
+    el('h2', {}, escapeText('Why, in brief')),
+    join(
+      groups.map((g) => {
+        const rows = ev.matrix.filter((m) => m.claim === g.mark);
+        // "For" is shown even when empty: that nothing supports a claim is often the answer.
+        if (rows.length === 0 && g.mark !== 'consistent') return empty;
+        return join([
+          el('p', { class: 'group-label' }, escapeText(`${g.heading}: ${rows.length} ${rows.length === 1 ? 'source' : 'sources'}`)),
+          join(
+            rows.map((row) => {
+              const origin = data.files.origins.get(row.originId)!;
+              const { site, what } = describeSource(origin);
+              return el(
+                'div',
+                { class: `origin ${g.css}` },
+                el('p', { class: 'card-title' }, link(origin.url, site)),
+                what ? el('p', { class: 'brief-what' }, escapeText(what)) : empty,
+                origin.retrievalStatus === 'could_not_retrieve'
+                  ? el('p', { class: 'brief-what' }, escapeText('This page could not be opened, so it counts for nothing.'))
+                  : empty,
+              );
+            }),
+          ),
+        ]);
+      }),
+    ),
+  ]);
+}
+
+/** Folded away, so the page reads as an answer first. A browser opens it without any script. */
+function fold(title: string, content: Html): Html {
+  return el('details', { class: 'fold' }, el('summary', {}, escapeText(title)), content);
+}
+
 export function renderClaimPage(r: ClaimResult, data: DataResult, options: SiteOptions): string {
   const terms = new Terms();
   const { claim } = r;
@@ -523,22 +579,28 @@ export function renderClaimPage(r: ClaimResult, data: DataResult, options: SiteO
     renderVerdict(r, terms),
     // SC-005: before the supported figure, which already lists sources and what they state.
     renderProvenance(r),
+    renderBrief(r, data),
     renderSupported(r),
     renderPoint(r, data, terms),
     renderRestsOn(r, data, terms),
-    renderConditions(r),
-    renderEvidence(r, data, terms),
-    renderIndependence(r),
-    renderRivals(r, terms),
-    renderScreens(r, terms),
-    el('h2', {}, escapeText('The full record, as written')),
-    el(
-      'div',
-      { class: 'authored' },
-      el('p', { class: 'provenance-label' }, escapeText(`Written by a contributor · ${repoPath}`)),
-      renderMarkdown(claim.body),
+    fold(
+      'Show the full working',
+      join([
+        renderConditions(r),
+        renderEvidence(r, data, terms),
+        renderIndependence(r),
+        renderRivals(r, terms),
+        renderScreens(r, terms),
+        el('h2', {}, escapeText('The full record, as written')),
+        el(
+          'div',
+          { class: 'authored' },
+          el('p', { class: 'provenance-label' }, escapeText(`Written by a contributor · ${repoPath}`)),
+          renderMarkdown(claim.body),
+        ),
+      ]),
     ),
-    terms.glossary(),
+    fold('What these terms mean', terms.glossary()),
     el(
       'footer',
       {},
@@ -725,18 +787,21 @@ export function renderIndexPage(data: DataResult, options: SiteOptions): string 
     el('h2', {}, escapeText('Claims')),
     el('p', { class: 'group-note' }, escapeText('Start here. Each one opens its full record, and links to the sub-claims it rests on.')),
     roots.length ? el('ul', { class: 'cards' }, join(rootCards)) : el('p', {}, escapeText('No claims yet.')),
-    el('h2', {}, escapeText('Every claim, including sub-claims')),
-    el(
+    fold('Every claim, including sub-claims', el(
       'div',
       { class: 'scroll-x' },
       el('table', {}, el('thead', {}, el('tr', {}, th('Claim'), th('Band'), th('Type'), th('Part of, or the point behind'))), el('tbody', {}, join(claimRows))),
-    ),
-    el('h2', {}, escapeText('Sources')),
-    el('p', { class: 'group-note' }, escapeText('Each source is graded once and shared by every claim that cites it.')),
-    el(
-      'div',
-      { class: 'scroll-x' },
-      el('table', {}, el('thead', {}, el('tr', {}, th('Source'), th('Starting grade'), th('Cited by'))), el('tbody', {}, join(originRows))),
+    )),
+    fold(
+      'The sources',
+      join([
+        el('p', { class: 'group-note' }, escapeText('Each source is graded once and shared by every claim that cites it.')),
+        el(
+          'div',
+          { class: 'scroll-x' },
+          el('table', {}, el('thead', {}, el('tr', {}, th('Source'), th('Starting grade'), th('Cited by'))), el('tbody', {}, join(originRows))),
+        ),
+      ]),
     ),
     el('h2', {}, escapeText('What the bands mean')),
     el('dl', { class: 'glossary' }, join(bandRows)),

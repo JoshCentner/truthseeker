@@ -24,6 +24,8 @@ const asHtml = (s: string): Html => s as Html;
 
 /** The complete set of tags a generated page may contain. */
 const ALLOWED_TAGS = new Set([
+  'details', 'summary',
+
   'html', 'head', 'meta', 'title', 'style', 'body',
   'header', 'main', 'section', 'article', 'footer', 'nav', 'aside',
   'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
