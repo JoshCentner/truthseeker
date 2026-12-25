@@ -10,3 +10,4 @@
 .node.new { border-style: dashed; }
 .node textarea { width: 100%; min-height: 2.6rem; font: inherit; }
 .node-meta { font-size: .85rem; margin: .25rem 0; }
+#claim-input { min-height: 4rem; height: 4.5rem; }
