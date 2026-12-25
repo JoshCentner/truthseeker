@@ -37,6 +37,10 @@ not in the repo yet needs your own Gemini key, which stays on your machine apart
 Google. Confirming a tree writes it to `proposals/`: commit that file and open a pull request.
 The tree page only previews; it does not assess evidence yet.
 
+To assess a claim, open `/dashboard.html` in the same app. It needs a Gemini key with billing
+enabled. A completed run on a simple factual claim is written into `data/`: commit those files and
+open a pull request. A saved run file can also be added with `npm run data -- import <run.json>`.
+
 ## Checks and the static site
 
 ```bash

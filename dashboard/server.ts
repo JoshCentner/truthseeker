@@ -1,5 +1,6 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { pathToFileURL } from 'node:url';
+import { saveRun } from '../src-data/from-run.js';
 import { handleTree, type TreeOptions } from './tree-handler.js';
 import { runWithProgress } from './run-with-progress.js';
 import { startEventStream, writeEvent } from './sse.js';
@@ -23,7 +24,7 @@ async function readBody(req: IncomingMessage): Promise<string> {
  * variable, no log call, no file write anywhere in this handler references
  * it.
  */
-async function handleRun(req: IncomingMessage, res: ServerResponse, llm?: LlmClient): Promise<void> {
+async function handleRun(req: IncomingMessage, res: ServerResponse, llm?: LlmClient, saveTo?: string): Promise<void> {
   const bodyText = await readBody(req);
 
   let parsed: Partial<RunRequest>;
@@ -67,11 +68,19 @@ async function handleRun(req: IncomingMessage, res: ServerResponse, llm?: LlmCli
     return;
   }
 
-  writeEvent(res, { type: 'result', result });
+  let saved: { files: string[] } | { error: string } | undefined;
+  if (saveTo && result.kind === 'completed') {
+    try {
+      saved = saveRun(result.ledger, result.trace, saveTo);
+    } catch (err) {
+      saved = { error: err instanceof Error ? err.message : String(err) };
+    }
+  }
+  writeEvent(res, { type: 'result', result, saved });
   res.end();
 }
 
-export function createDashboardServer(options: TreeOptions = {}) {
+export function createDashboardServer(options: TreeOptions & { saveTo?: string } = {}) {
   return createServer((req, res) => {
     if (req.method === 'POST' && req.url === '/api/tree') {
       handleTree(req, res, options).catch((err) => {
@@ -81,7 +90,7 @@ export function createDashboardServer(options: TreeOptions = {}) {
       return;
     }
     if (req.method === 'POST' && req.url === '/api/run') {
-      handleRun(req, res, options.llm).catch((err) => {
+      handleRun(req, res, options.llm, options.saveTo).catch((err) => {
         // A genuine server fault before/during handling — distinct from any
         // normal PipelineResult, all of which are valid `result` events, not
         // HTTP errors (contracts/dashboard-api.md).
@@ -100,7 +109,7 @@ export function createDashboardServer(options: TreeOptions = {}) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  createDashboardServer().listen(PORT, '127.0.0.1', () => {
+  createDashboardServer({ saveTo: 'data' }).listen(PORT, '127.0.0.1', () => {
     console.log(`Dashboard server listening on http://localhost:${PORT}`);
   });
 }

@@ -31,7 +31,9 @@ Zero-weight rule: bare assertion carries zero weight at any volume.
 Downgrade triggers — a trigger fires only when a safeguard is missing AND you can name the
 specific mechanism by which that missing safeguard could produce the claimed result even if it
 were false. Record the mechanism for every fired trigger. One grade step per fired trigger, no
-limit.
+limit. Begin each downgrade mechanism with its code and a colon (D1a:, D1b:, D1c:, D1d:, D2: or
+D4:), with at most one trigger per code. Begin each upgrade mechanism with "independent
+replication:" or "pre-registration:".
 - D1 Methodological weakness: (a) comparison/control condition? (b) measurement blinded,
   automated, or independently verified? (c) sample/case selection method stated and non-arbitrary?
   (d) outcomes specified before results were known? For (c) and (d), "cannot determine" counts as
