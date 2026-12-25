@@ -342,6 +342,11 @@ Priority order. Depends-on lines are hard blockers; everything else can be reord
   - The decomposition step that proposes the tree does not exist yet (relates to F-01).
   - Token estimates have no measured basis until F-14; bring-your-own-key relates to F-12.
 
+- [~] **F-23 - A claim page people can understand**
+  Owner direction, 2026-12-26: the thing to validate now is that people can read an existing claim
+  and understand it. Claim pages lead with the verdict and a brief "why", with the working folded
+  away. Open: test it with real readers.
+
 - [~] **F-22 - Good experience on a phone**
   Owner direction, 2026-12-26: most people will use it on a phone. Layout of the tree and check
   pages fixed for narrow screens (2026-12-26). Open: the app runs only on the computer it was
