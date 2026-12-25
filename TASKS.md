@@ -342,6 +342,11 @@ Priority order. Depends-on lines are hard blockers; everything else can be reord
   - The decomposition step that proposes the tree does not exist yet (relates to F-01).
   - Token estimates have no measured basis until F-14; bring-your-own-key relates to F-12.
 
+- [~] **F-22 - Good experience on a phone**
+  Owner direction, 2026-12-26: most people will use it on a phone. Layout of the tree and check
+  pages fixed for narrow screens (2026-12-26). Open: the app runs only on the computer it was
+  started on, so reaching it from a phone needs a hosting or home-network decision.
+
 - [~] **F-21 - Save a completed run as a claim record** - *Principle III*
   Built 2026-12-26 for simple factual claims (dashboard and `data -- import`). Causal, predictive
   and complex-system runs are refused until F-01. Not yet tried on a live run.

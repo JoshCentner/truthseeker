@@ -21,6 +21,8 @@ form.addEventListener('submit', (e) => {
   // guarded, but the form-level check keeps the browser from even trying.
   if (!claim || !apiKey) return;
   void submitClaim(claim, apiKey, setState);
+  // On a phone the result sits below the form, out of sight.
+  if (window.matchMedia('(max-width: 800px)').matches) resultsContainer.scrollIntoView({ behavior: 'smooth' });
 });
 
 renderDashboard(resultsContainer, state);
