@@ -342,7 +342,9 @@ Priority order. Depends-on lines are hard blockers; everything else can be reord
   - The decomposition step that proposes the tree does not exist yet (relates to F-01).
   - Token estimates have no measured basis until F-14; bring-your-own-key relates to F-12.
 
-- [ ] **F-21 - Save a completed run as a claim record** - *Principle III*
+- [~] **F-21 - Save a completed run as a claim record** - *Principle III*
+  Built 2026-12-26 for simple factual claims (dashboard and `data -- import`). Causal, predictive
+  and complex-system runs are refused until F-01. Not yet tried on a live run.
   Owner direction, 2026-12-25: claims people run are saved to the public repo by pull request.
   Today a pipeline run is not written in the `data/` template. Build the export: claim and origin
   files plus the lock update, marked with who ran it and whether it is protocol-clean.

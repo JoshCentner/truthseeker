@@ -5,6 +5,7 @@ import { claimIdFor } from './identity.js';
 import { DataError } from './files.js';
 import { evaluateData, lockFor, compareLock, LOCK_FILE, type DataLock, type DataResult } from './evaluate.js';
 import { renderSite, writeSite } from './site/build.js';
+import { saveRun, SaveRunError } from './from-run.js';
 
 /**
  * The data tool. No network, no key, no cost.
@@ -12,6 +13,7 @@ import { renderSite, writeSite } from './site/build.js';
  *   id "<restatement>"   print the claim id (and file name) a restatement derives
  *   check [dir]          validate everything; report claims whose band is stale. Writes nothing.
  *   evaluate [dir]       validate, evaluate, write the lock (data/verdicts.lock.json)
+ *   import <run.json>    write a completed pipeline run into data/ (and the lock)
  *   build [dir] [out]    check, then write the site and the dataset (default out: dist-site)
  *
  * dir defaults to data/. `check` and `build` exit non-zero on any invalid file or stale band,
@@ -27,6 +29,7 @@ function usage(): never {
   console.error('Usage: npm run data -- id "<restatement>"');
   console.error('       npm run data -- check [data-dir]');
   console.error('       npm run data -- evaluate [data-dir]');
+  console.error('       npm run data -- import <run.json> [data-dir]');
   console.error('       npm run data -- build [data-dir] [out-dir]');
   process.exit(EXIT.usage);
 }
@@ -77,6 +80,24 @@ if (!command) usage();
 if (command === 'id') {
   if (!rest[0]) usage();
   console.log(claimIdFor(rest[0]));
+  process.exit(EXIT.ok);
+}
+if (command === 'import') {
+  if (!rest[0]) usage();
+  const record = JSON.parse(fs.readFileSync(rest[0], 'utf8'));
+  const run = record.result ?? record;
+  if (run.kind !== 'completed') {
+    console.error('not a completed run');
+    process.exit(EXIT.invalid);
+  }
+  try {
+    const saved = saveRun(run.ledger, run.trace, path.resolve(rest[1] ?? 'data'));
+    console.log(saved.alreadyRecorded ? `already recorded: ${saved.claimId}` : `saved (${saved.band}):\n${saved.files.join('\n')}`);
+  } catch (err) {
+    if (!(err instanceof SaveRunError || err instanceof DataError)) throw err;
+    console.error(err.message);
+    process.exit(EXIT.invalid);
+  }
   process.exit(EXIT.ok);
 }
 if (command !== 'evaluate' && command !== 'check' && command !== 'build') usage();

@@ -1,3 +1,4 @@
+import type { SavedNote } from '../dashboard/types.js';
 import type { DashboardState } from './dashboard-types.js';
 import type { PipelineResult } from '../src-pipeline/index.js';
 import { evaluate } from '../src/index.js';
@@ -135,6 +136,18 @@ function renderCompleted(container: HTMLElement, result: Extract<PipelineResult,
   container.append(box);
 }
 
+function savedNote(saved: SavedNote): HTMLElement {
+  return el(
+    'p',
+    'saved-note',
+    'error' in saved
+      ? `Not saved to the repo: ${saved.error}`
+      : saved.files.length === 0
+        ? 'This claim is already recorded in data/.'
+        : `Saved to the repo. To share it, commit these and open a pull request: ${saved.files.join(', ')}`,
+  );
+}
+
 export function renderDashboard(container: HTMLElement, state: DashboardState): void {
   if (state.phase === 'idle') {
     container.innerHTML = '';
@@ -155,5 +168,6 @@ export function renderDashboard(container: HTMLElement, state: DashboardState): 
   if (result.kind === 'needs_review') return renderNeedsReview(container, result.reason);
   if (result.kind === 'needs_clarification') return renderNeedsClarification(container, result.step, result.questions);
   if (result.kind === 'auth_failed') return renderAuthFailed(container, result.message);
-  return renderCompleted(container, result);
+  renderCompleted(container, result);
+  if (state.saved) container.append(savedNote(state.saved));
 }

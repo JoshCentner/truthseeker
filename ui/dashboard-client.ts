@@ -66,7 +66,7 @@ export async function submitClaim(
           onState({ phase: 'running', currentStep: event.step });
         } else {
           gotResult = true;
-          onState({ phase: 'done', result: event.result });
+          onState({ phase: 'done', result: event.result, saved: event.saved });
         }
       }
     }
