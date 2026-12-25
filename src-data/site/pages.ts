@@ -1,4 +1,4 @@
-import { el, escapeText, link, pageLink, join, empty, document as htmlDocument, type Html } from './html.js';
+import { el, escapeText, link, pageLink, join, empty, document as htmlDocument, type Html, CLOSED_CLAIM_BOX, claimPicker } from './html.js';
 import { renderMarkdown } from './markdown.js';
 import { PAGE_STYLE } from './style.js';
 import { lookup, has, BANDS, allTerms } from './vocabulary.js';
@@ -746,9 +746,9 @@ export function renderIndexPage(data: DataResult, options: SiteOptions): string 
   // A point claim is reached from the claim it corrects, so it is not a separate starting place.
   const roots = all.filter((r) => r.neededBy.length === 0 && r.pointOf.length === 0);
 
-  const rootCards = roots.map((r) => {
-    const subs = r.claim.needs.length;
-    return el(
+  // Whole claims first, then the parts they rest on.
+  const claimOptions = [...roots, ...all.filter((r) => !roots.includes(r))].map((r) =>
+    el(
       'li',
       { class: `card band-${r.verdict.band ?? 'none'}` },
       pageLink(claimHref(r.claim.id, ''), escapeText(r.claim.restatement), { class: 'card-title' }),
@@ -756,13 +756,10 @@ export function renderIndexPage(data: DataResult, options: SiteOptions): string 
         'p',
         { class: 'card-meta' },
         chip(r.verdict.band, terms),
-        escapeText(terms.plain(r.claim.type)),
-        subs ? escapeText(` · rests on ${subs} sub-${subs === 1 ? 'claim' : 'claims'}`) : empty,
-        pointMeta(r, data, terms, ''),
-        r.claim.protocolClean ? empty : el('span', { class: 'caveat-mark' }, escapeText(' · worked example, not protocol-clean')),
+        r.claim.protocolClean ? empty : el('span', { class: 'caveat-mark' }, escapeText('worked example, not protocol-clean')),
       ),
-    );
-  });
+    ),
+  );
 
   const claimRows = all.map((r) => {
     const links = [
@@ -806,15 +803,24 @@ export function renderIndexPage(data: DataResult, options: SiteOptions): string 
       'header',
       {},
       el('p', { class: 'eyebrow' }, escapeText('Truthseeker')),
-      el('h1', {}, escapeText('Don’t just trust the answer. See why.')),
-      el('p', {}, escapeText('Truthseeker checks a claim like a careful referee, and shows you everything it looked at.')),
-      el('p', {}, pageLink('index.html#claims', escapeText('Skip to the claims ↓'))),
-      el('p', {}, link(repoUrl, 'The project on GitHub')),
+      el('h1', {}, escapeText('Test a claim')),
     ),
+    CLOSED_CLAIM_BOX,
+    el(
+      'p',
+      { class: 'group-note' },
+      escapeText('Switched off here: this website has no AI key. To check your own claim, run the project yourself with your own Gemini key, which needs billing turned on.'),
+    ),
+    el(
+      'p',
+      {},
+      link(`${repoUrl}/archive/refs/heads/${options.branch}.zip`, 'Download the project'),
+      escapeText(' · '),
+      link(repoUrl, 'See it on GitHub'),
+    ),
+    el('h2', {}, escapeText('View existing claims')),
+    claimPicker(el('ul', { class: 'cards', id: 'claim-list' }, join(claimOptions))),
     renderHowItWorks(),
-    el('h2', { id: 'claims' }, escapeText('Claims')),
-    el('p', { class: 'group-note' }, escapeText('Start here. Each one opens its full record, and links to the sub-claims it rests on.')),
-    roots.length ? el('ul', { class: 'cards' }, join(rootCards)) : el('p', {}, escapeText('No claims yet.')),
     fold('Every claim, including sub-claims', el(
       'div',
       { class: 'scroll-x' },

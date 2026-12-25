@@ -175,6 +175,12 @@ footer p { margin: 0 0 .4rem; }
 /* Navigation between records. Every claim page says what it belongs to and
    what it rests on, so a reader can walk the claim graph in both directions. */
 nav.site { font-family: ui-sans-serif, system-ui, sans-serif; font-size: .84rem; margin: 0 0 1.5rem; }
+/* Home page controls. 16px text stops a phone zooming in on focus. */
+.field { width: 100%; box-sizing: border-box; font: 16px ui-sans-serif, system-ui, sans-serif; padding: .8rem; border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--surface); color: inherit; }
+.field:disabled, .go:disabled { background: var(--surface-sunken); color: var(--ink-faint); cursor: not-allowed; }
+.go { width: 100%; font: 600 16px ui-sans-serif, system-ui, sans-serif; padding: .8rem; margin: .5rem 0; border: 1px solid var(--rule-strong); border-radius: 8px; }
+#claim-list { margin-top: .5rem; max-height: 24rem; overflow-y: auto; }
+
 /* The method as a picture: numbered steps joined by a line. */
 .how ol { list-style: none; padding: 0; margin: 0; }
 .how li { display: flex; gap: .9rem; position: relative; padding-bottom: 1.1rem; }

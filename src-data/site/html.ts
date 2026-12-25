@@ -9,8 +9,9 @@
  * passing through silently. This module inverts that. It can only emit tags
  * whose names appear in ALLOWED_TAGS below, with attributes whose names appear
  * in ALLOWED_ATTRS, and it escapes every piece of text on the way in. To emit a
- * <script> the code would have to contain a line emitting a <script>, and there
- * is no such line.
+ * <script> the code would have to contain a line emitting a <script>. There is
+ * one, CLAIM_SEARCH_SCRIPT below: fixed text, on the home page only, with no
+ * value from any record in it. el() still cannot make one.
  *
  * That single mechanism covers FR-027a (strip raw HTML), FR-027b (escape
  * run-record strings) and FR-027d (no executable content) at once, rather than
@@ -175,4 +176,61 @@ export function document(title: string, styleCss: string, body: Html): string {
     el('style', {}, asHtml(styleCss)),
   ]);
   return `<!doctype html>\n${el('html', { lang: 'en' }, el('head', {}, head), el('body', {}, body))}\n`;
+}
+
+/**
+ * F-25: the two home-page controls. Both are fixed markup with no value from any
+ * record, so el() does not have to allow form fields or scripts in general.
+ */
+export const CLOSED_CLAIM_BOX = asHtml(
+  '<textarea class="field" rows="2" disabled aria-label="New claim (switched off)" placeholder="Type your own claim"></textarea>' +
+    '<button class="go" type="button" disabled>Check this claim</button>',
+);
+
+/**
+ * Filters the list of claim links as you type. It only reads and hides what is
+ * already on the page: no network, no storage, and it never writes markup.
+ * Without it the whole list simply stays on show.
+ */
+export const CLAIM_SEARCH_SCRIPT = `(function () {
+  var box = document.getElementById('claim-search');
+  var list = document.getElementById('claim-list');
+  var none = document.getElementById('claim-none');
+  var items = Array.prototype.slice.call(list.children);
+  function show(open) {
+    var words = box.value.toLowerCase().split(' ').filter(Boolean);
+    var hits = items.filter(function (item) {
+      var text = item.textContent.toLowerCase();
+      var hit = words.every(function (word) { return text.indexOf(word) !== -1; });
+      item.hidden = !hit;
+      return hit;
+    });
+    list.hidden = !open;
+    none.hidden = !open || hits.length > 0;
+    return hits;
+  }
+  show(false);
+  box.addEventListener('focus', function () { show(true); });
+  box.addEventListener('click', function () { show(true); });
+  box.addEventListener('input', function () { show(true); });
+  box.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') show(false);
+    if (event.key === 'Enter') {
+      var hits = show(true);
+      if (hits.length === 1) hits[0].querySelector('a').click();
+    }
+  });
+  document.addEventListener('click', function (event) {
+    if (event.target !== box && !list.contains(event.target)) show(false);
+  });
+})();`;
+
+/** The search field, the list it filters, and the script, in that order. */
+export function claimPicker(list: Html): Html {
+  return asHtml(
+    '<input class="field" id="claim-search" type="search" autocomplete="off" aria-label="Search existing claims" aria-controls="claim-list" placeholder="Select or search a claim ▾">' +
+      list +
+      '<p id="claim-none" class="group-note" hidden>No claim matches those words.</p>' +
+      `<script>${CLAIM_SEARCH_SCRIPT}</script>`,
+  );
 }

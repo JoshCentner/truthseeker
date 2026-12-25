@@ -1,3 +1,4 @@
+import { CLAIM_SEARCH_SCRIPT } from '../site/html.js';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -56,12 +57,14 @@ describe('the site built from data/', () => {
     }
   });
 
-  it('the index starts from top-level claims only, and lists sub-claims in the full table', () => {
+  it('the index offers every claim to pick from, whole claims first, and keeps the full table', () => {
     const doc = docOf(site.get('index.html')!);
-    const cards = Array.from(doc.querySelectorAll('ul.cards a')).map((a) => a.getAttribute('href'));
-    expect(cards).toContain(`claims/${TOP}.html`);
-    expect(cards).not.toContain(`claims/${Y2016}.html`);
+    const picks = Array.from(doc.querySelectorAll('#claim-list a')).map((a) => a.getAttribute('href'));
+    expect(picks.indexOf(`claims/${TOP}.html`)).toBeLessThan(picks.indexOf(`claims/${Y2016}.html`));
+    expect(picks.length).toBe(data.results.size);
     expect(doc.querySelector(`table a[href="claims/${Y2016}.html"]`)).not.toBeNull();
+    expect(doc.querySelector('textarea')?.hasAttribute('disabled')).toBe(true);
+    expect(doc.querySelector('button')?.hasAttribute('disabled')).toBe(true);
   });
 
   it('a shared source lists every claim that cites it', () => {
@@ -223,7 +226,10 @@ Inline script: ${ATTACK}
 
   it('contains no executable or embedding element on any page', () => {
     for (const [page, doc] of pages) {
-      for (const tag of ['script', 'iframe', 'object', 'embed', 'img', 'svg', 'form', 'link', 'base']) {
+      // One fixed script filters the home-page claim list. Nothing else may run.
+      const scripts = Array.from(doc.querySelectorAll('script'), (s) => s.textContent);
+      expect(scripts, `scripts on ${page}`).toEqual(page === 'index.html' ? [CLAIM_SEARCH_SCRIPT] : []);
+      for (const tag of ['iframe', 'object', 'embed', 'img', 'svg', 'form', 'link', 'base']) {
         expect(doc.querySelectorAll(tag).length, `<${tag}> on ${page}`).toBe(0);
       }
     }
