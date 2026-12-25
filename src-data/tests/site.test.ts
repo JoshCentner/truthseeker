@@ -76,7 +76,7 @@ describe('the site built from data/', () => {
 
   it('shows the band the engine computed, and the not-protocol-clean warning before any evidence', () => {
     const doc = docOf(site.get(`claims/${Y2016}.html`)!);
-    expect(doc.querySelector('.verdict-band')?.textContent).toBe('Unsupported');
+    expect(doc.querySelector('.verdict-band')?.textContent).toBe('Doubtful');
     const warning = Array.from(doc.querySelectorAll('.notice')).find((n) =>
       n.textContent?.startsWith('This is not a protocol-clean record.'),
     )!;

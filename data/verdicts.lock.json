@@ -1,55 +1,55 @@
 {
   "lockVersion": 1,
   "readerVersion": "0.4.0",
-  "engineVersion": "0.3.0",
+  "engineVersion": "0.4.0",
   "schemaVersion": "0.2.0",
   "claims": {
     "fewer-than-100-of-the-world-s-richest-people-86c53337": {
-      "inputHash": "01827499cb742a715bf4bb93f228c57fa381bbec18dca1820ce725ad12f203e2",
+      "inputHash": "f6de7a5b5fd8988b0489e0bb33360454606f902c90d65d16e6b644aa1cf35998",
       "band": "unsupported",
       "qualifier": null,
       "tree": "aggregation",
       "refusalReason": null
     },
     "in-2016-80-of-the-world-s-wealth-was-owned-by-020e0082": {
-      "inputHash": "8150160d36ff20de1660352a102169b70c3ef1f189a6c46e285b6f5adf2c6866",
-      "band": "unsupported",
+      "inputHash": "da505dbf2f9d2b3f843871f6aac1313052e5776a0ccb9ab0e570d7dfe550aa12",
+      "band": "doubtful",
       "qualifier": null,
       "tree": "aggregation",
       "refusalReason": null
     },
     "in-2016-80-people-together-owned-80-of-the-e390ee93": {
-      "inputHash": "df3e6a541aaf4c88c013ad16dda445ca6b4d5281d7576dabcf3c2ff6e8c7e463",
-      "band": "unsupported",
-      "qualifier": null,
+      "inputHash": "5dfd02cbff5a70bb9b0565255e1e4128f1d3430831e7a70cc79320eae50421d2",
+      "band": "doubtful",
+      "qualifier": "doubtful_no_surviving_support",
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
     "in-2016-fewer-than-100-of-the-world-s-richest-d619ab8d": {
-      "inputHash": "1d693c12efd2a4af4d146456b241235084d6de1792b11ceecdf6cb78d556db8c",
+      "inputHash": "3ff39e9e713f3abeea69986304e55fd836cd04cf23ff0cc9669e2a7ea1c32027",
       "band": "contested",
       "qualifier": "insufficient_evidence",
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
     "in-2026-8-people-together-own-80-of-the-world-s-bcb97579": {
-      "inputHash": "ca03a16222499428e22b8f3f3c1e814d96b2d869dc4c13fcd7d080e81b076c3d",
-      "band": "unsupported",
-      "qualifier": null,
+      "inputHash": "02986b21c3492f87da96a3cf90002178603283b8874096e5b0f1a447cd2b5566",
+      "band": "doubtful",
+      "qualifier": "doubtful_no_surviving_support",
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
     "in-2026-fewer-than-100-of-the-world-s-richest-df5e3df1": {
-      "inputHash": "f8fd627929a8556c03e8cb2b691e867f1275fcda8b4dd3182af2450f6da57826",
+      "inputHash": "fcc6d4f6f1345a4a17b1c5fbead6dec9c2e2a91acbfe1eb3ac35fd84c828de04",
       "band": "unsupported",
       "qualifier": null,
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
     "the-great-wall-of-china-is-visible-from-space-3df4fb19": {
-      "inputHash": "39e7e03d412c60b211b627a9e352c4dfb5ae416879ced0872b3a85952fe25709",
-      "band": "refuted",
-      "qualifier": null,
+      "inputHash": "462d85370c58ef116b9643bd7fca556099fc603cb42a9bb81f877c782ca85dcd",
+      "band": "doubtful",
+      "qualifier": "doubtful_no_surviving_support",
       "tree": "tree1_simple_factual",
       "refusalReason": null
     }

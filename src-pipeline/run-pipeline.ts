@@ -160,6 +160,8 @@ export async function runOrchestration(
     // defaulting to a fabricated pass.
     const adversarial = unwrap('adversarial', await runAdversarialTest(claim, origins, grades, diagnostics, llm));
     stamp('adversarial');
+    // The counter-steelman step is not built yet (TASKS F-16), so the run says so.
+    stamp('skip-step:counter-steelman');
 
     const extraordinaryClusterSurvivedAdversarialTesting = classification.isExtraordinary ? false : null;
 

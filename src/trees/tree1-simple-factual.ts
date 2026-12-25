@@ -41,63 +41,57 @@ function compareSides(a: SideStrength, b: SideStrength): number {
 }
 
 /**
- * Tree 1 (simple factual claims). FR-021 through FR-024, FR-031, FR-032, FR-034.
- * No model call anywhere in this path — every branch is a fixed condition over
- * the already-normalized ledger.
+ * Tree 1 (simple factual claims). No model call anywhere in this path: every
+ * branch is a fixed condition over the already-normalized ledger.
  *
- * METHODOLOGY CHANGE (engine 0.2.0, 2026-09-15) — requires methodology review
- * per the constitution's "Engine and registry changes are methodology changes."
+ * Contract and evaluation order (the order matters):
+ * specs/006-tree1-refutation-doubtful/contracts/tree1-decision-table.md
  *
- * Before this revision every surviving diagnostic line counted toward the
- * corroboration threshold regardless of its diagnosticity mark, so evidence
- * that CONTRADICTED a claim was arithmetically indistinguishable from evidence
- * supporting it: a ledger whose every line was marked `inconsistent` could
- * reach Established, which is precisely the overclaiming Principle I exists to
- * make structurally impossible. Two changes follow from fixing that:
+ * Refuted has three routes: a retracted load-bearing origin; adversarial Failed
+ * on the load-bearing evidence; or a decisive contrary physical_documentary
+ * cluster that survived the counter-steelman. "Decisive" means at least the
+ * supporting side's grade and not fewer clusters; an exact tie is Contested.
  *
- *  1. Only lines marked `consistent` with the claim corroborate it. Lines
- *     marked `inconsistent` form an opposing side carrying its own cluster
- *     count and grade; `not_applicable` lines corroborate neither side.
- *  2. Refuted becomes reachable from counter-evidence rather than only from a
- *     retracted origin. The bar mirrors Established's own floors — two or more
- *     opposing clusters, best opposing grade at contemporaneous_record or
- *     better, no strong silence finding. That is Principle II's mirror rule
- *     expressed as arithmetic: refuting a claim takes exactly what
- *     establishing one takes, no less and no more.
- *
- * Principle II's burden rule is preserved throughout — absence of support is
- * never read as support, and a claim nothing supports lands at Unsupported
- * unless the opposing side independently clears the refutation bar.
+ * Doubtful: a decisive physical counter that has not survived the
+ * counter-steelman, nothing supporting with something against, contrary evidence
+ * outweighing support, or a strong silence finding. One qualifier is reported,
+ * in the order burden, weight, silence; all applicable capping clauses are kept.
  */
 export function evaluateTree1(input: LedgerInput, normalized: NormalizedLedger): TreeResult {
   const met: ConditionRef[] = [];
   const capping: ConditionRef[] = [];
-  const noStrongSilence = input.silenceFinding !== 'strong';
+  const strongSilence = input.silenceFinding === 'strong';
+  const noStrongSilence = !strongSilence;
 
-  // FR-032: Refuted takes priority — a retracted load-bearing origin is a
-  // falsity finding, never substituted with a burden finding.
+  const refuted = (id: string, clause: string): TreeResult => ({
+    band: 'refuted',
+    qualifier: null,
+    conditionsMet: [...met, cond(id, clause)],
+    cappingConditions: [],
+  });
+
+  // A falsity finding takes priority over any burden finding.
   if (normalized.hasRetractedOrigin) {
-    return {
-      band: 'refuted',
-      qualifier: null,
-      conditionsMet: [cond('T1-REFUTED', 'Tree 1: load-bearing origin retracted')],
-      cappingConditions: [],
-    };
+    return refuted('T1-REFUTED', 'Tree 1: load-bearing origin retracted');
+  }
+  // Must stay above the Established and Probable gates.
+  if (input.adversarialStatus === 'failed') {
+    return refuted('T1-REFUTED-ADVERSARIAL', 'Tree 1: adversarial Failed on the load-bearing evidence');
   }
 
-  // FR-032: nothing survives at any weight -> Unsupported (burden finding, not Contested/Refuted).
+  const unsupported = (id: string, clause: string): TreeResult => ({
+    band: 'unsupported',
+    qualifier: null,
+    conditionsMet: [cond(id, clause)],
+    cappingConditions: [],
+  });
+
   if (normalized.survivingLines.length === 0) {
-    return {
-      band: 'unsupported',
-      qualifier: null,
-      conditionsMet: [cond('T1-UNSUPPORTED', 'Tree 1: nothing survives normalization')],
-      cappingConditions: [],
-    };
+    return unsupported('T1-UNSUPPORTED', 'Tree 1: nothing survives normalization');
   }
 
   const diagnosticLines = normalized.survivingLines.filter((l) => !l.nonDiagnostic);
 
-  // FR-018/FR-023: everything non-diagnostic (or diagnosticLines empty) -> Contested, insufficient evidence.
   if (diagnosticLines.length === 0) {
     return {
       band: 'contested',
@@ -115,101 +109,90 @@ export function evaluateTree1(input: LedgerInput, normalized: NormalizedLedger):
     diagnosticLines.filter((l) => l.diagnosticity.claim === 'inconsistent'),
     normalized,
   );
-  const counterMeetsRefutationBar =
-    counter.clusterCount >= 2 && atLeast(counter.bestGrade, 'contemporaneous_record') && noStrongSilence;
+  const hasCounter = counter.clusterCount > 0;
+  const noSupport = support.clusterCount === 0;
+  const sides = compareSides(counter, support);
 
-  // Nothing is marked consistent with the claim: the claimant's burden is unmet.
-  if (support.clusterCount === 0) {
-    if (counterMeetsRefutationBar) {
-      return {
-        band: 'refuted',
-        qualifier: null,
-        conditionsMet: [
-          cond(
-            'T1-REFUTED-COUNTER',
-            `counter-evidence clears the mirrored Established bar: ${counter.clusterCount} opposing clusters, best grade ${counter.bestGrade}`,
-          ),
-        ],
-        cappingConditions: [],
-      };
-    }
-    return {
-      band: 'unsupported',
-      qualifier: null,
-      conditionsMet: [
-        cond('T1-UNSUPPORTED-NO-SUPPORT', 'no surviving diagnostic line is marked consistent with the claim'),
-      ],
-      cappingConditions:
-        counter.clusterCount > 0
-          ? [
-              cond(
-                'T1-CAP-COUNTER-BELOW-BAR',
-                `opposing evidence present but below the refutation bar: ${counter.clusterCount} cluster(s), best grade ${counter.bestGrade}`,
-              ),
-            ]
-          : [],
-    };
+  if (!noSupport) {
+    met.push(cond('T1-CLUSTER-COUNT', `FR-024: corroborating cluster count = ${support.clusterCount}`));
   }
-
-  // FR-024: corroboration minimum is exactly two clusters, never a threshold above two.
-  met.push(cond('T1-CLUSTER-COUNT', `FR-024: corroborating cluster count = ${support.clusterCount}`));
-
-  if (counter.clusterCount > 0) {
+  if (hasCounter) {
     met.push(
       cond(
         'T1-COUNTER-COUNT',
         `opposing cluster count = ${counter.clusterCount}, best opposing grade ${counter.bestGrade}`,
       ),
     );
-    const sides = compareSides(counter, support);
+  }
 
-    // Opposition outweighs the support and independently clears the refutation bar.
-    if (sides > 0 && counterMeetsRefutationBar) {
-      return {
-        band: 'refuted',
-        qualifier: null,
-        conditionsMet: [
-          ...met,
-          cond(
-            'T1-REFUTED-COUNTER-OUTWEIGHS',
-            'opposing evidence outweighs the supporting side and clears the refutation bar',
-          ),
-        ],
-        cappingConditions: [],
-      };
+  // Must stay above the refutation check: an exact tie is a deadlock, not a refutation.
+  if (hasCounter && !noSupport && sides === 0) {
+    return {
+      band: 'contested',
+      qualifier: 'conflicting_evidence',
+      conditionsMet: met,
+      cappingConditions: [
+        cond(
+          'T1-CAP-CONFLICTING',
+          'FR-034: opposing and supporting evidence match exactly on both grade and cluster count',
+        ),
+      ],
+    };
+  }
+
+  const decisivePhysicalCounter =
+    hasCounter &&
+    counter.bestGrade === 'physical_documentary' &&
+    atLeast(counter.bestGrade, support.bestGrade) &&
+    counter.clusterCount >= support.clusterCount;
+
+  if (decisivePhysicalCounter && input.counterAdversarialStatus === 'survived') {
+    return refuted(
+      'T1-REFUTED-COUNTER',
+      `Tree 1: decisive contrary physical/re-testable cluster that survived the counter-steelman (${counter.clusterCount} opposing cluster(s))`,
+    );
+  }
+
+  const outweighed = hasCounter && sides > 0;
+  if ((hasCounter && noSupport) || outweighed || strongSilence) {
+    const caps: ConditionRef[] = [];
+    if (decisivePhysicalCounter) {
+      caps.push(
+        input.counterAdversarialStatus === 'failed'
+          ? cond('T1-CAP-COUNTER-STEELMAN-FAILED', 'the contrary evidence did not survive the counter-steelman')
+          : cond('T1-CAP-COUNTER-STEELMAN-UNTESTED', 'the counter-steelman was not performed on the contrary evidence'),
+      );
     }
-
-    // FR-034 (clarified): Contested — conflicting evidence on an exact match of
-    // grade AND cluster count between diagnostic evidence on both sides. The
-    // original note called this branch unreachable because the engine had no way
-    // to tell the sides apart; now that diagnosticity marks separate them, it
-    // fires as the clarification always intended.
-    if (sides === 0) {
-      return {
-        band: 'contested',
-        qualifier: 'conflicting_evidence',
-        conditionsMet: met,
-        cappingConditions: [
-          cond(
-            'T1-CAP-CONFLICTING',
-            'FR-034: opposing and supporting evidence match exactly on both grade and cluster count',
-          ),
-        ],
-      };
+    if (hasCounter && noSupport) {
+      caps.push(cond('T1-CAP-NO-SUPPORT', 'nothing supports the claim and surviving evidence points against it'));
     }
-
-    // Opposition stronger but short of the refutation bar: the claim cannot rise
-    // above Contested while better evidence points the other way.
-    if (sides > 0) {
-      return {
-        band: 'contested',
-        qualifier: 'insufficient_evidence',
-        conditionsMet: met,
-        cappingConditions: [cond('T1-CAP-COUNTER-OUTWEIGHS', 'opposing evidence outweighs the supporting side')],
-      };
+    if (outweighed) {
+      caps.push(
+        cond('T1-CAP-COUNTER-OUTWEIGHS', 'contrary diagnostic evidence outweighs support on grade or count'),
+      );
     }
+    if (strongSilence) {
+      caps.push(cond('T1-CAP-SILENCE', 'unexplained strong silence finding'));
+    }
+    return {
+      band: 'doubtful',
+      qualifier:
+        hasCounter && noSupport
+          ? 'doubtful_no_surviving_support'
+          : outweighed
+            ? 'doubtful_outweighed'
+            : 'doubtful_strong_silence',
+      conditionsMet: [...met, cond('T1-DOUBTFUL', 'Tree 1: Doubtful')],
+      cappingConditions: caps,
+    };
+  }
 
-    // Opposition weaker, but its survival still blocks Established below.
+  // Lines survive and discriminate, but none bears on the claim either way.
+  if (noSupport) {
+    return unsupported('T1-UNSUPPORTED-NO-SUPPORT', 'no surviving diagnostic line is marked consistent with the claim');
+  }
+
+  if (hasCounter) {
     capping.push(cond('T1-CAP-COUNTER-PRESENT', 'surviving diagnostic evidence contradicts the claim'));
   }
 
@@ -277,7 +260,8 @@ export function evaluateTree1(input: LedgerInput, normalized: NormalizedLedger):
   }
 
   // Probable: same shape, but adversarial Untested (or surviving counter-evidence) caps it here.
-  if (establishedGradeFloor && establishedClusterFloor && establishedRivalOk && noStrongSilence) {
+  const probableAdversarial = input.adversarialStatus === 'survived' || input.adversarialStatus === 'untested';
+  if (establishedGradeFloor && establishedClusterFloor && establishedRivalOk && noStrongSilence && probableAdversarial) {
     if (input.adversarialStatus === 'untested') {
       capping.push(cond('T1-CAP-ADVERSARIAL-UNTESTED', 'adversarial status untested caps Established'));
     }
@@ -291,10 +275,6 @@ export function evaluateTree1(input: LedgerInput, normalized: NormalizedLedger):
   if (!establishedGradeFloor) {
     capping.push(cond('T1-CAP-GRADE', 'best surviving corroborating grade below contemporaneous_record'));
   }
-  if (input.silenceFinding === 'strong') {
-    capping.push(cond('T1-CAP-SILENCE', 'strong silence finding'));
-  }
-
   return {
     band: 'contested',
     qualifier: 'insufficient_evidence',

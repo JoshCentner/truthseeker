@@ -273,11 +273,15 @@ Priority order. Depends-on lines are hard blockers; everything else can be reord
   a `tools/cost-report.mts` over stored traces, and a written tiering decision. R-06's limit
   gets set here too.
 
-- [ ] **F-16 · Engine 0.3.0: Tree 1 refutation per protocol, Doubtful reachable, symmetric
+- [~] **F-16 · Engine 0.3.0: Tree 1 refutation per protocol, Doubtful reachable, symmetric
   steelman** — *Methodology · Schema · Principle I, II* — **NEXT UP; supersedes the 0.2.0
   counter-evidence path.** Outcome of R-01. Three parts, in this order because each is a
   precondition for the next:
-  1. **Protocol amendment** to AGENT-PROTOCOL-v3.md: add a symmetric steelman step ("strongest
+    *2026-12-25, branch `feat/006-tree1-refutation`:* parts 1 to 3 built, awaiting owner methodology
+  review (engine stamped 0.4.0, because 0.3.0 was already stamped on verdicts using the old rule).
+  Part 4, the pipeline counter-steelman step, is not built; runs stamp `skip-step:counter-steelman`.
+
+1. **Protocol amendment** to AGENT-PROTOCOL-v3.md: add a symmetric steelman step ("strongest
      case FOR the claim against the contrary evidence") with output Survived / Failed / Untested,
      and note that Refuted-from-evidence requires it Survived. Nothing else in the protocol text
      changes — (a) and (b) are the engine catching up to what it already says.

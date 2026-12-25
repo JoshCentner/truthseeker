@@ -57,7 +57,7 @@ export const BANDS = entries([
   {
     term: 'doubtful',
     plain: 'Doubtful',
-    definition: 'The evidence leans against the claim without meeting the bar required to call it refuted.',
+    definition: 'The evidence leans against the claim without meeting the bar required to call it refuted: nothing supports it while something points against it, the evidence against is stronger, or evidence that should exist is missing.',
   },
   {
     term: 'unsupported',
@@ -69,7 +69,7 @@ export const BANDS = entries([
     term: 'refuted',
     plain: 'Refuted',
     definition:
-      'Evidence against the claim clears the same bar that establishing it would require: two or more independent lines at documentary strength or better. The claim is false, not merely unsupported.',
+      'The claim is false, not merely unsupported. One of three things happened: load-bearing evidence was retracted or fabricated; decisive physical or re-testable evidence against it survived a serious attempt to argue for the claim; or the evidence for it failed a real-world test.',
   },
   {
     term: 'unresolvable',
