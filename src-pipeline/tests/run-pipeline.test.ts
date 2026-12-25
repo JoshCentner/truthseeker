@@ -73,6 +73,7 @@ describe('run-pipeline end to end (accept path, User Stories 1-5)', () => {
       'rivals',
       'diagnosticity',
       'adversarial',
+      'skip-step:counter-steelman',
       'assemble-ledger',
     ]);
 
