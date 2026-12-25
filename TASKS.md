@@ -277,8 +277,8 @@ Priority order. Depends-on lines are hard blockers; everything else can be reord
   steelman** — *Methodology · Schema · Principle I, II* — **NEXT UP; supersedes the 0.2.0
   counter-evidence path.** Outcome of R-01. Three parts, in this order because each is a
   precondition for the next:
-    *2026-12-25, branch `feat/006-tree1-refutation`:* parts 1 to 3 built, awaiting owner methodology
-  review (engine stamped 0.4.0, because 0.3.0 was already stamped on verdicts using the old rule).
+    *2026-12-25, merged to `main`:* parts 1 to 3 built, approved by the owner
+  to merge (engine stamped 0.4.0, because 0.3.0 was already stamped on verdicts using the old rule).
   Part 4, the pipeline counter-steelman step, is not built; runs stamp `skip-step:counter-steelman`.
 
 1. **Protocol amendment** to AGENT-PROTOCOL-v3.md: add a symmetric steelman step ("strongest
