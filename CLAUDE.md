@@ -29,6 +29,7 @@ overrides every other document: name the principle a change touches.
 | `tools/manual-run/` | Keyless replay of the real pipeline: `node --import tsx tools/manual-run/run.mts "<claim>" --slug <name>` writes `transcripts/<slug>/record.json` beside the transcript |
 | `specs/NNN-*/` | Spec-kit artifacts; the next feature number is 007 |
 | `docs/adr/` | Decision records |
+| `docs/ux/` | Site design approaches, the UX judge and its critiques ([README](docs/ux/README.md)); the `ux-judge` skill runs it |
 
 F-17 retired `corpus/`, `cases/`, `src-corpus/`, `src-case/` and `tools/migrate-corpus.mts`; their
 code lives in `src-data/` now. Older specs, briefs and TASKS entries still name them.

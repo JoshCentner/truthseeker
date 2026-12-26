@@ -2,7 +2,7 @@
  "a-still-water": {
   "320": {
    "1-home": {
-    "words": 21,
+    "words": 26,
     "screens": 1,
     "sideways": false,
     "textUnder13": [],
@@ -23,7 +23,7 @@
     "targetsUnder44": []
    },
    "5-two-for": {
-    "words": 60,
+    "words": 59,
     "screens": 1.2,
     "sideways": false,
     "textUnder13": [],
@@ -34,7 +34,7 @@
   },
   "390": {
    "1-home": {
-    "words": 21,
+    "words": 26,
     "screens": 1,
     "sideways": false,
     "textUnder13": [],
@@ -55,7 +55,7 @@
     "targetsUnder44": []
    },
    "5-two-for": {
-    "words": 60,
+    "words": 64,
     "screens": 1,
     "sideways": false,
     "textUnder13": [],
@@ -82,7 +82,7 @@
  "b-stone-garden": {
   "320": {
    "1-home": {
-    "words": 30,
+    "words": 35,
     "screens": 1.1,
     "sideways": false,
     "textUnder13": [],
@@ -103,7 +103,7 @@
     "targetsUnder44": []
    },
    "5-two-for": {
-    "words": 55,
+    "words": 59,
     "screens": 1.1,
     "sideways": false,
     "textUnder13": [],
@@ -114,7 +114,7 @@
   },
   "390": {
    "1-home": {
-    "words": 33,
+    "words": 38,
     "screens": 1,
     "sideways": false,
     "textUnder13": [],
@@ -135,7 +135,7 @@
     "targetsUnder44": []
    },
    "5-two-for": {
-    "words": 63,
+    "words": 67,
     "screens": 1,
     "sideways": false,
     "textUnder13": [],
@@ -162,7 +162,7 @@
  "c-scales": {
   "320": {
    "1-home": {
-    "words": 53,
+    "words": 58,
     "screens": 1.1,
     "sideways": false,
     "textUnder13": [
@@ -176,7 +176,7 @@
     ]
    },
    "3-claim": {
-    "words": 53,
+    "words": 58,
     "screens": 1.1,
     "sideways": false,
     "textUnder13": [
@@ -190,7 +190,7 @@
     ]
    },
    "4-clue": {
-    "words": 77,
+    "words": 82,
     "screens": 1.1,
     "sideways": false,
     "textUnder13": [
@@ -204,7 +204,7 @@
     ]
    },
    "5-two-for": {
-    "words": 57,
+    "words": 66,
     "screens": 1.1,
     "sideways": false,
     "textUnder13": [
@@ -221,42 +221,42 @@
   },
   "390": {
    "1-home": {
-    "words": 61,
+    "words": 66,
     "screens": 1,
     "sideways": false,
     "textUnder13": [],
     "targetsUnder44": []
    },
    "3-claim": {
-    "words": 61,
+    "words": 66,
     "screens": 1,
     "sideways": false,
     "textUnder13": [],
     "targetsUnder44": []
    },
    "4-clue": {
-    "words": 85,
+    "words": 90,
     "screens": 1,
     "sideways": false,
     "textUnder13": [],
     "targetsUnder44": []
    },
    "5-two-for": {
-    "words": 65,
+    "words": 74,
     "screens": 1,
     "sideways": false,
     "textUnder13": [],
     "targetsUnder44": []
    },
    "6-parts": {
-    "words": 68,
+    "words": 73,
     "screens": 1,
     "sideways": false,
     "textUnder13": [],
     "targetsUnder44": []
    },
    "7-how": {
-    "words": 125,
+    "words": 130,
     "screens": 1,
     "sideways": false,
     "textUnder13": [],
@@ -269,7 +269,7 @@
  "d-one-breath": {
   "320": {
    "1-home": {
-    "words": 16,
+    "words": 21,
     "screens": 1,
     "sideways": false,
     "textUnder13": [],
@@ -322,7 +322,7 @@
   },
   "390": {
    "1-home": {
-    "words": 16,
+    "words": 21,
     "screens": 1,
     "sideways": false,
     "textUnder13": [],
@@ -391,7 +391,7 @@
  "e-ink-and-seal": {
   "320": {
    "1-home": {
-    "words": 16,
+    "words": 21,
     "screens": 1,
     "sideways": false,
     "textUnder13": [],
@@ -412,7 +412,7 @@
     "targetsUnder44": []
    },
    "5-two-for": {
-    "words": 57,
+    "words": 61,
     "screens": 1.3,
     "sideways": false,
     "textUnder13": [],
@@ -423,7 +423,7 @@
   },
   "390": {
    "1-home": {
-    "words": 16,
+    "words": 21,
     "screens": 1,
     "sideways": false,
     "textUnder13": [],
@@ -444,7 +444,7 @@
     "targetsUnder44": []
    },
    "5-two-for": {
-    "words": 63,
+    "words": 67,
     "screens": 1,
     "sideways": false,
     "textUnder13": [],
@@ -478,8 +478,8 @@
     "targetsUnder44": []
    },
    "3-claim": {
-    "words": 63,
-    "screens": 1,
+    "words": 67,
+    "screens": 1.1,
     "sideways": false,
     "textUnder13": [],
     "targetsUnder44": []
@@ -492,8 +492,8 @@
     "targetsUnder44": []
    },
    "5-two-for": {
-    "words": 60,
-    "screens": 1,
+    "words": 74,
+    "screens": 1.1,
     "sideways": false,
     "textUnder13": [],
     "targetsUnder44": []
@@ -510,7 +510,7 @@
     "targetsUnder44": []
    },
    "3-claim": {
-    "words": 63,
+    "words": 69,
     "screens": 1,
     "sideways": false,
     "textUnder13": [],
@@ -524,14 +524,14 @@
     "targetsUnder44": []
    },
    "5-two-for": {
-    "words": 60,
+    "words": 76,
     "screens": 1,
     "sideways": false,
     "textUnder13": [],
     "targetsUnder44": []
    },
    "6-parts": {
-    "words": 57,
+    "words": 63,
     "screens": 1,
     "sideways": false,
     "textUnder13": [],
@@ -559,7 +559,7 @@
     "targetsUnder44": []
    },
    "7-how-d": {
-    "words": 28,
+    "words": 31,
     "screens": 1,
     "sideways": false,
     "textUnder13": [],

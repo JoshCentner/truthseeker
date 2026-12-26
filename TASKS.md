@@ -342,6 +342,12 @@ Priority order. Depends-on lines are hard blockers; everything else can be reord
   - The decomposition step that proposes the tree does not exist yet (relates to F-01).
   - Token estimates have no measured basis until F-14; bring-your-own-key relates to F-12.
 
+- [~] **F-26 - A site that is far more visual and far calmer**
+  Owner direction, 2026-12-26: the page is text heavy, black on white, and feels like work. Six
+  approaches prototyped and judged in two rounds ([docs/ux/](docs/ux/README.md)); F, Stones on water,
+  ranks first. Open: owner picks one and checks its wording, real readers try it, then it is built into
+  `src-data/site/`.
+
 - [~] **F-25 - Home page: test a claim, pick a claim, how it works**
   Owner direction, 2026-12-26. The new-claim box is shown switched off, with download and GitHub
   links; existing claims are picked from a type-to-filter list. Adds the site's one script (home

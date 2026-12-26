@@ -17,7 +17,7 @@ h1{font-size:30px;font-weight:400;line-height:1.2;margin:10vh 0 26px}.off input{
 <script src="claims.js"></script><script>
 const m=$('#m'),a=$('#a');$('#o').innerHTML=offBox();picker($('#p'),'Find a claim',open_);
 const row=(id,l,r,b)=>`<button class="brush" aria-expanded="false" data-r="${id}">${l}<span>${r}</span></button><div id="r-${id}" hidden>${b}</div>`;
-const ks=l=>l.length?l.map(k=>`<div class="k">${icon(k.icon,26)}<div><h3>${k.name}</h3><p>${k.say}</p><a href="${k.url}">See it</a></div></div>`).join('')+(roots(l)<l.length?'<p class="k">These share one root, so they count as one.</p>':''):'<p class="k">None found.</p>';
+const ks=l=>l.length?l.map(k=>`<div class="k">${icon(k.icon,26)}<div><h3>${k.name}</h3><p>${k.say}</p><a target="_blank" rel="noopener" href="${k.url}">See it</a></div></div>`).join('')+(roots(l)<l.length?'<p class="k">These share one root, so they count as one.</p>':''):'<p class="k">None found.</p>';
 views(v=>{const c=byId(v);m.className=c||v==='how'?'sm':'home';$('.ink').classList.toggle('away',m.className==='sm');$('#t').textContent='Is it true?';$('#h').hidden=v==='how';
 if(c){a.innerHTML=`<p class="q">${c.text}</p><div class="seal">${c.band}</div><p>${MEANS[c.band]} ${c.why}</p><small style="margin-bottom:18px">${HAND}</small>${c.parts?c.parts.map(p=>`<button class="brush" onclick="open_('${p}')">${byId(p).name}<span>${byId(p).band}</span></button>`).join(''):['against','for','neither'].map(s=>row(s,SIDES[s],side(c,s).length,ks(side(c,s)))).join('')}`}
 else if(v==='how')a.innerHTML=HOW.map(h=>`<div class="k">${icon(h.icon,40)}<div><h3>${h.name}</h3><p>${h.say}</p></div></div>`).join('')+'<button class="link" onclick="open_(\'\')">Back</button>';else a.innerHTML=''});

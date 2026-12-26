@@ -29,7 +29,7 @@ $('#b').onclick=()=>go(at()-1);$('#n').onclick=()=>go(at()+1);d.onkeydown=e=>{if
 const o=new IntersectionObserver(x=>x.forEach(e=>{const b=$('.beam',e.target);if(b)b.style.transform=e.isIntersecting?`rotate(${b.dataset.t}deg)`:''}),{root:d,threshold:.6});d.querySelectorAll('.card').forEach(x=>o.observe(x));
 const sheet=h=>{s.innerHTML=`<button class="x" aria-label="Close" onclick="s.close()">${icon('close')}</button>`+h;s.showModal()};
 $('#h').onclick=()=>sheet(`<h3>How it works</h3><ol>${HOW.map(h=>`<li>${icon(h.icon,32)}<div><h3>${h.name}</h3><p>${h.say}</p></div></li>`).join('')}</ol>`);
-d.onclick=e=>{const g=e.target.closest('[data-go]');if(g)return open_(g.dataset.go);const x=e.target.closest('[data-c]');if(!x)return;const[c,i]=x.dataset.c.split(':'),cl=byId(c),k=cl.clues[i],l=side(cl,k.side).filter(z=>z.group===k.group).length;sheet(`${icon(k.icon,40)}<h3>${k.name}</h3><p>${SIDES[k.side]}. ${k.say}${l>1?` The ${l} clues here share one root, so they count as one.`:''}</p><p><a href="${k.url}">See it</a></p>`)};
+d.onclick=e=>{const g=e.target.closest('[data-go]');if(g)return open_(g.dataset.go);const x=e.target.closest('[data-c]');if(!x)return;const[c,i]=x.dataset.c.split(':'),cl=byId(c),k=cl.clues[i],l=side(cl,k.side).filter(z=>z.group===k.group).length;sheet(`${icon(k.icon,40)}<h3>${k.name}</h3><p>${SIDES[k.side]}. ${k.say}${l>1?` The ${l} clues here share one root, so they count as one.`:''}</p><p><a target="_blank" rel="noopener" href="${k.url}">See it</a></p>`)};
 s.onclick=e=>{if(e.target===s)s.close()};
 picker($('#p'),'Pick a claim',open_);
 views(v=>{const i=CLAIMS.findIndex(c=>c.id===v);if(i>=0)d.scrollLeft=i*d.clientWidth;if(v==='how')$('#h').click()});

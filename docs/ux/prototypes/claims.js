@@ -1,6 +1,7 @@
 // Shared by every prototype, so the judge compares designs and not wording.
 // Bands, sides and groups come from data/; the short wording is a draft for the owner to validate.
 // kind: how strong this type of clue is to begin with. 3 can be re-checked, 2 an account, 0 nobody could open it.
+// shaky: read and sorted, but the engine found it could not back the claim up. Same mark on either side.
 // group: clues with the same letter share a root, so together they count as one.
 const REPO = 'https://github.com/JoshCentner/truthseeker';
 const ZIP = REPO + '/archive/refs/heads/main.zip';
@@ -23,7 +24,7 @@ const CLAIMS = [
     clues: [
       { side: 'against', icon: 'report', name: 'Oxfam report, 2015', say: 'The richest 80 own as much as the poorest half, which is under 1% of all wealth.', kind: 3, group: 'a', url: 'https://www.oxfam.org/' },
       { side: 'against', icon: 'report', name: 'Oxfam report, 2016', say: 'It counts 62 people owning as much as the poorest half.', kind: 3, group: 'a', url: 'https://www.oxfam.org/en/press-releases/62-people-own-same-half-world-reveals-oxfam-davos-report' },
-      { side: 'against', icon: 'check', name: 'PolitiFact check, 2016', say: 'The richest 80 held under 0.76% of all personal wealth.', kind: 3, group: 'a', url: 'https://www.politifact.com/' },
+      { side: 'against', icon: 'lens', name: 'PolitiFact check, 2016', say: 'The richest 80 held under 0.76% of all personal wealth.', kind: 3, group: 'a', url: 'https://www.politifact.com/' },
       { side: 'neither', icon: 'report', name: 'Oxfam report, 2017', say: 'It counts 8 men, a different question from this claim.', kind: 3, group: 'a', url: 'https://www.oxfam.org/en/press-releases/just-8-men-own-same-wealth-half-world' },
     ] },
   { id: 'both', name: '80 people, then 8 people', text: 'In 2016, 80% of the world’s wealth was owned by 80 people. In 2026 it is owned by 8.', band: 'Doubtful',
@@ -36,15 +37,15 @@ const CLAIMS = [
       { side: 'neither', icon: 'report', name: 'Oxfam report, 2017', say: 'It is about 2016, not 2026.', kind: 3, group: 'a', url: 'https://www.oxfam.org/en/press-releases/just-8-men-own-same-wealth-half-world' },
     ] },
   { id: 'half16', name: 'Richest vs poorest half, 2016', text: 'In 2016, fewer than 100 people owned as much as the poorest half of the world.', band: 'Contested',
-    why: 'Two reports say yes, but they lean on the same set of estimates. That’s too shaky to settle it.',
+    why: 'Two reports say yes, but they use the same estimates, and one update cut the count from 62 people to 9. That’s too shaky to settle it.',
     clues: [
-      { side: 'for', icon: 'report', name: 'Oxfam report, 2016', say: 'It counts 62 people owning as much as the poorest half.', kind: 3, group: 'a', url: 'https://www.oxfam.org/en/press-releases/62-people-own-same-half-world-reveals-oxfam-davos-report' },
-      { side: 'for', icon: 'report', name: 'Oxfam report, 2017', say: 'It counts 8 men. It also says last year’s 62 should have been 9.', kind: 3, group: 'a', url: 'https://www.oxfam.org/en/press-releases/just-8-men-own-same-wealth-half-world' },
+      { side: 'for', shaky: true, icon: 'report', name: 'Oxfam report, 2016', say: 'It counts 62 people owning as much as the poorest half.', kind: 3, group: 'a', url: 'https://www.oxfam.org/en/press-releases/62-people-own-same-half-world-reveals-oxfam-davos-report' },
+      { side: 'for', shaky: true, icon: 'report', name: 'Oxfam report, 2017', say: 'It counts 8 men. It also says last year’s 62 should have been 9.', kind: 3, group: 'a', url: 'https://www.oxfam.org/en/press-releases/just-8-men-own-same-wealth-half-world' },
     ] },
   { id: 'half26', name: 'Richest vs poorest half, 2026', text: 'In 2026, fewer than 100 people own as much as the poorest half of the world.', band: 'Unsupported',
     why: 'The only report that fits is about 2016. That is too old to back up a claim about 2026.',
     clues: [
-      { side: 'for', icon: 'report', name: 'Oxfam report, 2017', say: 'It fits the claim, but it measured 2016.', kind: 3, group: 'a', url: 'https://www.oxfam.org/en/press-releases/just-8-men-own-same-wealth-half-world' },
+      { side: 'for', shaky: true, icon: 'report', name: 'Oxfam report, 2017', say: 'It fits the claim, but it measured 2016.', kind: 3, group: 'a', url: 'https://www.oxfam.org/en/press-releases/just-8-men-own-same-wealth-half-world' },
       { side: 'neither', icon: 'report', name: 'Oxfam Hong Kong, 2026', say: 'It is about 2026 but doesn’t give this count.', kind: 2, group: 'a', url: 'https://www.oxfam.org.hk/' },
     ] },
   { id: 'half', name: 'Richest vs poorest half, both years', text: 'Fewer than 100 people owned as much as the poorest half of the world in 2016, and still do in 2026.', band: 'Unsupported',
@@ -67,8 +68,8 @@ const roots = list => new Set(list.map(k => k.group)).size;
 const P = {
   photo: '<rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>',
   maths: '<path d="M4 7h7M7.5 3.5v7M14 7h6M4 17h7M14 15h6M14 19h6"/>',
-  dish: '<path d="M4 10a8 8 0 0 0 10 10zM9 15l4-4M13 7a4 4 0 0 1 4 4M13 3a8 8 0 0 1 8 8"/>',
-  shut: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  dish: '<path d="M9 12l3-3 3 3-3 3zM8 5l3 3-3 3-3-3zM16 13l3 3-3 3-3-3zM9.500 14.500L7 17M5 15a4 4 0 0 0 4 4"/>',
+  shut: '<path d="M6 3h9l4 4v14H6zM9.500 10.500l5 5M14.500 10.500l-5 5"/>',
   report: '<path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3"/>',
   check: '<path d="M4 12l5 5L20 6"/>',
   pen: '<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
@@ -83,17 +84,17 @@ const icon = (n, s = 24) => `<svg class="ic" width="${s}" height="${s}" viewBox=
 const $ = (s, r = document) => r.querySelector(s);
 
 // The greyed-out box, its reason and the two links: the same words everywhere.
-const offBox = () => `<div class="off"><input id="own" disabled placeholder="Test your own claim" aria-label="Test your own claim (switched off here)"><p>${OFF}</p><p class="get"><a href="${ZIP}">Download</a><a href="${REPO}">GitHub</a></p></div>`;
+const offBox = () => `<div class="off"><input id="own" disabled placeholder="Test your own claim" aria-label="Test your own claim (switched off here)"><p>${OFF}</p><p class="get"><a target="_blank" rel="noopener" href="${ZIP}">Download</a><a target="_blank" rel="noopener" href="${REPO}">GitHub</a></p></div>`;
 
 // A drop-down you can type in.
-function picker(host, label, onPick) {
+function picker(host, label, onPick, full) {
   host.classList.add('pick');
   host.innerHTML = `<input id="find" role="combobox" aria-expanded="false" aria-controls="opts" autocomplete="off" placeholder="${label}" aria-label="${label}"><ul id="opts" role="listbox" hidden></ul>`;
   const box = $('input', host), list = $('ul', host);
   const draw = () => {
     const w = box.value.toLowerCase().split(/\s+/).filter(Boolean);
     const hit = CLAIMS.filter(c => w.every(x => (c.text + ' ' + c.name).toLowerCase().includes(x)));
-    list.innerHTML = hit.map(c => `<li role="option" tabindex="0" data-id="${c.id}"><span>${c.name}</span><b>${c.band}</b></li>`).join('') || '<li class="none">No claim matches. Try another word.</li>';
+    list.innerHTML = hit.map(c => `<li role="option" tabindex="0" data-id="${c.id}"><span>${full ? c.text : c.name}</span><b>${c.band}</b></li>`).join('') || '<li class="none">No claim matches. Try another word.</li>';
     list.hidden = false; box.setAttribute('aria-expanded', 'true');
   };
   const shut = () => { list.hidden = true; box.setAttribute('aria-expanded', 'false'); };
