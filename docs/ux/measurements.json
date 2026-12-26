@@ -1,0 +1,471 @@
+{
+ "a-still-water": {
+  "320": {
+   "1-home": {
+    "words": 21,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "3-claim": {
+    "words": 54,
+    "screens": 1.2,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "4-clue": {
+    "words": 51,
+    "screens": 1.7,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "5-two-for": {
+    "words": 60,
+    "screens": 1.2,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "errors": [],
+   "outsideRequests": []
+  },
+  "390": {
+   "1-home": {
+    "words": 21,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "3-claim": {
+    "words": 54,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "4-clue": {
+    "words": 72,
+    "screens": 1.4,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "5-two-for": {
+    "words": 60,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "6-parts": {
+    "words": 58,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "7-how": {
+    "words": 12,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "errors": [],
+   "outsideRequests": []
+  }
+ },
+ "b-stone-garden": {
+  "320": {
+   "1-home": {
+    "words": 30,
+    "screens": 1.1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "3-claim": {
+    "words": 62,
+    "screens": 1.1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "4-clue": {
+    "words": 52,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "5-two-for": {
+    "words": 55,
+    "screens": 1.1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "errors": [],
+   "outsideRequests": []
+  },
+  "390": {
+   "1-home": {
+    "words": 33,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "3-claim": {
+    "words": 62,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "4-clue": {
+    "words": 52,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "5-two-for": {
+    "words": 63,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "6-parts": {
+    "words": 58,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "7-how": {
+    "words": 64,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "errors": [],
+   "outsideRequests": []
+  }
+ },
+ "c-scales": {
+  "320": {
+   "1-home": {
+    "words": 53,
+    "screens": 1.1,
+    "sideways": false,
+    "textUnder13": [
+     "Against",
+     "For",
+     "Can’t tell"
+    ],
+    "targetsUnder44": [
+     "Satellite picture 38x38",
+     "A paper we couldn’t open 38x38"
+    ]
+   },
+   "3-claim": {
+    "words": 53,
+    "screens": 1.1,
+    "sideways": false,
+    "textUnder13": [
+     "Against",
+     "For",
+     "Can’t tell"
+    ],
+    "targetsUnder44": [
+     "Satellite picture 38x38",
+     "A paper we couldn’t open 38x38"
+    ]
+   },
+   "4-clue": {
+    "words": 77,
+    "screens": 1.1,
+    "sideways": false,
+    "textUnder13": [
+     "Against",
+     "For",
+     "Can’t tell"
+    ],
+    "targetsUnder44": [
+     "Satellite picture 38x38",
+     "A paper we couldn’t open 38x38"
+    ]
+   },
+   "5-two-for": {
+    "words": 57,
+    "screens": 1.1,
+    "sideways": false,
+    "textUnder13": [
+     "Against",
+     "For"
+    ],
+    "targetsUnder44": [
+     "Oxfam report, 2016 42x42",
+     "Oxfam report, 2017 42x42"
+    ]
+   },
+   "errors": [],
+   "outsideRequests": []
+  },
+  "390": {
+   "1-home": {
+    "words": 61,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "3-claim": {
+    "words": 61,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "4-clue": {
+    "words": 85,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "5-two-for": {
+    "words": 65,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "6-parts": {
+    "words": 68,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "7-how": {
+    "words": 125,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "errors": [],
+   "outsideRequests": []
+  }
+ },
+ "d-one-breath": {
+  "320": {
+   "1-home": {
+    "words": 16,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "3-claim": {
+    "words": 16,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "3-claim-b": {
+    "words": 43,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "3-claim-c": {
+    "words": 5,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "3-claim-d": {
+    "words": 38,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "3-claim-e": {
+    "words": 30,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "5-two-for": {
+    "words": 18,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "errors": [],
+   "outsideRequests": []
+  },
+  "390": {
+   "1-home": {
+    "words": 16,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "3-claim": {
+    "words": 16,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "3-claim-b": {
+    "words": 43,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "3-claim-c": {
+    "words": 5,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "3-claim-d": {
+    "words": 38,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "3-claim-e": {
+    "words": 30,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "5-two-for": {
+    "words": 18,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "6-parts": {
+    "words": 21,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "7-how": {
+    "words": 9,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "errors": [],
+   "outsideRequests": []
+  }
+ },
+ "e-ink-and-seal": {
+  "320": {
+   "1-home": {
+    "words": 16,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "3-claim": {
+    "words": 51,
+    "screens": 1.3,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "4-clue": {
+    "words": 49,
+    "screens": 1.9,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "5-two-for": {
+    "words": 57,
+    "screens": 1.3,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "errors": [],
+   "outsideRequests": []
+  },
+  "390": {
+   "1-home": {
+    "words": 16,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "3-claim": {
+    "words": 57,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "4-clue": {
+    "words": 94,
+    "screens": 1.3,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "5-two-for": {
+    "words": 63,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "6-parts": {
+    "words": 61,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "7-how": {
+    "words": 65,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "errors": [],
+   "outsideRequests": []
+  }
+ }
+}
