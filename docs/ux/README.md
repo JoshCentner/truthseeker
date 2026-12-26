@@ -28,9 +28,12 @@ The screens show the latest build. For what a judge saw, use the commit named at
 An AI judge is a filter, not a reader. The next proof is a few real people on their own phones,
 one of them a child, with the Great Wall claim and the Contested one.
 
+**Owner picked F, 2026-12-26.** Its claim pages are worked out in [approaches.md](approaches.md) and are
+the first tab of the viewer. They have not been judged.
+
 ## Before F goes live
 
-- The owner checks the short wording in `prototypes/claims.js`: it is a plain retelling of `data/`, so
+- The owner checks the short wording in `prototypes/claims.js` and `prototypes/deeper.js`: it is a plain retelling of `data/`, so
   it is a content judgement. The site would need it as a field in each record, not a side file.
 - Site pages carry no script today except the claim search on the home page. F needs one more fixed
   script. The existing claim pages stay as the full working, and as the version that needs no script.

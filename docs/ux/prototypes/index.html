@@ -1,19 +1,34 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Truthseeker design options</title>
-<meta name="claude:search" content="Six working phone designs for the Truthseeker claim-checking site, side by side in one viewer. Pick a letter to try each: stones on water, still water, stone garden, scales, one breath, ink and seal. Shows each design's idea and what the UX judge said.">
+<meta name="claude:search" content="Working phone designs for the Truthseeker claim-checking site in one viewer. The first tab shows the claim pages of the chosen design, stones on water, for each kind of answer, plus the deeper page under it. The second tab compares all six designs with what the UX judge said.">
 <style>
-*{box-sizing:border-box}html,body{margin:0;height:100%}body{font:16px/1.4 ui-rounded,"SF Pro Rounded","Avenir Next",system-ui,sans-serif;background:#0a2c36;color:#f3f7f2;display:flex;flex-direction:column}
-nav{display:flex;padding:8px 8px 0;gap:4px}nav button{flex:1;min-height:44px;border:0;border-radius:14px;background:none;color:inherit;font:500 17px inherit;font-family:inherit;cursor:pointer}nav [aria-pressed=true]{background:#ffd9a0;color:#0a2c36}
-details{padding:0 16px}summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;font-size:15px}summary::-webkit-details-marker{display:none}summary u{text-underline-offset:4px;flex:none}details p{margin:0 0 12px;font-size:15px;max-width:60ch}
-iframe{flex:1;width:100%;max-width:460px;margin:0 auto;border:0;background:#123f4b}:focus-visible{outline:2px solid #ffd9a0;outline-offset:2px}
-</style></head><body><nav id="n" aria-label="Designs"></nav><details id="d"><summary><span id="t"></span><u>Verdict</u></summary><p id="p"></p></details><iframe id="f" title="Design preview"></iframe>
+*{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%}body{font:16px/1.4 ui-rounded,"SF Pro Rounded","Avenir Next",system-ui,sans-serif;background:#0a2c36;color:#f3f7f2;display:flex;flex-direction:column}
+button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;min-height:44px}
+#m{display:flex;gap:20px;padding:4px 16px 0}#m button{padding:0;font-size:17px;opacity:.7}#m [aria-pressed=true]{opacity:1;box-shadow:inset 0 -2px #ffd9a0}
+#n{display:flex;gap:4px;overflow-x:auto;padding:8px 12px 0;scrollbar-width:none;flex:none}#n button{flex:none;padding:0 16px;border-radius:22px}#n [aria-pressed=true]{background:#ffd9a0;color:#0a2c36}
+#t{margin:0;padding:6px 16px 10px;font-size:15px;min-height:58px;color:#d6e2e1}
+iframe{flex:1;width:100%;max-width:460px;margin:0 auto;border:0;background:#123f4b}:focus-visible{outline:2px solid #ffd9a0;outline-offset:-2px}
+</style></head><body><nav id="m" aria-label="What to look at"></nav><nav id="n" aria-label="Examples"></nav><p id="t" aria-live="polite"></p><iframe id="f" title="Design preview"></iframe>
 <script>{
-const D=[
-['F','f-stones-on-water','Stones on water, ranked first','Round 2, built from the critique of the rest. “Clearly the best”, but not ready for real readers until five things changed. All five are now fixed here, and have not been judged again.'],
-['A','a-still-water','Still water','Won round 1 on mood and a clear answer. Fell to last of four in round 2: the scenery says nothing, and the count tiles read as a scoreboard.'],
-['B','b-stone-garden','Stone garden','Tapping a stone works well. Stripes and grey make it look like a worksheet.'],
-['C','c-scales','The scales','The boldest picture, and it says the wrong thing: it tips to For when the answer is Contested. Retired.'],
-['D','d-one-breath','One breath','The calmest. But the answer only comes after four taps, and people leave before then.'],
-['E','e-ink-and-seal','Ink and seal','Dependable and readable. Too close to the black on white you already rejected.']];
-const $=i=>document.getElementById(i),go=i=>{const[l,f,t,p]=D[i];$('f').src=f+'.html';$('t').textContent=t;$('p').textContent=p;$('d').open=false;[...$('n').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))};
-$('n').innerHTML=D.map(d=>`<button aria-label="${d[2]}">${d[0]}</button>`).join('');[...$('n').children].forEach((b,i)=>b.onclick=()=>go(i));go(0);
+const F='f-stones-on-water.html#',S=[['Claim pages',[
+['Leans against',F+'wall','Real claim. Stones sit under Against. Tap one for its story.'],
+['Go deeper',F+'wall-deeper','What’s under “Go deeper”. Scroll down: one question per depth.'],
+['Copies',F+'eighty','Real claim. Three reports share one root, so they pile up and count once.'],
+['Two parts',F+'both','Real claim made of two smaller ones. Tap a stone to open it.'],
+['Unsettled',F+'half16','Real claim. The only clues for it are too shaky, so they sink.'],
+['No backing',F+'half26','Real claim. The one report that fits is too old.'],
+['Strong yes',F+'sample-yes','Made-up sample. None of your real claims has reached this answer yet.'],
+['Proven false',F+'sample-no','Made-up sample. None of your real claims has reached this answer yet.'],
+['Both ways',F+'sample-split','Made-up sample. Good clues on each side that disagree.'],
+['Lots of clues',F+'sample-many','Made-up sample with 14 clues, to see if the picture holds.']]],
+['All six designs',[
+['F','f-stones-on-water.html','Stones on water, your pick. Ranked first in round 2.'],
+['A','a-still-water.html','Still water. Best mood, but the scenery says nothing.'],
+['B','b-stone-garden.html','Stone garden. Tapping works; it looks like a worksheet.'],
+['C','c-scales.html','The scales. Tips to For when the answer is Contested. Retired.'],
+['D','d-one-breath.html','One breath. The calmest, but the answer comes last.'],
+['E','e-ink-and-seal.html','Ink and seal. Readable, but close to black on white.']]]];
+const $=i=>document.getElementById(i),mark=(el,i)=>[...el.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+let L;const go=i=>{const[,u,t]=L[i];$('f').src=u;$('t').textContent=t;mark($('n'),i);$('n').children[i].scrollIntoView({inline:'center',block:'nearest'})};
+const mode=i=>{L=S[i][1];$('n').innerHTML=L.map(x=>`<button>${x[0]}</button>`).join('');[...$('n').children].forEach((b,j)=>b.onclick=()=>go(j));mark($('m'),i);go(0)};
+$('m').innerHTML=S.map(x=>`<button>${x[0]}</button>`).join('');[...$('m').children].forEach((b,j)=>b.onclick=()=>mode(j));mode(0);
 }</script></body></html>

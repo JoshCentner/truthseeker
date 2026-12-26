@@ -95,9 +95,34 @@ one place, the same as a single stone. The water is always level.
 **Reveal.** The answer and reason are there at once. Tap a stone and its story takes the reason's
 place while the picture stays put. "How it works" is this same picture being built, step by step.
 **Taken from** A (mood, big answer), B (tap a stone), C (sides), D (one thought at a time).
-**Risk.** Beyond two spots a side it falls back to "3 more".
+**Risk.** Beyond three spots a side it falls back to "2 more".
 
 ```
 home ── claim ── stone (in place) ── source
   └ how it works: the same picture, built in six steps
 ```
+
+### F: what opens when you pick a claim
+
+Owner chose F on 2026-12-26. Every state below is a working page in `prototypes/f-stones-on-water.html`.
+
+| Depth | Page | What it answers |
+|---|---|---|
+| Surface | The claim, the answer, the stones, the reason | Is it true, and why? |
+| Tap a stone | Its story replaces the reason; the picture stays | What does this clue say? |
+| Go deeper | One page that darkens as you scroll | |
+| - 1 | What kind of clues are they? | How strong is each to begin with |
+| - 2 | What else could explain it? | The likely mix-up behind the claim |
+| - 3 | What could change this? | Clues still missing, drawn as empty stones |
+| - 4 | A closer claim, the original record, suggest a fix | Where next |
+
+**Rules of the picture**
+
+- Floating stone: a clue that counts. Sunk stone: read, but too shaky. Dashed stone: could not be opened.
+- Pile: copies that share a root. It counts once. Three stones are drawn at most; the label has the real number.
+- An empty ripple means none found. The water never tilts, and every answer has the same sky.
+
+`#sample-*` pages are invented, to test answers the records do not have yet (Established, Refuted,
+Probable, clues both ways, 14 clues). They are labelled as made up and never appear in the picker.
+The plain wording in `prototypes/deeper.js` is drawn from sections 6, 8, 10 and 11 of each record and
+needs the owner's check.

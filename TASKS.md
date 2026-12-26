@@ -345,7 +345,7 @@ Priority order. Depends-on lines are hard blockers; everything else can be reord
 - [~] **F-26 - A site that is far more visual and far calmer**
   Owner direction, 2026-12-26: the page is text heavy, black on white, and feels like work. Six
   approaches prototyped and judged in two rounds ([docs/ux/](docs/ux/README.md)); F, Stones on water,
-  ranks first. Open: owner picks one and checks its wording, real readers try it, then it is built into
+  ranks first and is the owner's pick. Its claim pages are drawn. Open: owner checks the wording, real readers try it, then it is built into
   `src-data/site/`.
 
 - [~] **F-25 - Home page: test a claim, pick a claim, how it works**

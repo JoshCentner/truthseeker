@@ -486,13 +486,13 @@
    },
    "4-clue": {
     "words": 61,
-    "screens": 1.1,
+    "screens": 1,
     "sideways": false,
     "textUnder13": [],
     "targetsUnder44": []
    },
    "5-two-for": {
-    "words": 74,
+    "words": 76,
     "screens": 1.1,
     "sideways": false,
     "textUnder13": [],
