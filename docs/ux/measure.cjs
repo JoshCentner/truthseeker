@@ -24,11 +24,11 @@ const probe = () => {
       p.on('pageerror', e => errs.push(e.message)); p.on('request', r => { if (/^https?:/.test(r.url())) ext.push(r.url()); });
       const snap = async name => { await p.waitForTimeout(1900); (res[n][width] ??= {})[name] = await p.evaluate(probe); if (width === 390) await p.screenshot({ path: path.join(out, `${n}-${name}.jpg`), type: 'jpeg', quality: 72 }); };
       await p.goto(url); await snap('1-home');
-      if (width === 390) { await p.click('#find'); await p.fill('#find', 'wall'); await p.waitForTimeout(300); await p.screenshot({ path: path.join(out, `${n}-2-find.jpg`), type: 'jpeg', quality: 72 }); await p.click('[data-id=wall]'); } else await p.goto(url + '#wall');
+      if (width === 390) { await p.click('#find'); await p.waitForTimeout(300); await p.screenshot({ path: path.join(out, `${n}-2-find-all.jpg`), type: 'jpeg', quality: 72 }); await p.fill('#find', 'wall'); await p.waitForTimeout(300); await p.screenshot({ path: path.join(out, `${n}-2-find.jpg`), type: 'jpeg', quality: 72 }); await p.click('[data-id=wall]'); } else await p.goto(url + '#wall');
       await snap('3-claim');
       if (await p.$('.dots #n, .ctl #n')) { let i = 0; while (await p.$('#n[aria-label=Next]') && i++ < 6) { await p.click('#n'); await snap('3-claim-' + String.fromCharCode(97 + i)); } }
-      else { const t = await p.$('[data-s=against],[data-r=against],[data-k=c0],[data-c="wall:0"]'); if (t) { await t.click(); await snap('4-clue'); } }
-      await p.goto('about:blank'); await p.goto(url + '#half16'); await snap('5-two-for'); if (width === 390) { await p.goto('about:blank'); await p.goto(url + '#both'); await snap('6-parts'); await p.goto('about:blank'); await p.goto(url + '#how'); await snap('7-how'); }
+      else { const t = await p.$('[data-s=against],[data-r=against],[data-k=c0],[data-c="wall:0"],[data-k="against:0"]'); if (t) { await t.click(); await snap('4-clue'); } }
+      await p.goto('about:blank'); await p.goto(url + '#half16'); await snap('5-two-for'); if (width === 390) { await p.goto('about:blank'); await p.goto(url + '#both'); await snap('6-parts'); await p.goto('about:blank'); await p.goto(url + '#how'); await snap('7-how'); if (n[0] >= 'f') for (const x of 'bcdef') { await p.click('#n'); await snap('7-how-' + x); } }
       res[n][width].errors = errs; res[n][width].outsideRequests = ext; await p.close();
     }
   }

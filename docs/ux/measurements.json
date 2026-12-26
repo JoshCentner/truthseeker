@@ -467,5 +467,120 @@
    "errors": [],
    "outsideRequests": []
   }
+ },
+ "f-stones-on-water": {
+  "320": {
+   "1-home": {
+    "words": 27,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "3-claim": {
+    "words": 63,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "4-clue": {
+    "words": 61,
+    "screens": 1.1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "5-two-for": {
+    "words": 60,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "errors": [],
+   "outsideRequests": []
+  },
+  "390": {
+   "1-home": {
+    "words": 27,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "3-claim": {
+    "words": 63,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "4-clue": {
+    "words": 61,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "5-two-for": {
+    "words": 60,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "6-parts": {
+    "words": 57,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "7-how": {
+    "words": 19,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "7-how-b": {
+    "words": 18,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "7-how-c": {
+    "words": 26,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "7-how-d": {
+    "words": 28,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "7-how-e": {
+    "words": 30,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "7-how-f": {
+    "words": 30,
+    "screens": 1,
+    "sideways": false,
+    "textUnder13": [],
+    "targetsUnder44": []
+   },
+   "errors": [],
+   "outsideRequests": []
+  }
  }
 }

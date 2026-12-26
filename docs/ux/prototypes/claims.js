@@ -36,7 +36,7 @@ const CLAIMS = [
       { side: 'neither', icon: 'report', name: 'Oxfam report, 2017', say: 'It is about 2016, not 2026.', kind: 3, group: 'a', url: 'https://www.oxfam.org/en/press-releases/just-8-men-own-same-wealth-half-world' },
     ] },
   { id: 'half16', name: 'Richest vs poorest half, 2016', text: 'In 2016, fewer than 100 people owned as much as the poorest half of the world.', band: 'Contested',
-    why: 'Two reports agree, but both come from the same place, and their count jumped from 62 people to 9 when the data changed.',
+    why: 'Two reports say yes, but they lean on the same set of estimates. That’s too shaky to settle it.',
     clues: [
       { side: 'for', icon: 'report', name: 'Oxfam report, 2016', say: 'It counts 62 people owning as much as the poorest half.', kind: 3, group: 'a', url: 'https://www.oxfam.org/en/press-releases/62-people-own-same-half-world-reveals-oxfam-davos-report' },
       { side: 'for', icon: 'report', name: 'Oxfam report, 2017', say: 'It counts 8 men. It also says last year’s 62 should have been 9.', kind: 3, group: 'a', url: 'https://www.oxfam.org/en/press-releases/just-8-men-own-same-wealth-half-world' },
@@ -60,7 +60,7 @@ const HOW = [
 ];
 const SIDES = { against: 'Against', for: 'For', neither: 'Can’t tell' };
 const HAND = 'An example, checked by hand.';
-const OFF = 'Off here. New checks need your own copy.';
+const OFF = 'Off on this website. To test your own, run it on your computer.';
 const byId = id => CLAIMS.find(c => c.id === id);
 const side = (c, s) => c.clues.filter(k => k.side === s);
 const roots = list => new Set(list.map(k => k.group)).size;
