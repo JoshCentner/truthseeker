@@ -118,6 +118,12 @@ describe('the site built from data/', () => {
       expect(names(column(Y2016, 0)).join()).not.toContain('shaky');
     });
 
+    it('marks a side question, so a weak supplementary part does not look like a crack in the answer', () => {
+      const moon = doc.getElementById('humans-landed-on-the-moon-in-1969-ba911e9f')!;
+      const parts = Array.from(moon.querySelectorAll('.part')).map((part) => part.textContent!.includes('A side question'));
+      expect(parts).toEqual([false, false, true]);
+    });
+
     it('shows no score, and no name only the code would know', () => {
       const words = doc.body.textContent!;
       expect(words).not.toMatch(/simple_factual|protocol|T1-|cluster|engine|\bband\b/i);

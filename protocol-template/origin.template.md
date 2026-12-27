@@ -87,8 +87,8 @@ Record the grade in `reliability`.
 ## In plain words
 
 Optional: delete this section and the site shows the source's web address instead. The picture is one
-of photo, sum, satellite, report or check.
+of photo, sum, satellite, report, check, laser or radio.
 
 | Short name | Picture |
 |---|---|
-| <what a reader would call it, in two to four words> | <photo / sum / satellite / report / check> |
+| <what a reader would call it, in two to four words> | <photo / sum / satellite / report / check / laser / radio> |

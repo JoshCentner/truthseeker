@@ -43,6 +43,8 @@ export interface ClaimResult {
   supported: SupportedRange | null;
   /** Each source that survives the engine's grading, and the cluster it counts in. Empty when aggregated. */
   clusterOf: Map<string, string>;
+  /** Sources that fit the claim and a rival nobody has ruled out, so the engine leaves them out of the band. */
+  fitsRival: Set<string>;
 }
 
 /**
@@ -72,6 +74,10 @@ export interface SupportedRange {
  */
 function survivingClusters(ledger: LedgerInput): Map<string, string> {
   return new Map(normalize(ledger).survivingLines.map((l) => [l.originId, l.clusterId ?? l.originId]));
+}
+
+function fittingRival(ledger: LedgerInput): Set<string> {
+  return new Set(normalize(ledger).survivingLines.filter((l) => l.nonDiagnostic).map((l) => l.originId));
 }
 
 function supportedRange(claim: ClaimFile, clusterOf: Map<string, string>): SupportedRange | null {
@@ -331,6 +337,7 @@ export function evaluateData(dir: string): DataResult {
       pointOf: (pointOf.get(id) ?? []).sort(),
       supported: ledger && !verdict.refusalReason ? supportedRange(claim, clusterOf) : null,
       clusterOf,
+      fitsRival: ledger && !verdict.refusalReason ? fittingRival(ledger) : new Set<string>(),
     });
   }
 

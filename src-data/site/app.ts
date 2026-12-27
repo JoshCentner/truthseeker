@@ -67,6 +67,8 @@ const PICTURES: Record<Picture | 'unopened' | 'pen' | 'back' | 'next' | 'close',
   satellite: 'M9 12L12 9L15 12L12 15ZM8 5L11 8L8 11L5 8ZM16 13L19 16L16 19L13 16ZM9.500 14.500L7 17M5 15A4 4 0 0 0 9 19',
   report: 'M6 3H15L19 7V21H6ZM9 12H16M9 16H16M9 8H12',
   check: 'M4 10.500A6.500 6.500 0 1 0 17 10.500A6.500 6.500 0 1 0 4 10.500M15.500 15.500L21 21',
+  laser: 'M3 4L12 16L21 4M16.500 4.500L21 4L21.500 8.500M5 20H19',
+  radio: 'M12 12V21M9 21H15M12 9A1.500 1.500 0 1 0 12 12A1.500 1.500 0 1 0 12 9M8 14.500A5.500 5.500 0 0 1 8 6.500M16 6.500A5.500 5.500 0 0 1 16 14.500M5 17.500A9.500 9.500 0 0 1 5 3.500M19 3.500A9.500 9.500 0 0 1 19 17.500',
   unopened: 'M6 3H15L19 7V21H6ZM9.500 10.500L14.500 15.500M14.500 10.500L9.500 15.500',
   pen: 'M4 20L5 16L16 5L19 8L8 19ZM14 7L17 10',
   back: 'M15 5L8 12L15 19',
@@ -148,7 +150,7 @@ function cluesOn(r: ClaimResult, side: Side, data: DataResult): Clue[] {
         name: origin.plain?.name ?? described.site,
         says: r.claim.plain?.sources.find((s) => s.originId === origin.id)?.says ?? (unopened ? 'Nobody here could open it, so it counts for nothing.' : described.what || SAYS[side.key]),
         picture: origin.plain?.picture ?? 'report',
-        state: unopened ? 'unopened' : side.key !== 'neither' && (!survives || sideFails(r, side)) ? 'sunk' : 'floats',
+        state: unopened ? 'unopened' : side.key !== 'neither' && (!survives || r.fitsRival.has(origin.id) || sideFails(r, side)) ? 'sunk' : 'floats',
         root: r.clusterOf.get(origin.id) ?? origin.id,
         hasStake: ev.lines.find((l) => l.originId === origin.id)?.interestedParty ?? false,
       } satisfies Clue;
@@ -231,6 +233,7 @@ function claimView(r: ClaimResult, data: DataResult): Html {
           join([
             el('span', { class: 'part-stone' }, svg('svg', { viewBox: '0 0 160 84', class: 'pile' }, ripple(80, 64, 76, 17), stone(80, 40, 148, 64, null)), el('strong', {}, escapeText(answerOf(child)))),
             el('span', {}, escapeText(child.claim.restatement)),
+            need.role === 'supplementary' ? el('span', { class: 'side' }, escapeText('A side question. The answer doesn’t rest on it.')) : empty,
           ]),
           { class: 'part' },
         );
@@ -247,7 +250,7 @@ function claimView(r: ClaimResult, data: DataResult): Html {
           stories.push(story(storyId, side, pile));
           return tapButton('stone', storyId, drawPile(pile), el('span', {}, escapeText(pileName(pile))));
         });
-        const shown = buttons.length > 3 ? 2 : 3;
+        const shown = buttons.length > 4 ? 3 : 4;
         const rest = buttons.slice(shown);
         return el(
           'div',

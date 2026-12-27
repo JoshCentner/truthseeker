@@ -38,7 +38,7 @@ export type StartingGrade = 're_testable' | 'physical_documentary' | 'contempora
 export type TemplateReliability = 'strong' | 'mixed' | 'unknown' | 'poor' | 'fabricator';
 
 /** What a source looks like in the site's picture. */
-export const PICTURES = ['photo', 'sum', 'satellite', 'report', 'check'] as const;
+export const PICTURES = ['photo', 'sum', 'satellite', 'report', 'check', 'laser', 'radio'] as const;
 export type Picture = (typeof PICTURES)[number];
 
 export interface OriginFile {

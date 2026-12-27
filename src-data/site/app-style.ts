@@ -45,9 +45,13 @@ summary::-webkit-details-marker { display: none; }
 .story summary { justify-content: flex-start; }
 
 .parts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; padding-top: 18px; }
-.part { flex: 1 1 140px; max-width: 240px; text-decoration: none; text-align: center; font-size: 16px; line-height: 1.3; }
+.part { flex: 0 1 calc(50% - 7px); max-width: 230px; text-decoration: none; text-align: center; font-size: 16px; line-height: 1.3; }
 .part-stone { position: relative; display: block; } .part-stone strong { position: absolute; left: 0; right: 0; top: 38%; font-weight: 500; font-size: 17px; line-height: 1; color: var(--night); }
 
+.part:has(.side) .part-stone { max-width: 124px; margin: 0 auto; }
+.part:has(.side) strong { font-size: 15px; }
+.part:has(.side) { flex-basis: 78%; max-width: 300px; }
+.part .side { display: block; font-size: 15px; color: var(--sun); margin-top: 4px; }
 .why { padding-top: 10px; font-size: 18px; } .hint { font-size: 15px; color: var(--soft); margin-top: 8px; }
 .story { padding-top: 16px; animation: rise .5s both; } @keyframes rise { from { opacity: 0; } }
 .story .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }

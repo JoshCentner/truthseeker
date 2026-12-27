@@ -4,9 +4,23 @@
   "engineVersion": "0.4.0",
   "schemaVersion": "0.2.0",
   "claims": {
+    "a-spacecraft-from-the-apollo-11-mission-landed-04e3af6f": {
+      "inputHash": "e8ffd8c8e33564ada64d6f7732bea0d34a30c950c37cb54f9488dd2695123b23",
+      "band": "probable",
+      "qualifier": null,
+      "tree": "tree1_simple_factual",
+      "refusalReason": null
+    },
     "fewer-than-100-of-the-world-s-richest-people-86c53337": {
       "inputHash": "17448a1b0e5e9953ecaa58d32d42946031b36005455ba280c5d48cd353a03e31",
       "band": "unsupported",
+      "qualifier": null,
+      "tree": "aggregation",
+      "refusalReason": null
+    },
+    "humans-landed-on-the-moon-in-1969-ba911e9f": {
+      "inputHash": "a06e812b9d309eb5ace285e7fa8431498751d6fcab26d87382914553a79a0096",
+      "band": "probable",
       "qualifier": null,
       "tree": "aggregation",
       "refusalReason": null
@@ -43,6 +57,20 @@
       "inputHash": "9e3417811d1c35704e60f8e1337a1083ff662ef4f41532c6de9789e941a6499e",
       "band": "unsupported",
       "qualifier": null,
+      "tree": "tree1_simple_factual",
+      "refusalReason": null
+    },
+    "people-walked-on-the-surface-of-the-moon-in-1969-846c7cac": {
+      "inputHash": "dc65f3fc942f88691ed01d601173dcfc9fb8f2557d8419d14f90eab77b38b843",
+      "band": "probable",
+      "qualifier": null,
+      "tree": "tree1_simple_factual",
+      "refusalReason": null
+    },
+    "the-apollo-11-moonwalk-broadcast-could-not-have-1c770f7d": {
+      "inputHash": "d62d35d303ca2f466c3006cbbdeb4fa36f22e99352abf3f57a159d290c59a454",
+      "band": "contested",
+      "qualifier": "insufficient_evidence",
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },

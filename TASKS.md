@@ -101,6 +101,23 @@ against.
 
 ---
 
+- [ ] **R-09 · Does an interested party's testimony count against a claim?** — *Methodology*
+  The protocol (Step 3) says an interested party's testimony is "treated as assertion for carrying a
+  claim; corroboration value only". The engine (`src/normalize/weight.ts`) leaves it at testimony, so on
+  its own it can hold a claim below Established. Found on the Moon landing: one sceptic's measurement of a
+  screenshot is the only thing between "a craft landed" and Established. The marks were set before the band
+  was computed and have not been changed. Whatever is decided must apply the same way to both sides.
+
+- [ ] **R-10 · Can one physical record alone reach Probable?** — *Methodology*
+  The protocol's Tree 1 allows Probable on "one physical/re-testable cluster". The engine asks for two
+  clusters of any kind. No current record turns on it. Found while grading the Moon landing.
+
+- [ ] **R-11 · Validate the Moon landing records** — *Content*
+  Four claims and seven sources, drafted by hand on 2026-12-27 from live web sources. Check first: `survived`
+  on the landing (a Soviet test of the samples, as told by NASA's history), the Indian photographs graded
+  down to testimony because the raw files were not opened, and NASA's and India's photographs counted as
+  independent.
+
 ## F — Features (go through spec-kit; next feature number is 007)
 
 Priority order. Depends-on lines are hard blockers; everything else can be reordered.
@@ -347,8 +364,8 @@ Priority order. Depends-on lines are hard blockers; everything else can be reord
   approaches prototyped and judged in two rounds ([docs/ux/](docs/ux/README.md)); F, Stones on water,
   ranks first and is the owner's pick. Its claim pages are drawn. Built into the site
   (`src-data/site/app.ts`), with the plain words in each record (template 0.5.0). Open: owner checks the
-  plain words and merges, then real readers try it. Worth adding first: a real claim that comes out true,
-  since every one today is doubtful, contested or unsupported.
+  plain words and merges, then real readers try it. The Moon landing now
+  gives it a claim that comes out Probable (R-11); none has reached Established yet.
 
 - [~] **F-25 - Home page: test a claim, pick a claim, how it works**
   Owner direction, 2026-12-26. The new-claim box is shown switched off, with download and GitHub
