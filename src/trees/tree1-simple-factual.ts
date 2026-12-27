@@ -101,14 +101,16 @@ export function evaluateTree1(input: LedgerInput, normalized: NormalizedLedger):
     };
   }
 
-  const support = strengthOf(
-    diagnosticLines.filter((l) => l.diagnosticity.claim === 'consistent'),
-    normalized,
-  );
-  const counter = strengthOf(
-    diagnosticLines.filter((l) => l.diagnosticity.claim === 'inconsistent'),
-    normalized,
-  );
+  // Step 3: an interested party's testimony corroborates but never carries. A side
+  // resting on nothing else is not carried at all, whichever side it is.
+  const carriedSide = (mark: 'consistent' | 'inconsistent', id: string, side: string): EvidenceLine[] => {
+    const lines = diagnosticLines.filter((l) => l.diagnosticity.claim === mark);
+    if (lines.length === 0 || lines.some((l) => !normalized.corroborationOnly.has(l.originId))) return lines;
+    met.push(cond(id, `Step 3: all the evidence ${side} the claim is testimony from an interested party, which cannot carry a side alone`));
+    return [];
+  };
+  const support = strengthOf(carriedSide('consistent', 'T1-STAKE-ONLY-FOR', 'for'), normalized);
+  const counter = strengthOf(carriedSide('inconsistent', 'T1-STAKE-ONLY-AGAINST', 'against'), normalized);
   const hasCounter = counter.clusterCount > 0;
   const noSupport = support.clusterCount === 0;
   const sides = compareSides(counter, support);

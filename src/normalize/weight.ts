@@ -49,9 +49,9 @@ export function gradeWarrant(origin: Origin, warrant: Warrant): GradedWarrant | 
       grade = 'testimony';
     }
     // physical_documentary and re-testable evidence: no discount (grade unchanged).
-    // testimony/assertion: interested-party status does not change their grade
-    // further here — testimony already carries corroboration value only, and
-    // assertion is already zero-weight regardless.
+    // testimony keeps its grade here, because it may still corroborate. That it
+    // cannot carry a side alone is applied where sides are weighed: see
+    // corroboratesOnly(). Assertion is already zero-weight regardless.
   }
 
   // FR-015: source-reliability interaction is downward-only; it can never
@@ -63,6 +63,15 @@ export function gradeWarrant(origin: Origin, warrant: Warrant): GradedWarrant | 
   }
 
   return { ...warrant, finalGrade: grade };
+}
+
+/**
+ * Step 3, interested party: its testimony is "treated as assertion for carrying
+ * a claim; corroboration value only". The rule is about the party, not the side,
+ * so it binds evidence for a claim and evidence against it alike.
+ */
+export function corroboratesOnly(warrant: GradedWarrant): boolean {
+  return warrant.interestedParty && warrant.finalGrade === 'testimony';
 }
 
 /** FR-009: bare assertion carries zero weight at any volume; testimony is never zeroed by this rule. */

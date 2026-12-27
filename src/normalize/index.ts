@@ -1,5 +1,5 @@
 import type { LedgerInput, EvidenceLine, Cluster, ContaminationChannel, Rival } from '../schema/ledger.js';
-import { gradeWarrant, survives } from './weight.js';
+import { corroboratesOnly, gradeWarrant, survives } from './weight.js';
 import { buildClusters, buildDependenceMap } from './clusters.js';
 import { markRivalsRebutted, computeDiagnosticity } from './diagnosticity.js';
 
@@ -12,6 +12,8 @@ export interface NormalizedLedger {
   rivals: Rival[];
   /** True when a load-bearing origin was retracted, per FR-032's Refuted condition. */
   hasRetractedOrigin: boolean;
+  /** Surviving origins that may corroborate a side but never carry one (Step 3, interested party). */
+  corroborationOnly: Set<string>;
 }
 
 export function normalize(input: LedgerInput): NormalizedLedger {
@@ -53,5 +55,6 @@ export function normalize(input: LedgerInput): NormalizedLedger {
     dependenceMap,
     rivals: ratedRivals,
     hasRetractedOrigin,
+    corroborationOnly: new Set(survivingWarrants.filter(corroboratesOnly).map((w) => w.originId)),
   };
 }
