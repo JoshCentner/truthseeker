@@ -78,6 +78,7 @@ lists of literal strings; keys `[A-Za-z][A-Za-z0-9_]*`; no comments, no nesting,
 | `protocolClean`, `provenance` | not read by the engine; shown on the site and in the dataset |
 | `point` | not read by the engine; the named claim is banded on its own and shown beside this one |
 | `quantity` + Values table | not read by the engine; the site shows the range the surviving origins support |
+| Framing table (causal) | not read by the engine; the reader refuses a causal claim without it |
 | "In plain words" tables | not read by the engine; the words on the site's claim picture. Optional |
 
 Version history: 0.1.0 (first draft, no reader). 0.2.0: engine-complete fields, machine-read
@@ -86,4 +87,4 @@ the claim. 0.3.0: one project-wide `data/` folder instead of case folders; requi
 `protocolClean` and `provenance`; origin `retrieved` must be a date. 0.4.0: required `point` on
 every claim and `quantity` on every claim that is not aggregated, with a Values table when it
 states a figure. 0.5.0: optional "In plain words" tables on claims and origins, for the site's
-claim picture.
+claim picture, and a required Framing table on causal claims.

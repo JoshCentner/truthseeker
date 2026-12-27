@@ -50,6 +50,7 @@ export function buildDataset(data: DataResult): Dataset {
     quantity: claim.quantity ? { name: claim.quantity.name, unit: claim.quantity.unit, claimedValue: claim.quantity.claimed } : null,
     rivals: claim.evaluated?.rivals ?? [],
     plain: claim.plain,
+    framing: claim.framing,
     sourceFile: `data/claims/${claim.id}.md`,
   }));
 

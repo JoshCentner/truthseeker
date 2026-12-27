@@ -136,9 +136,19 @@ export interface ClaimFile {
   treeFields: TreeFields;
   /** The plain retelling shown on the site. Never read by the engine; null when none is written. */
   plain: PlainWords | null;
+  /** What a cause claim leaves out as people say it, and how it was checked. Required when causal; else optional. */
+  framing: FramingRow[];
+}
+
+export interface FramingRow {
+  ask: string;
+  said: string;
+  checked: string;
 }
 
 export interface PlainWords {
+  /** The claim as people usually say it, when that differs from what was checked. */
+  said: string | null;
   why: string;
   /** What else could explain the claim. */
   elses: string[];
@@ -640,11 +650,35 @@ export function parseClaim(source: string, file: string, problems: string[]): Cl
     quantity,
     treeFields,
     plain: parsePlain(parsed.body, file, problems, evaluated),
+    framing: parseFraming(parsed.body, file, problems, type === 'causal'),
   };
 }
 
 const PLAIN_HEADER = ['Part', 'Words'];
 const PLAIN_SOURCES_HEADER = ['Origin', 'What it says about this claim'];
+
+/**
+ * "X causes Y" always leaves the same four things out. A cause claim must answer each one, in this
+ * order, so nobody bands a sentence that has not said what it means.
+ */
+export const FRAMING_ASKS = ['How much of the cause?', 'Compared with what?', 'How big a difference?', 'Does it always happen?'] as const;
+const FRAMING_HEADER = ['Ask', 'As people say it', 'As we checked it'];
+
+function parseFraming(body: string, file: string, problems: string[], causal: boolean): FramingRow[] {
+  const table = findTable(parseTables(body), FRAMING_HEADER);
+  if (!table) {
+    if (causal) problems.push(`${file}: a causal claim needs a Framing table with header | ${FRAMING_HEADER.join(' | ')} |`);
+    return [];
+  }
+  const rows = table.rows.map(([ask, said, checked]) => ({ ask: ask ?? '', said: said ?? '', checked: checked ?? '' }));
+  if (rows.length !== FRAMING_ASKS.length || FRAMING_ASKS.some((a, i) => rows[i]?.ask !== a)) {
+    problems.push(`${file}: Framing rows must be exactly: ${FRAMING_ASKS.join('; ')}`);
+  }
+  for (const r of rows) {
+    if (!r.said || isPlaceholder(r.said) || !r.checked || isPlaceholder(r.checked)) problems.push(`${file}: Framing "${r.ask}" must be answered in both columns ("Not said" is an answer)`);
+  }
+  return rows;
+}
 
 /** The optional plain retelling (template 0.5.0). Checked for shape only: what it says is the reviewer's call. */
 function parsePlain(body: string, file: string, problems: string[], evaluated: EvaluatedFields | null): PlainWords | null {
@@ -652,13 +686,14 @@ function parsePlain(body: string, file: string, problems: string[], evaluated: E
   const parts = findTable(tables, PLAIN_HEADER);
   const sources = findTable(tables, PLAIN_SOURCES_HEADER);
   if (!parts && !sources) return null;
-  const words: PlainWords = { why: '', elses: [], changes: [], sources: [] };
+  const words: PlainWords = { said: null, why: '', elses: [], changes: [], sources: [] };
   for (const [part, text] of parts?.rows ?? []) {
     if (!text || isPlaceholder(text)) problems.push(`${file}: plain words "${part}" has no words`);
     else if (part === 'why' && !words.why) words.why = text;
+    else if (part === 'said' && !words.said) words.said = text;
     else if (part === 'else') words.elses.push(text);
     else if (part === 'change') words.changes.push(text);
-    else problems.push(`${file}: plain words part must be why (once), else or change, got ${JSON.stringify(part)}`);
+    else problems.push(`${file}: plain words part must be why (once), said (once), else or change, got ${JSON.stringify(part)}`);
   }
   if (!words.why) problems.push(`${file}: the plain words need one "why" row`);
   const cited = new Set(evaluated?.lines.map((l) => l.originId));

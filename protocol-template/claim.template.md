@@ -91,6 +91,18 @@ FIELD NOTES
 
 **Decomposition:** <why each `needs` entry exists, and why it is load_bearing / supplementary / prerequisite>
 
+### Framing
+
+Causal claims only (delete otherwise). "X causes Y" leaves these four things out. Keep the questions
+word for word and answer all of them. "Not said" is an answer.
+
+| Ask | As people say it | As we checked it |
+|---|---|---|
+| How much of the cause? | <Not said, or what is said> | <...> |
+| Compared with what? | <...> | <...> |
+| How big a difference? | <...> | <plain figures from a source in the ledger or the claim this rests on> |
+| Does it always happen? | <...> | <...> |
+
 ## 2. Classification
 
 **Order checked:** causal? -> predictive? -> complex-system? -> simple factual.
@@ -209,11 +221,13 @@ Computed by the engine, never written here. It is shown at the top of this recor
 
 What the site's picture says, for a reader aged about 10. Optional: delete this section and the site
 falls back to the record's own fields. It retells the record and adds no judgement: nothing here
-reaches the engine, and nothing here may say more than the sections above. `why` appears once;
+reaches the engine, and nothing here may say more than the sections above. `said` is the claim as
+people usually put it, when that differs from what was checked. `said` and `why` appear once;
 `else` (what else could explain it) and `change` (what could change the answer) may repeat.
 
 | Part | Words |
 |---|---|
+| said | <the claim as people usually say it> |
 | why | <the main reason for the answer, in one or two short sentences> |
 | else | <another explanation, from section 6 or 8> |
 | change | <a missing piece of evidence, from section 10, in a few words> |

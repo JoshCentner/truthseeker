@@ -20,6 +20,7 @@ button, input { font: inherit; color: inherit; }
 .sky { background: linear-gradient(#f3bd94, #dba08f); color: var(--night); padding-top: 14px; }
 .asked { display: flex; gap: 2px; align-items: flex-start; }
 .asked h1, .asked p { font-size: 19px; line-height: 1.3; font-weight: 500; padding-top: 9px; text-wrap: balance; }
+.asked .said { font-size: 15px; font-weight: 400; padding-bottom: 0; } .said + h1 { padding-top: 3px; }
 .back { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -14px; flex: none; }
 .answer { font-size: clamp(38px, 12.500vw, 50px); line-height: 1; font-weight: 500; margin-top: 12px; }
 .gloss { font-size: 18px; line-height: 1.35; margin-top: 7px; }
@@ -72,6 +73,7 @@ summary::-webkit-details-marker { display: none; }
 .level h3 { font-size: 18px; font-weight: 500; } .level p { font-size: 15px; line-height: 1.35; color: var(--soft); } .level.bare { min-height: 54px; color: #9fb8ba; }
 .row { display: flex; flex-wrap: wrap; justify-content: flex-end; }
 .gap { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; align-items: center; min-height: 76px; font-size: 18px; line-height: 1.3; }
+.framed { align-items: start; padding: 12px 0; } .framed h3 { font-size: 16px; font-weight: 500; color: var(--sun); } .framed .was { font-size: 16px; color: var(--soft); }
 .slab { display: block; background: #f6f0e4; color: var(--night); border-radius: 34px 40px 30px 38px; padding: 20px 26px; margin-bottom: 26px; font-size: 18px; line-height: 1.3; text-decoration: none; }
 .slab strong { display: block; margin-top: 8px; font-size: 25px; font-weight: 500; }
 .ends a { display: flex; align-items: center; min-height: 48px; }

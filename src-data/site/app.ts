@@ -268,7 +268,7 @@ function claimView(r: ClaimResult, data: DataResult): Html {
     el(
       'div',
       { class: 'sky' },
-      el('div', { class: 'in' }, el('div', { class: 'asked' }, backTo('home', 'Back to the start'), h1(r.claim.restatement)), p(answerOf(r), 'answer'), p(r.verdict.band ? GLOSS[r.verdict.band]! : 'We couldn’t reach one.', 'gloss'), p(howChecked(r), 'checked')),
+      el('div', { class: 'in' }, el('div', { class: 'asked' }, backTo('home', 'Back to the start'), el('div', {}, r.claim.plain?.said ? p(`People say “${r.claim.plain.said.replace(/\.$/, '')}”. We checked:`, 'said') : empty, h1(r.claim.restatement))), p(answerOf(r), 'answer'), p(r.verdict.band ? GLOSS[r.verdict.band]! : 'We couldn’t reach one.', 'gloss'), p(howChecked(r), 'checked')),
     ),
     SHORE,
     el(
@@ -297,6 +297,23 @@ function deeperView(r: ClaimResult, data: DataResult, options: SiteOptions): Htm
   const { claim } = r;
   const clues = allClues(r, data);
   const depths: Html[] = [];
+
+  if (claim.framing.length) {
+    depths.push(
+      join([
+        el('h2', {}, escapeText('What does the short version leave out?')),
+        ...claim.framing.map((f) =>
+          el(
+            'div',
+            { class: 'gap framed' },
+            svg('svg', { viewBox: '0 0 104 60', width: 104, height: 60 }, pebble(52, 30, 92, 46, { fill: 'none', stroke: '#ffd9a0', 'stroke-width': 2, 'stroke-dasharray': '5 6' }), stone(52, 30, 72, 32, null)),
+            el('div', {}, el('h3', {}, escapeText(f.ask)), p(f.said, 'was'), p(f.checked)),
+          ),
+        ),
+        p('“X causes Y” always skips these. So we fill them in before we check it.', 'aside'),
+      ]),
+    );
+  }
 
   if (clues.length) {
     const rows = LEVELS.map((level) => {
@@ -331,11 +348,14 @@ function deeperView(r: ClaimResult, data: DataResult, options: SiteOptions): Htm
   const near = claim.point ? data.results.get(claim.point)! : null;
   const slab = (c: ClaimResult) => pageLink(`#${c.claim.id}`, join([escapeText(c.claim.restatement), el('strong', {}, escapeText(answerOf(c)))]), { class: 'slab' });
   const wholes = r.neededBy.map((w) => data.results.get(w)!);
+  // A cause rests on the pattern being real, which is a claim of its own.
+  const base = claim.needs.filter((need) => need.role === 'prerequisite').map((need) => data.results.get(need.id)!);
   depths.push(
     join([
+      base.length ? join([el('h2', {}, escapeText('First, is the pattern real?')), ...base.map(slab)]) : empty,
       near ? join([el('h2', {}, escapeText('A closer claim')), slab(near)]) : empty,
       wholes.length ? join([el('h2', {}, escapeText('Part of a bigger claim')), ...wholes.map(slab)]) : empty,
-      near || wholes.length ? empty : el('h2', {}, escapeText('That’s everything')),
+      near || wholes.length || base.length ? empty : el('h2', {}, escapeText('That’s everything')),
       el(
         'div',
         { class: 'ends' },
@@ -350,7 +370,7 @@ function deeperView(r: ClaimResult, data: DataResult, options: SiteOptions): Htm
     `${claim.id}-deeper`,
     'deeper',
     el('div', { class: 'bar' }, el('div', { class: 'in asked' }, backTo(claim.id, 'Back to the answer'), h1(claim.restatement))),
-    ...depths.map((d, i) => el('div', { class: `depth depth-${Math.min(i + 1 + (4 - depths.length), 4)}` }, el('div', { class: 'in' }, d))),
+    ...depths.map((d, i) => el('div', { class: `depth depth-${Math.max(1, i + 1 + (4 - depths.length))}` }, el('div', { class: 'in' }, d))),
   );
 }
 
@@ -415,7 +435,7 @@ function homeView(data: DataResult, options: SiteOptions): Html {
   // Whole claims first, then the parts they rest on and the points behind them.
   const whole = (r: ClaimResult) => r.neededBy.length === 0 && r.pointOf.length === 0;
   const items = [...all.filter(whole), ...all.filter((r) => !whole(r))].map((r) =>
-    el('li', {}, pageLink(`#${r.claim.id}`, join([el('span', {}, escapeText(r.claim.restatement)), el('strong', {}, escapeText(answerOf(r)))]))),
+    el('li', {}, pageLink(`#${r.claim.id}`, join([el('span', {}, escapeText(r.claim.plain?.said ?? r.claim.restatement)), el('strong', {}, escapeText(answerOf(r)))]))),
   );
   const repoUrl = `https://github.com/${options.repository}`;
   const drift = [[92, 34, 112, 50, 'photo'], [300, 50, 100, 44, 'report'], [196, 122, 128, 56, 'sum']] as const;

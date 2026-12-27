@@ -8,7 +8,7 @@ import { evaluateData, type DataResult } from '../evaluate.js';
 import { claimIdFor } from '../identity.js';
 import { renderSite } from '../site/build.js';
 import { DATASET_TABLES } from '../site/pages.js';
-import { TEMPLATE_VERSION } from '../files.js';
+import { FRAMING_ASKS, TEMPLATE_VERSION } from '../files.js';
 
 const SITE = { repository: 'example/truthseeker', branch: 'main' };
 const TOP = 'in-2016-80-of-the-world-s-wealth-was-owned-by-020e0082';
@@ -116,6 +116,16 @@ describe('the site built from data/', () => {
     it('sinks clues the engine could not count as support, so Contested does not look like a yes', () => {
       expect(names(column(H2016, 2))).toEqual(['2 clues, same data, too shaky']);
       expect(names(column(Y2016, 0)).join()).not.toContain('shaky');
+    });
+
+    it('shows what a cause claim leaves out, how people say it, and the pattern it rests on', () => {
+      const id = 'smoking-cigarettes-for-years-makes-a-person-f61420be';
+      const base = 'people-who-smoke-cigarettes-get-lung-cancer-f282eba6';
+      expect(doc.getElementById(id)!.querySelector('.said')?.textContent).toContain('Smoking causes lung cancer');
+      expect(doc.querySelector(`#claim-list a[href="#${id}"]`)?.textContent).toContain('Smoking causes lung cancer');
+      const deeper = doc.getElementById(`${id}-deeper`)!;
+      expect(Array.from(deeper.querySelectorAll('.framed h3')).map((h) => h.textContent)).toEqual(FRAMING_ASKS);
+      expect(deeper.querySelector(`a[href="#${base}"]`)).not.toBeNull();
     });
 
     it('marks a side question, so a weak supplementary part does not look like a crack in the answer', () => {

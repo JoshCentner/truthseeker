@@ -67,6 +67,20 @@
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
+    "people-who-smoke-cigarettes-get-lung-cancer-f282eba6": {
+      "inputHash": "f17d7bc9134f8155a84b03f563ae87f8877851c998ec1feb23cf32c1714d9a31",
+      "band": "established",
+      "qualifier": null,
+      "tree": "tree1_simple_factual",
+      "refusalReason": null
+    },
+    "smoking-cigarettes-for-years-makes-a-person-f61420be": {
+      "inputHash": "33758b17d3edda6da8b691587b31077a027bb655b692e4dded3c02a06ed12ddc",
+      "band": "probable",
+      "qualifier": null,
+      "tree": "tree2_causal",
+      "refusalReason": null
+    },
     "the-apollo-11-moonwalk-broadcast-could-not-have-1c770f7d": {
       "inputHash": "d62d35d303ca2f466c3006cbbdeb4fa36f22e99352abf3f57a159d290c59a454",
       "band": "contested",

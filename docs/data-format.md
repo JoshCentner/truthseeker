@@ -42,7 +42,8 @@ always produce identical bytes.
 | `point` | id of the claim stating this claim's point with figures the evidence supports, or null. Banded separately; it never feeds this claim's band |
 | `quantity` | `{name, unit, claimedValue}` for a claim that states a figure (`claimedValue` null when it states only a bound), or null |
 | `rivals` | `[{id, statement, plausibility}]`; plausibility null for rivals marked n/a |
-| `plain` | `{why, elses, changes, sources: [{originId, says}]}`: the plain retelling shown on the site, or null when none is written |
+| `plain` | `{said, why, elses, changes, sources: [{originId, says}]}`: the plain retelling shown on the site, or null when none is written |
+| `framing` | `[{ask, said, checked}]`: what the claim leaves out as people say it, and how it was checked. Four rows on every causal claim, else usually empty |
 | `sourceFile` | the Markdown file this row came from |
 
 ### origins.jsonl

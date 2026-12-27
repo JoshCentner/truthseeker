@@ -118,6 +118,20 @@ against.
   down to testimony because the raw files were not opened, and NASA's and India's photographs counted as
   independent.
 
+- [ ] **R-12 · Let a cause claim reach Established** — *Methodology* (part of F-01)
+  The protocol's Tree 2 says what Established needs: cause before effect, experimental evidence with a
+  retrievable method, consistency across two or more independent settings, confounding ruled out, and a
+  survived attack. The engine stops at Probable whatever the evidence ("smoking causes lung cancer" does
+  too). To decide with it: does an experiment have to be on people? Nobody can assign smoking at random, so
+  read strictly, smoking itself might not pass. The engine also reads only four fields for a cause claim and
+  ignores its evidence lines, so nothing checks that the lines support those fields.
+
+- [ ] **R-13 · Validate the smoking records and the framing rule** — *Content*
+  Two claims and seven sources, drafted by hand on 2026-12-27; several papers were read only in abstract or
+  excerpt, as each record says. The framing rule is new: a cause claim must answer four questions (how much
+  of the cause, compared with what, how big a difference, does it always happen) or the reader refuses it.
+  It never touches the band. If approved, Step 1 of the protocol should say the same.
+
 ## F — Features (go through spec-kit; next feature number is 007)
 
 Priority order. Depends-on lines are hard blockers; everything else can be reordered.
@@ -365,7 +379,8 @@ Priority order. Depends-on lines are hard blockers; everything else can be reord
   ranks first and is the owner's pick. Its claim pages are drawn. Built into the site
   (`src-data/site/app.ts`), with the plain words in each record (template 0.5.0). Open: owner checks the
   plain words and merges, then real readers try it. The Moon landing now
-  gives it a claim that comes out Probable (R-11); none has reached Established yet.
+  gives it a claim that comes out Probable (R-11), and the smoking pattern the first that
+  comes out Established (R-13).
 
 - [~] **F-25 - Home page: test a claim, pick a claim, how it works**
   Owner direction, 2026-12-26. The new-claim box is shown switched off, with download and GitHub

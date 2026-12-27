@@ -201,8 +201,16 @@ describe('authoring errors are reported, all at once, naming the file', () => {
     edit(`claims/${Y2026}.md`, '| why |', '| because |');
     const problems = problemsOf(tmp).join('\n');
     expect(problems).toMatch(/plain words name "nasa-chiao-iss-photo", which is not in the Lines table/);
-    expect(problems).toMatch(/plain words part must be why \(once\), else or change/);
+    expect(problems).toMatch(/plain words part must be why \(once\), said \(once\), else or change/);
     expect(problems).toMatch(/need one "why" row/);
+  });
+
+  it('refuses a cause claim that does not say what it leaves out', () => {
+    const smoking = 'claims/smoking-cigarettes-for-years-makes-a-person-f61420be.md';
+    edit(smoking, '| Compared with what? | Not said | The same person never having smoked. |\n', '');
+    expect(problemsOf(tmp).join('\n')).toMatch(/Framing rows must be exactly: How much of the cause\?; Compared with what\?/);
+    edit(smoking, '| Ask | As people say it | As we checked it |', '| Ask | Said | Checked |');
+    expect(problemsOf(tmp).join('\n')).toMatch(/a causal claim needs a Framing table/);
   });
 
   it('refuses a source picture the site cannot draw', () => {
