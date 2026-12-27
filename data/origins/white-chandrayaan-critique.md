@@ -19,14 +19,14 @@ channelMotive: none
 
 **What it is:** a sceptic's analysis arguing that India's Apollo 11 photograph shows an old robot lander
 (Surveyor), not the Apollo lander: he counts three legs, not four, and measures it as too small.
-**Chain** (downstream source -> ... -> origin): Jarrah White's own measurements, on a screenshot of a slide from a video call. He says the original file was not available to him. The raw file was published afterwards.
+**Chain** (downstream source -> ... -> origin): Jarrah White's own measurements, on a screenshot of a slide from a video call. He says the original file was not available to him. In April 2022 he opened the raw file (https://www.aulis.com/j_white_col4.htm) and still read three legs, with the craft under 30 pixels wide.
 **Status:** retrievable.
 **If mutated:** n/a.
 
 ## Warrant
 
-**Why this starting grade:** a first-person account of his own analysis. The thing he measured was a resized screenshot, not
-the data, so it cannot be re-run on what he used.
+**Why this starting grade:** a first-person account of his own analysis, first of a resized screenshot and later of the raw
+file. Graded like the other account of the same pictures (isro-ohrc-apollo-sites-2021): the file was not opened here.
 **Dead-end derivative?** no.
 
 ### Downgrade triggers

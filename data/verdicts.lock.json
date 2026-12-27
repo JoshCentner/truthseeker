@@ -5,7 +5,7 @@
   "schemaVersion": "0.2.0",
   "claims": {
     "a-spacecraft-from-the-apollo-11-mission-landed-04e3af6f": {
-      "inputHash": "e8ffd8c8e33564ada64d6f7732bea0d34a30c950c37cb54f9488dd2695123b23",
+      "inputHash": "c5dc7b3b7d319db9a41e107afe0428d140910f5215e110c4eeb297b94f4c31b5",
       "band": "probable",
       "qualifier": null,
       "tree": "tree1_simple_factual",
@@ -19,7 +19,7 @@
       "refusalReason": null
     },
     "humans-landed-on-the-moon-in-1969-ba911e9f": {
-      "inputHash": "a06e812b9d309eb5ace285e7fa8431498751d6fcab26d87382914553a79a0096",
+      "inputHash": "9e8ad67d09e839959878b47635819bee6af8481f3a26f0778b310e1afd5b557c",
       "band": "probable",
       "qualifier": null,
       "tree": "aggregation",
@@ -61,8 +61,8 @@
       "refusalReason": null
     },
     "people-walked-on-the-surface-of-the-moon-in-1969-846c7cac": {
-      "inputHash": "dc65f3fc942f88691ed01d601173dcfc9fb8f2557d8419d14f90eab77b38b843",
-      "band": "probable",
+      "inputHash": "da34d50e612cb0ee2106390945d2cfee7e77358dea90e4f4665fcf8fafd3d4fb",
+      "band": "established",
       "qualifier": null,
       "tree": "tree1_simple_factual",
       "refusalReason": null

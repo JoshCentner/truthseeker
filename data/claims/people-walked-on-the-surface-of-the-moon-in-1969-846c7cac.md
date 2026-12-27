@@ -16,7 +16,7 @@ classificationConfidence: high
 alternativeType: none
 falsifiable: yes
 extraordinary: no
-adversarialStatus: untested
+adversarialStatus: survived
 counterAdversarialStatus: untested
 silenceFinding: none
 steelmanPerformed: yes
@@ -47,6 +47,7 @@ needs: none
 | isro-ohrc-apollo-sites-2021 | no | n/a | no |
 | lunar-laser-ranging-apollo-11 | no | n/a | no |
 | baysinger-apollo-11-reception-1969 | no | no | no |
+| surveyor-3-parts-returned | yes | n/a | no |
 
 ### Diagnosticity matrix
 
@@ -54,8 +55,9 @@ needs: none
 |---|---|---|---|
 | lroc-apollo-11-m175124932r | C | I | I |
 | isro-ohrc-apollo-sites-2021 | C | I | I |
-| lunar-laser-ranging-apollo-11 | C | I | C |
-| baysinger-apollo-11-reception-1969 | C | I | C |
+| lunar-laser-ranging-apollo-11 | N | I | C |
+| baysinger-apollo-11-reception-1969 | N | I | C |
+| surveyor-3-parts-returned | C | I | I |
 
 ### Notes on the marks
 
@@ -63,13 +65,18 @@ needs: none
   50 m to a crater and back. The lander could not move, and no rover is claimed or seen there.
 - **isro-ohrc-apollo-sites-2021, robots I.** This rests on Apollo 12, where the processor reports bootprint
   trails. He reports none at Apollo 11.
-- **lunar-laser-ranging-apollo-11, robots C.** Raised by the owner: a robot could have left the mirror, and
-  two Soviet robots carry working ones. It counts here only because the trails rule the robot out.
-- **baysinger-apollo-11-reception-1969, robots C.** A robot could have relayed voices from the Moon. It
-  counts on the same condition.
+- **lunar-laser-ranging-apollo-11, claim N, changed from C.** Raised twice by the owner: a robot can leave a
+  mirror. Two Soviet robots did, landing in November 1970 and January 1973
+  (https://ilrs.gsfc.nasa.gov/missions/satellite_missions/current_missions/ap11_general.html). So it says a
+  craft landed, which is the other claim's business, and nothing about people. It no longer counts here.
+- **baysinger-apollo-11-reception-1969, claim N, changed from C.** The same rule, applied the same way: a robot
+  could have relayed voices.
+- **surveyor-3-parts-returned, robots I.** To do this, a robot would have had to cross to another craft, cut
+  parts off it and bring them home. No such robot is claimed by anyone found here.
 
 ## 4. Independence
 
+The returned camera parts and NASA's photographs share an institution, so they count once.
 NASA's and India's cameras share no dataset, institution or motive in the keys. Both are photographs from
 orbit, which is a shared technique, not a shared measurement. A reviewer who disagrees should give them the
 same method key, and the band will fall.
@@ -97,20 +104,31 @@ both; the Indian account mentions them only at Apollo 12, and does not say it lo
 
 ## 7. Adversarial history
 
-**Specifics:** no documented test was found by a rival or a sceptic with the skill and access to show that
-nobody was there. The Soviet comparison of Moon soil tests the samples, not the people. Baysinger set out to
-check NASA's account and found no difference, but his test could not tell people from a relay. So `untested`,
-which caps the band at Probable. Many pages say Soviet stations tracked the mission; the original record of
-that was not found, so it is not used.
+**Specifics:** changed from `untested` on 2026-12-27. The earlier draft said the Soviet tracking record, or another
+rival's documented test, would lift the cap. Both were then looked for and found.
+
+- **The Soviet Union** had the skill, the access and every reason to catch a fake. E. Molotov, of the institute
+  that did it, wrote in 2005 that a 32 m dish in Crimea was fitted out to listen to Apollo, and followed Apollo
+  8, 10, 11 and 12 with good voice and telemetry (Novosti Kosmonavtiki no. 8, 2005, read as summarised at
+  https://metrolog.org.ua/man_in_moon-219). It also compared Moon soil. Its head of state then sent
+  congratulations to the "space pilots" (https://time.com/archive/6637250/the-moon-cathedrals-in-the-sky/).
+- **Jarrah White**, who makes films saying the landings were faked, opened India's raw Apollo 12 file to look for
+  editing (https://www.aulis.com/j_white_col4.htm). He describes the trails in it. He suspects NASA put them there,
+  calls that a suspicion, and says he cannot be sure whose station received the picture.
+
+Recorded as `survived`. **For the owner to check.** Weak points: Molotov's is one participant's account, 36 years
+later, and does not say what was heard from the surface. Accepting a result is not testing it. And one popular story
+is wrong: the Moon was below the horizon in Crimea for Apollo 11's touchdown and moonwalk (worked out here from
+its position), so nobody watched those live from that dish.
 
 ## 8. Steelman
 
 ### Against the claim
 
 Take the robot story seriously. It explains the mirror, the voices and even some rock. Only the trails stop
-it, and there are two sets of pictures of those: one is NASA's, and the other was read through one person's
-account, not opened. Writing this changed the record: the mirror was first marked as evidence for people,
-and is now marked as fitting the robot story too.
+it, with the returned camera parts, which come from NASA. There are two sets of pictures of the trails: one is
+NASA's, and India's was read through the accounts of people who opened it, one of them a sceptic. Writing this
+changed the record: the mirror and the voices no longer count as evidence for people at all.
 
 ### For the claim, against its contrary evidence
 
@@ -123,7 +141,8 @@ Computed by the engine, never written here. It is shown at the top of this recor
 ## 10. What would change this verdict
 
 - The Indian Apollo 12 photograph opened and checked: that line rises to a physical record.
-- The original Soviet tracking record, or another rival's documented test: with that, the adversarial cap lifts.
+- Proof that the trails in India's file were added after it was taken.
+- The owner ruling that `survived` is too generous here: the band would fall back to Probable.
 
 ## 11. Scope and non-inference
 
@@ -135,14 +154,15 @@ Computed by the engine, never written here. It is shown at the top of this recor
 
 | Part | Words |
 |---|---|
-| why | Two countries' cameras show walking trails around the landers. A robot that can't move doesn't leave those. |
-| else | Robots could have landed, left the mirror and played voices back. The trails are what rule that out. |
+| why | Two countries' cameras show walking trails around the landers. And the second crew brought home parts of an older robot, from a short walk away. |
+| else | Robots could have landed, left the mirror and played voices back. The trails and the returned parts rule that out. |
 | change | Opening India's photo and checking the trails ourselves |
-| change | A record from the Soviet side, who had every reason to catch a fake |
+| change | Proof that someone added the trails to India's photo |
 
 | Origin | What it says about this claim |
 |---|---|
 | lroc-apollo-11-m175124932r | Trails join up the gear, and one runs 50 metres to a crater and back. |
-| isro-ohrc-apollo-sites-2021 | Bootprint trails show at the second 1969 landing, Apollo 12. We read this from someone who opened the files. |
-| lunar-laser-ranging-apollo-11 | A robot could have left the mirror too. It only counts because the trails rule a robot out. |
-| baysinger-apollo-11-reception-1969 | He heard them talking from the Moon. A robot could have passed voices on, so this needs the trails too. |
+| isro-ohrc-apollo-sites-2021 | Bootprint trails show at the second 1969 landing, Apollo 12. Even a sceptic who opened the file describes them. |
+| lunar-laser-ranging-apollo-11 | Something landed and left a mirror. But Russian robots left mirrors too, in 1970 and 1973, so this can't show people were there. |
+| baysinger-apollo-11-reception-1969 | He heard them talking from the Moon. But a robot could have passed voices on, so this can't show people were there. |
+| surveyor-3-parts-returned | A robot had sat on the Moon since 1967. The Apollo 12 crew walked over, took off its camera and brought it home. |

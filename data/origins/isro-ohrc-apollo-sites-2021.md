@@ -22,6 +22,7 @@ India's Chandrayaan-2 orbiter: Apollo 11 on 2 April 2021 and Apollo 12 on 5 Apri
 0.32 m per pixel. He gives the raw file name and how to download it from ISRO's public archive. He
 reports the Apollo 11 descent stage, and says the bootprints are visible at Apollo 12.
 **Chain** (downstream source -> ... -> origin): ISRO orbiter -> ISRO public archive (PRADAN, needs an account) -> this processor's crops and account of them.
+A sceptic, Jarrah White, also opened the raw files. He describes the trails at Apollo 12 and argues they were added (https://www.aulis.com/j_white_col4.htm).
 **Status:** retrievable.
 **If mutated:** n/a.
 

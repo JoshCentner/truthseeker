@@ -64,10 +64,15 @@ needs: none
 ### Notes on the marks
 
 - **lunar-laser-ranging-apollo-11.** The reflector answered from the surface on 1 August 1969. A craft
-  that stayed on Earth, or only orbited, could not have put it there.
+  that stayed on Earth, or only orbited, could not have put it there. It is not one of the Soviet mirrors: the first
+  of those landed in November 1970, more than a year after this one first answered.
+- **jodrell-bank-apollo-11-luna-15.** Checked: the Moon was about 16 degrees up in England at touchdown, so the
+  telescope could see it.
 - **baysinger-apollo-11-reception-1969.** The signal came from the Moon's direction, which rules out a
   studio. Alone it does not rule out a craft in orbit.
 - **white-chandrayaan-critique.** The one source found that argues against the claim with measurements.
+  He first measured a screenshot. In April 2022 he opened India's raw file and still saw three legs
+  (https://www.aulis.com/j_white_col4.htm); an earlier version of this record wrongly said nobody had.
   Its author makes films arguing the landings were faked, so he gains if believed and is an interested
   party. NASA is marked the same way. The protocol treats an interested party's testimony as assertion for
   carrying a claim; the engine keeps it at testimony, so this one line holds the band at Probable. The
@@ -120,8 +125,10 @@ have been made separately by five groups with nothing in common.
 
 ### For the claim, against its contrary evidence
 
-The sceptic measured a resized screenshot because the original was not out yet. It has since been released.
-`counterAdversarialStatus: untested`: nobody was found re-running his measurement on the released file.
+His own figures shrink the gap. In the raw file he gives the craft as under 30 pixels wide at about 0.3 m each, so
+up to about 9 m, and he quotes 9.4 m for the lander across its legs. The leg count is his reading of a few pixels.
+`counterAdversarialStatus: untested`: a reply by another enthusiast exists but could not be opened here, and no
+expert was found re-measuring the file.
 
 ## 9. Band
 
@@ -130,7 +137,7 @@ Computed by the engine, never written here. It is shown at the top of this recor
 ## 10. What would change this verdict
 
 - The owner's ruling on how much an interested party's testimony counts against a claim (R-09).
-- A re-measurement of the released Indian file finding three legs, as the sceptic claims.
+- An independent re-measurement of the released Indian file, either way.
 - The reflector position turning out not to match the lander in the photographs.
 
 ## 11. Scope and non-inference
@@ -143,16 +150,16 @@ Computed by the engine, never written here. It is shown at the top of this recor
 
 | Part | Words |
 |---|---|
-| why | It left a mirror behind. Lasers were bouncing off it within two weeks, and still do. One sceptic's measurement disagrees, so this stays at "likely". |
+| why | It left a mirror behind. Lasers were bouncing off it within two weeks, and still do. One sceptic's measurement disagrees, so this stays at Probable. |
 | else | It could have circled the Moon without landing. But then there would be no mirror on the ground. |
-| change | Someone re-measuring India's photo and finding a different craft |
+| change | An expert re-measuring India's photo, either way |
 | change | The mirror turning out to be somewhere else |
 
 | Origin | What it says about this claim |
 |---|---|
-| lunar-laser-ranging-apollo-11 | Lasers fired at the landing spot bounced straight back on 1 August 1969. Others have repeated it since, including in France. |
+| lunar-laser-ranging-apollo-11 | Lasers bounced straight back on 1 August 1969. It isn't a Russian mirror: their first one landed over a year later. |
 | jodrell-bank-apollo-11-luna-15 | A British observatory followed the lander down as it happened, while also watching a Soviet robot crash nearby. |
 | isro-ohrc-apollo-sites-2021 | India's orbiter photographed the bottom half of the lander still sitting there in 2021. |
 | lroc-apollo-11-m175124932r | NASA's orbiter shows the lander and the gear around it. |
 | baysinger-apollo-11-reception-1969 | He heard the astronauts on home-made gear, but only when his aerial pointed at the Moon. |
-| white-chandrayaan-critique | He says India's photo shows a different craft. But he measured a screenshot, not the real file. |
+| white-chandrayaan-critique | He says India's photo shows a different craft. He checked the real file too. By his own numbers the size is close to right. |

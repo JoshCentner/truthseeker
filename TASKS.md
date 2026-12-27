@@ -107,13 +107,18 @@ against.
   its own it can hold a claim below Established. Found on the Moon landing: one sceptic's measurement of a
   screenshot is the only thing between "a craft landed" and Established. The marks were set before the band
   was computed and have not been changed. Whatever is decided must apply the same way to both sides.
+  Built for review on `feat/013-stake-rule`. It lifts the Moon landing to Established. It also drops "8 people own
+  80%" and the compound over it from Doubtful to Unsupported, because the evidence against comes only from Oxfam,
+  marked as interested. Opening Oxfam's method note would likely regrade that source and undo the side effect.
 
 - [ ] **R-10 · Can one physical record alone reach Probable?** — *Methodology*
   The protocol's Tree 1 allows Probable on "one physical/re-testable cluster". The engine asks for two
   clusters of any kind. No current record turns on it. Found while grading the Moon landing.
 
 - [ ] **R-11 · Validate the Moon landing records** — *Content*
-  Four claims and seven sources, drafted by hand on 2026-12-27 from live web sources. Check first: `survived`
+  Four claims and eight sources, drafted by hand on 2026-12-27 from live web sources. Check first: `survived` on
+  people walking (changed from `untested` after finding the Soviet tracking account and a sceptic's own look at
+  India's raw file; made knowing it would raise the band), the mirror and voices no longer counting for people, `survived`
   on the landing (a Soviet test of the samples, as told by NASA's history), the Indian photographs graded
   down to testimony because the raw files were not opened, and NASA's and India's photographs counted as
   independent.
