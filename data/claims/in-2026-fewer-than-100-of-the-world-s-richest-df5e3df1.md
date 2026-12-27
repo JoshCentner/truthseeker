@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.4.0
+templateVersion: 0.5.0
 claimKind: claim
 id: in-2026-fewer-than-100-of-the-world-s-richest-df5e3df1
 canonicalRestatement: |
@@ -134,3 +134,18 @@ Computed by the engine, never written here. It is shown at the top of this recor
 richest people hold as much as the poorest half.
 **Adjacent claims a reader may conflate with it** (each is unevaluated here unless linked):
 - "8 people own 80% of the world's wealth in 2026." The literal claim, banded separately.
+
+## 12. In plain words
+
+| Part | Words |
+|---|---|
+| why | The only report that fits is about 2016. That is too old to back up a claim about 2026. |
+| else | The poorest half may own more than the estimates say. |
+| else | Then it could take over 100 rich people to match them. |
+| change | Oxfam's own count for 2026 |
+| change | The 2026 rich list, checked against a different count |
+
+| Origin | What it says about this claim |
+|---|---|
+| oxfam-2017-8-men | It fits the claim, but it measured 2016. |
+| oxfam-hk-2026 | It is about 2026 but doesn't give this count. |

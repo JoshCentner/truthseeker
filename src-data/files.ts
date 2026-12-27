@@ -17,8 +17,11 @@ import type { ClaimType, DiagnosticMark } from '../src/index.js';
  * Nothing here computes a grade, a cluster or a band. Those are the engine's.
  */
 
-/** 0.3.0 added protocolClean and provenance (ADR 0001). 0.4.0 added point and quantity (ADR 0002). */
-export const TEMPLATE_VERSION = '0.4.0';
+/** 0.3.0 added protocolClean and provenance (ADR 0001). 0.4.0 added point and quantity (ADR 0002). 0.5.0 added the optional plain words. */
+export const TEMPLATE_VERSION = '0.5.0';
+
+/** How a record saved from a pipeline run opens its provenance, so the site can say no person has checked it. */
+export const SAVED_RUN_PROVENANCE = 'Saved automatically from pipeline run';
 
 export class DataError extends Error {
   constructor(readonly problems: string[]) {
@@ -33,6 +36,10 @@ export class DataError extends Error {
 export type EdgeRole = 'load_bearing' | 'supplementary' | 'prerequisite';
 export type StartingGrade = 're_testable' | 'physical_documentary' | 'contemporaneous_record' | 'testimony' | 'assertion';
 export type TemplateReliability = 'strong' | 'mixed' | 'unknown' | 'poor' | 'fabricator';
+
+/** What a source looks like in the site's picture. */
+export const PICTURES = ['photo', 'sum', 'satellite', 'report', 'check'] as const;
+export type Picture = (typeof PICTURES)[number];
 
 export interface OriginFile {
   file: string;
@@ -52,6 +59,8 @@ export interface OriginFile {
   downgrades: string[];
   /** Verified upgrades, each with where it was verified. */
   upgrades: string[];
+  /** What the site calls it; null when the record gives no plain words. */
+  plain: { name: string; picture: Picture } | null;
 }
 
 export interface LineRow {
@@ -125,6 +134,17 @@ export interface ClaimFile {
   /** null when the claim states no figure (`quantity: none`) or is aggregated. */
   quantity: QuantitySpec | null;
   treeFields: TreeFields;
+  /** The plain retelling shown on the site. Never read by the engine; null when none is written. */
+  plain: PlainWords | null;
+}
+
+export interface PlainWords {
+  why: string;
+  /** What else could explain the claim. */
+  elses: string[];
+  /** What could change the answer. */
+  changes: string[];
+  sources: { originId: string; says: string }[];
 }
 
 /** One source's reading of the claim's quantity: a point (low = high) or an interval, either end open. */
@@ -279,6 +299,7 @@ export const TRIGGER_ROWS = [
 export const UPGRADE_ROWS = ['independent replication', 'pre-registration'] as const;
 const TRIGGER_HEADER = ['Trigger', 'Fired', 'Mechanism'];
 const UPGRADE_HEADER = ['Upgrade', 'Verified', 'Where verified'];
+const PLAIN_ORIGIN_HEADER = ['Short name', 'Picture'];
 
 export function parseOrigin(source: string, file: string, problems: string[]): OriginFile | null {
   let parsed;
@@ -330,10 +351,20 @@ export function parseOrigin(source: string, file: string, problems: string[]): O
     },
     downgrades: [],
     upgrades: [],
+    plain: null,
   };
   f.rejectUnused('an origin');
 
   const tables = parseTables(parsed.body);
+  const plain = findTable(tables, PLAIN_ORIGIN_HEADER);
+  if (plain) {
+    const [name, picture] = plain.rows[0] ?? [];
+    if (plain.rows.length !== 1 || !name || isPlaceholder(name) || !(PICTURES as readonly string[]).includes(picture ?? '')) {
+      problems.push(`${file}: the plain words table needs one row, with a short name and a picture that is one of ${PICTURES.join(' | ')}`);
+    } else {
+      origin.plain = { name, picture: picture as Picture };
+    }
+  }
   const triggers = findTable(tables, TRIGGER_HEADER);
   if (!triggers) {
     problems.push(`${file}: no Downgrade triggers table with header | ${TRIGGER_HEADER.join(' | ')} |`);
@@ -608,7 +639,36 @@ export function parseClaim(source: string, file: string, problems: string[]): Cl
     evaluated,
     quantity,
     treeFields,
+    plain: parsePlain(parsed.body, file, problems, evaluated),
   };
+}
+
+const PLAIN_HEADER = ['Part', 'Words'];
+const PLAIN_SOURCES_HEADER = ['Origin', 'What it says about this claim'];
+
+/** The optional plain retelling (template 0.5.0). Checked for shape only: what it says is the reviewer's call. */
+function parsePlain(body: string, file: string, problems: string[], evaluated: EvaluatedFields | null): PlainWords | null {
+  const tables = parseTables(body);
+  const parts = findTable(tables, PLAIN_HEADER);
+  const sources = findTable(tables, PLAIN_SOURCES_HEADER);
+  if (!parts && !sources) return null;
+  const words: PlainWords = { why: '', elses: [], changes: [], sources: [] };
+  for (const [part, text] of parts?.rows ?? []) {
+    if (!text || isPlaceholder(text)) problems.push(`${file}: plain words "${part}" has no words`);
+    else if (part === 'why' && !words.why) words.why = text;
+    else if (part === 'else') words.elses.push(text);
+    else if (part === 'change') words.changes.push(text);
+    else problems.push(`${file}: plain words part must be why (once), else or change, got ${JSON.stringify(part)}`);
+  }
+  if (!words.why) problems.push(`${file}: the plain words need one "why" row`);
+  const cited = new Set(evaluated?.lines.map((l) => l.originId));
+  for (const [originId, says] of sources?.rows ?? []) {
+    if (!originId || !cited.has(originId)) problems.push(`${file}: plain words name "${originId}", which is not in the Lines table`);
+    else if (!says || isPlaceholder(says)) problems.push(`${file}: plain words for "${originId}" are blank`);
+    else if (words.sources.some((s) => s.originId === originId)) problems.push(`${file}: plain words name "${originId}" twice`);
+    else words.sources.push({ originId, says });
+  }
+  return words;
 }
 
 const VALUES_HEADER = ['Origin', 'Low', 'High', 'How it was read'];

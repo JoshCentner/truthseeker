@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.4.0
+templateVersion: 0.5.0
 claimKind: origin
 id: oxfam-2015-80-people
 url: https://www.oxfam.org/en/press-releases/richest-1-will-own-more-all-rest-2016
@@ -62,3 +62,9 @@ Anyone can re-run it.
 are revised year to year as methodology changes (85 -> 90, and in 2017 its own 62 -> 9). Good-faith
 revision, disclosed by the publisher: Mixed, not Poor.
 **Intent evidence if fabricator:** n/a.
+
+## In plain words
+
+| Short name | Picture |
+|---|---|
+| Oxfam report, 2015 | report |

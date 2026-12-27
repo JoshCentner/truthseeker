@@ -196,6 +196,20 @@ describe('authoring errors are reported, all at once, naming the file', () => {
     expect(problemsOf(tmp).join('\n')).toMatch(/retrieved must be a YYYY-MM-DD date/);
   });
 
+  it('refuses plain words that name a source the claim does not cite, or give no reason', () => {
+    edit(`claims/${Y2026}.md`, '| ubs-gwr-2026 | It covers', '| nasa-chiao-iss-photo | It covers');
+    edit(`claims/${Y2026}.md`, '| why |', '| because |');
+    const problems = problemsOf(tmp).join('\n');
+    expect(problems).toMatch(/plain words name "nasa-chiao-iss-photo", which is not in the Lines table/);
+    expect(problems).toMatch(/plain words part must be why \(once\), else or change/);
+    expect(problems).toMatch(/need one "why" row/);
+  });
+
+  it('refuses a source picture the site cannot draw', () => {
+    edit('origins/politifact-2016.md', '| PolitiFact check, 2016 | check |', '| PolitiFact check, 2016 | skull |');
+    expect(problemsOf(tmp).join('\n')).toMatch(/picture that is one of photo/);
+  });
+
   it('refuses an id that is not the one the restatement derives', () => {
     edit(`claims/${Y2026}.md`, 'own 80% of the world', 'own 81% of the world');
     expect(problemsOf(tmp).join('\n')).toMatch(/is not the id this restatement derives/);

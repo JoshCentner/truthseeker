@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.4.0
+templateVersion: 0.5.0
 claimKind: claim
 id: in-2016-fewer-than-100-of-the-world-s-richest-d619ab8d
 canonicalRestatement: |
@@ -145,3 +145,17 @@ richest people held as much as the poorest half.
 **Adjacent claims a reader may conflate with it** (each is unevaluated here unless linked):
 - "80 people owned 80% of the world's wealth in 2016." The literal claim, banded separately.
 - "Wealth inequality is rising." Not banded here.
+
+## 12. In plain words
+
+| Part | Words |
+|---|---|
+| why | Two reports say yes, but they use the same estimates, and one update cut the count from 62 people to 9. That's too shaky to settle it. |
+| else | The poorest half may own more than the estimates say. |
+| else | Then it could take over 100 rich people to match them. |
+| change | A count of the poorest half's wealth from someone else |
+
+| Origin | What it says about this claim |
+|---|---|
+| oxfam-2016-62-people | It counts 62 people owning as much as the poorest half. |
+| oxfam-2017-8-men | It counts 8 men. It also says last year's 62 should have been 9. |

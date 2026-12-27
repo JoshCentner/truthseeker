@@ -49,6 +49,7 @@ export function buildDataset(data: DataResult): Dataset {
     point: claim.point,
     quantity: claim.quantity ? { name: claim.quantity.name, unit: claim.quantity.unit, claimedValue: claim.quantity.claimed } : null,
     rivals: claim.evaluated?.rivals ?? [],
+    plain: claim.plain,
     sourceFile: `data/claims/${claim.id}.md`,
   }));
 
@@ -66,6 +67,7 @@ export function buildDataset(data: DataResult): Dataset {
       channels: o.channels,
       downgrades: o.downgrades,
       upgrades: o.upgrades,
+      plain: o.plain,
       sourceFile: `data/origins/${o.id}.md`,
     }));
 

@@ -57,6 +57,9 @@ code lives in `src-data/` now. Older specs, briefs and TASKS entries still name 
   - `SCHEMA_VERSION`, for a stored-run field (Principle IV): also migrate the committed
     `tools/manual-run/transcripts/*/record.json`.
   - `TEMPLATE_VERSION` (`src-data/files.ts`), for a template field: see below.
+- **The home page is one page of views** (`src-data/site/app.ts`): the address's `#fragment` picks one in
+  CSS, and `SITE_SCRIPT` is the site's only script. The picture is read off the engine's result; only the
+  words come from a record's optional "In plain words" tables.
 - **A claim's id comes from its wording.** Reworded means a new claim: add a new file and keep the
   old one.
 - **`src-data/tests/` use the real `data/` as fixtures.** Inventory checks read the folder, but

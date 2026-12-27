@@ -5,49 +5,49 @@
   "schemaVersion": "0.2.0",
   "claims": {
     "fewer-than-100-of-the-world-s-richest-people-86c53337": {
-      "inputHash": "f6de7a5b5fd8988b0489e0bb33360454606f902c90d65d16e6b644aa1cf35998",
+      "inputHash": "17448a1b0e5e9953ecaa58d32d42946031b36005455ba280c5d48cd353a03e31",
       "band": "unsupported",
       "qualifier": null,
       "tree": "aggregation",
       "refusalReason": null
     },
     "in-2016-80-of-the-world-s-wealth-was-owned-by-020e0082": {
-      "inputHash": "da505dbf2f9d2b3f843871f6aac1313052e5776a0ccb9ab0e570d7dfe550aa12",
+      "inputHash": "2ed616ec02b1717bf82d2d2d9065ae95f6c3f6535257ad7448edeee4a2e0936e",
       "band": "doubtful",
       "qualifier": null,
       "tree": "aggregation",
       "refusalReason": null
     },
     "in-2016-80-people-together-owned-80-of-the-e390ee93": {
-      "inputHash": "5dfd02cbff5a70bb9b0565255e1e4128f1d3430831e7a70cc79320eae50421d2",
+      "inputHash": "c300e1e31e4208e6ee7c4f1d40f3055cd0d000c0ff3664db7694dc39bd8500c5",
       "band": "doubtful",
       "qualifier": "doubtful_no_surviving_support",
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
     "in-2016-fewer-than-100-of-the-world-s-richest-d619ab8d": {
-      "inputHash": "3ff39e9e713f3abeea69986304e55fd836cd04cf23ff0cc9669e2a7ea1c32027",
+      "inputHash": "01ad504427f86f53f51d683e66225c733fcfc1a81d0723e3a1ee7a46972ac4de",
       "band": "contested",
       "qualifier": "insufficient_evidence",
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
     "in-2026-8-people-together-own-80-of-the-world-s-bcb97579": {
-      "inputHash": "02986b21c3492f87da96a3cf90002178603283b8874096e5b0f1a447cd2b5566",
+      "inputHash": "a4ceec3345f4124064b7b3d0892f8d08082f42fd8486d88fe2d68446873db87b",
       "band": "doubtful",
       "qualifier": "doubtful_no_surviving_support",
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
     "in-2026-fewer-than-100-of-the-world-s-richest-df5e3df1": {
-      "inputHash": "fcc6d4f6f1345a4a17b1c5fbead6dec9c2e2a91acbfe1eb3ac35fd84c828de04",
+      "inputHash": "9e3417811d1c35704e60f8e1337a1083ff662ef4f41532c6de9789e941a6499e",
       "band": "unsupported",
       "qualifier": null,
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
     "the-great-wall-of-china-is-visible-from-space-3df4fb19": {
-      "inputHash": "462d85370c58ef116b9643bd7fca556099fc603cb42a9bb81f877c782ca85dcd",
+      "inputHash": "9eb3f0920a6957cbdbf1dc3e965a1aecbfb458d4547bc267d1053a4069884d1c",
       "band": "doubtful",
       "qualifier": "doubtful_no_surviving_support",
       "tree": "tree1_simple_factual",

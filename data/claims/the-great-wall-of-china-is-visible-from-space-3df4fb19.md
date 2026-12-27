@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.4.0
+templateVersion: 0.5.0
 claimKind: claim
 id: the-great-wall-of-china-is-visible-from-space-3df4fb19
 canonicalRestatement: |
@@ -156,3 +156,21 @@ Earth orbit.
 **Adjacent claims a reader may conflate with it** (each is unevaluated here unless linked):
 - "The Great Wall is visible from the Moon." Not banded here; far less plausible.
 - "The Great Wall can be photographed from orbit." True per the NASA photograph, and not the claim.
+
+## 12. In plain words
+
+| Part | Words |
+|---|---|
+| why | An astronaut needed a powerful lens to photograph it. The maths says you'd need eyes nearly 8 times sharper. |
+| else | People may have spotted a river, a road or a canal instead. |
+| else | And "space" can mean just above the air, or as far as the Moon. |
+| change | The paper we couldn't open |
+| change | Astronauts' own words, first hand |
+| change | A fair test: are long thin lines easier to spot? |
+
+| Origin | What it says about this claim |
+|---|---|
+| nasa-chiao-iss-photo | Taken from the space station. NASA says the wall is hard or impossible to see without a powerful lens. |
+| visual-acuity-calculation-pmc3972694 | To spot it you'd need eyes about 7.7 times sharper than normal. Anyone can redo the sum. |
+| nasa-earth-observatory-aster | A camera took it, not a person. So it can't tell us what eyes can see. |
+| tandfonline-doi-10824000609480619 | Nobody here could read it, so it counts for nothing. |

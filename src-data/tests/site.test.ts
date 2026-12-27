@@ -1,4 +1,4 @@
-import { CLAIM_SEARCH_SCRIPT } from '../site/html.js';
+import { SITE_SCRIPT, svg, tapButton, text } from '../site/html.js';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -13,6 +13,8 @@ import { TEMPLATE_VERSION } from '../files.js';
 const SITE = { repository: 'example/truthseeker', branch: 'main' };
 const TOP = 'in-2016-80-of-the-world-s-wealth-was-owned-by-020e0082';
 const Y2016 = 'in-2016-80-people-together-owned-80-of-the-e390ee93';
+const WALL = 'the-great-wall-of-china-is-visible-from-space-3df4fb19';
+const H2016 = 'in-2016-fewer-than-100-of-the-world-s-richest-d619ab8d';
 const Y2026 = 'in-2026-8-people-together-own-80-of-the-world-s-bcb97579';
 
 const docOf = (html: string) => new JSDOM(html).window.document;
@@ -26,8 +28,9 @@ describe('the site built from data/', () => {
     site = renderSite(data, SITE);
   });
 
-  it('has an index, a page per claim, a page per source, and every dataset table', () => {
+  it('has a home page, a records page, a page per claim, a page per source, and every dataset table', () => {
     expect(site.has('index.html')).toBe(true);
+    expect(site.has('records.html')).toBe(true);
     for (const id of data.results.keys()) expect(site.has(`claims/${id}.html`), id).toBe(true);
     for (const id of data.files.origins.keys()) expect(site.has(`origins/${id}.html`), id).toBe(true);
     for (const t of DATASET_TABLES) expect(site.has(`data/${t}.jsonl`), t).toBe(true);
@@ -39,6 +42,10 @@ describe('the site built from data/', () => {
       if (!page.endsWith('.html')) continue;
       for (const href of hrefs(html)) {
         if (/^https?:\/\//.test(href)) continue;
+        const [file, fragment] = href.split('#');
+        const lands = file ? path.posix.normalize(path.posix.join(path.posix.dirname(page), file)) : page;
+        if (fragment && !site.get(lands)?.includes(` id="${fragment}"`)) broken.push(`${page} -> ${href}`);
+        if (!file) continue;
         const target = path.posix.normalize(path.posix.join(path.posix.dirname(page), href.split('#')[0]!));
         if (!site.has(target)) broken.push(`${page} -> ${href}`);
       }
@@ -57,14 +64,64 @@ describe('the site built from data/', () => {
     }
   });
 
-  it('the index offers every claim to pick from, whole claims first, and keeps the full table', () => {
+  it('the home page offers every claim to pick from, whole claims first, with the test box off', () => {
     const doc = docOf(site.get('index.html')!);
     const picks = Array.from(doc.querySelectorAll('#claim-list a')).map((a) => a.getAttribute('href'));
-    expect(picks.indexOf(`claims/${TOP}.html`)).toBeLessThan(picks.indexOf(`claims/${Y2016}.html`));
+    expect(picks.indexOf(`#${TOP}`)).toBeLessThan(picks.indexOf(`#${Y2016}`));
     expect(picks.length).toBe(data.results.size);
-    expect(doc.querySelector(`table a[href="claims/${Y2016}.html"]`)).not.toBeNull();
-    expect(doc.querySelector('textarea')?.hasAttribute('disabled')).toBe(true);
-    expect(doc.querySelector('button')?.hasAttribute('disabled')).toBe(true);
+    expect(doc.querySelector('input.own')?.hasAttribute('disabled')).toBe(true);
+    // Home comes last, so plain CSS can show it only when no other view is asked for.
+    expect(Array.from(doc.querySelectorAll('.view')).at(-1)?.id).toBe('home');
+    const order = ['input.own', 'a[href$=".zip"]', '#claim-search', 'a[href="#how"]'].map((q) => doc.querySelector(`#home ${q}`)!);
+    for (const [k, next] of order.slice(1).entries()) expect(order[k]!.compareDocumentPosition(next) & 4).toBeTruthy();
+    expect(docOf(site.get('records.html')!).querySelector(`table a[href="claims/${Y2016}.html"]`)).not.toBeNull();
+  });
+
+  describe('the picture says what the engine found', () => {
+    let doc: Document;
+    beforeAll(() => {
+      doc = docOf(site.get('index.html')!);
+    });
+    const column = (id: string, k: number) => doc.getElementById(id)!.querySelectorAll('.col')[k]!;
+    const names = (el: Element) => Array.from(el.querySelectorAll('.stone span')).map((s) => s.textContent);
+
+    it('gives every claim its answer, its reason and how it was checked, before any clue', () => {
+      for (const r of data.results.values()) {
+        const view = doc.getElementById(r.claim.id)!;
+        expect(view.querySelector('h1')?.textContent).toBe(r.claim.restatement);
+        expect(view.querySelector('.answer')?.textContent?.toLowerCase()).toBe(r.verdict.band);
+        expect(view.querySelector('.why p')?.textContent).toBe(r.claim.plain!.why);
+        const checked = view.querySelector('.checked')!;
+        expect(checked.textContent).toBe('An example, checked by hand.');
+        const water = view.querySelector('.cols, .parts')!;
+        expect(checked.compareDocumentPosition(water) & 4).toBeTruthy();
+        expect(doc.getElementById(`${r.claim.id}-deeper`)).not.toBeNull();
+      }
+    });
+
+    it('keeps the sides equal and says so when a side is empty', () => {
+      const sides = Array.from(doc.getElementById(WALL)!.querySelectorAll('.col h2')).map((h) => h.textContent);
+      expect(sides).toEqual(['Against', 'Can’t tell', 'For']);
+      expect(names(column(WALL, 0)).sort()).toEqual(["Astronaut's photo", 'Eyesight maths']);
+      expect(column(WALL, 2).textContent).toContain('None found');
+    });
+
+    it('piles up clues that share a root, and tells all their stories', () => {
+      expect(names(column(Y2016, 0))).toEqual(['3 clues, same data']);
+      const stories = doc.getElementById(`${Y2016}-against-1`)!;
+      expect(stories.querySelectorAll('.clue')).toHaveLength(3);
+      expect(stories.textContent).toContain('they count once');
+    });
+
+    it('sinks clues the engine could not count as support, so Contested does not look like a yes', () => {
+      expect(names(column(H2016, 2))).toEqual(['2 clues, same data, too shaky']);
+      expect(names(column(Y2016, 0)).join()).not.toContain('shaky');
+    });
+
+    it('shows no score, and no name only the code would know', () => {
+      const words = doc.body.textContent!;
+      expect(words).not.toMatch(/simple_factual|protocol|T1-|cluster|engine|\bband\b/i);
+    });
   });
 
   it('a shared source lists every claim that cites it', () => {
@@ -92,6 +149,12 @@ describe('the site built from data/', () => {
     for (const h of evidence) {
       expect(warning.compareDocumentPosition(h) & 4 /* DOCUMENT_POSITION_FOLLOWING */, h.textContent!).toBeTruthy();
     }
+  });
+
+  it('counts a source that stands alone as its own independent cluster', () => {
+    const text = docOf(site.get(`claims/${WALL}.html`)!).body.textContent!;
+    expect(text).toContain('into 2 independent clusters');
+    expect(text).toContain('visual-acuity-calculation-pmc3972694 — shares nothing with any other source');
   });
 
   it('renders the authored evidence tables as tables, not as pipe characters', () => {
@@ -226,10 +289,12 @@ Inline script: ${ATTACK}
 
   it('contains no executable or embedding element on any page', () => {
     for (const [page, doc] of pages) {
-      // One fixed script filters the home-page claim list. Nothing else may run.
+      // One fixed script works the home page. Nothing else may run.
       const scripts = Array.from(doc.querySelectorAll('script'), (s) => s.textContent);
-      expect(scripts, `scripts on ${page}`).toEqual(page === 'index.html' ? [CLAIM_SEARCH_SCRIPT] : []);
-      for (const tag of ['iframe', 'object', 'embed', 'img', 'svg', 'form', 'link', 'base']) {
+      expect(scripts, `scripts on ${page}`).toEqual(page === 'index.html' ? [SITE_SCRIPT] : []);
+      expect(doc.querySelectorAll('svg image, svg use, svg a, svg foreignObject, svg animate, svg set, svg script').length).toBe(0);
+      if (page !== 'index.html') expect(doc.querySelectorAll('svg').length, `<svg> on ${page}`).toBe(0);
+      for (const tag of ['iframe', 'object', 'embed', 'img', 'form', 'link', 'base']) {
         expect(doc.querySelectorAll(tag).length, `<${tag}> on ${page}`).toBe(0);
       }
     }
@@ -253,7 +318,7 @@ Inline script: ${ATTACK}
     const bad = pages.flatMap(([page, doc]) =>
       Array.from(doc.querySelectorAll('a'))
         .map((a) => a.getAttribute('href') ?? '')
-        .filter((href) => !/^https?:\/\//.test(href) && !/^(\.\.\/)?([a-z0-9-]+\/)?[a-z0-9-]+\.(html|jsonl)(#[a-z0-9-]+)?$/.test(href))
+        .filter((href) => !/^https?:\/\//.test(href) && !/^((\.\.\/)?([a-z0-9-]+\/)?[a-z0-9-]+\.(html|jsonl)(#[a-z0-9-]+)?|#[a-z0-9-]+)$/.test(href))
         .map((href) => `${page}: ${href}`),
     );
     expect(bad).toEqual([]);
@@ -268,5 +333,23 @@ Inline script: ${ATTACK}
     expect(text).toContain('A rival described with');
     expect(text).toContain('Mechanism containing');
     expect(claimPage.querySelectorAll('.inert-link').length).toBeGreaterThan(0);
+  });
+
+  it('still draws a claim nobody has put into plain words, from the record itself', () => {
+    const home = pages.find(([p]) => p === 'index.html')![1];
+    const view = home.getElementById(id)!;
+    expect(view.querySelector('.why')?.textContent).toContain('Nobody has put the reason into plain words yet');
+    expect(view.textContent).toContain('Nobody here could open it');
+    expect(home.getElementById(`${id}-deeper`)!.textContent).toContain('A rival described with');
+  });
+});
+
+describe('the drawing and button builders', () => {
+  it('refuse anything that could load, run or break out', () => {
+    expect(() => svg('image', {})).toThrow(/allowlist/);
+    expect(() => svg('path', { onload: 'x' })).toThrow(/allowlist/);
+    expect(() => svg('path', { fill: 'url(https://evil.example)' })).toThrow(/refusing value/);
+    expect(() => svg('path', { d: '"><script>' })).toThrow(/refusing value/);
+    expect(() => tapButton('stone', '"><script>', text('x'))).toThrow(/bad id/);
   });
 });

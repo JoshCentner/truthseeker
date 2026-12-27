@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.4.0
+templateVersion: 0.5.0
 claimKind: claim
 id: <derived from canonicalRestatement; run: npm run data -- id "<restatement>">
 canonicalRestatement: |
@@ -204,3 +204,20 @@ Computed by the engine, never written here. It is shown at the top of this recor
 **Exactly what was banded:** <...>
 **Adjacent claims a reader may conflate with it** (each is unevaluated here unless linked):
 - <...>
+
+## 12. In plain words
+
+What the site's picture says, for a reader aged about 10. Optional: delete this section and the site
+falls back to the record's own fields. It retells the record and adds no judgement: nothing here
+reaches the engine, and nothing here may say more than the sections above. `why` appears once;
+`else` (what else could explain it) and `change` (what could change the answer) may repeat.
+
+| Part | Words |
+|---|---|
+| why | <the main reason for the answer, in one or two short sentences> |
+| else | <another explanation, from section 6 or 8> |
+| change | <a missing piece of evidence, from section 10, in a few words> |
+
+| Origin | What it says about this claim |
+|---|---|
+| <origin-id from the Lines table> | <one short sentence> |

@@ -9,7 +9,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { evaluate, type LedgerInput, type Warrant } from '../src/index.js';
 import { claimIdFor } from './identity.js';
-import { readDataFiles, TEMPLATE_VERSION, TRIGGER_ROWS, UPGRADE_ROWS } from './files.js';
+import { readDataFiles, SAVED_RUN_PROVENANCE, TEMPLATE_VERSION, TRIGGER_ROWS, UPGRADE_ROWS } from './files.js';
 import { evaluateData, lockFor, LOCK_FILE } from './evaluate.js';
 import type { RunTrace } from '../src-pipeline/types.js';
 
@@ -138,7 +138,7 @@ canonicalRestatement: |
   ${restatement}
 protocolClean: no
 provenance: |
-  Saved automatically from pipeline run ${clean(trace.runId)} (${models}) on ${date}.
+  ${SAVED_RUN_PROVENANCE} ${clean(trace.runId)} (${models}) on ${date}.
   Not yet checked by a person. The counter-steelman and silence check were not performed by the run.
 point: none
 quantity: none

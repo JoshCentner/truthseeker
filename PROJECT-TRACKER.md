@@ -10,6 +10,11 @@ The ordered, actionable backlog built from these items (plus reviews and refacto
 
 ## Open
 
+- **Home page as pictures (design F)** - owner picked F on 2026-12-26 and on 2026-12-27 asked for it to
+  be built into the site on the branch. Built as F-26. It carries the site's one script, on the home page
+  only, a wider exception to 005's FR-027d than F-25's (the page still works with it off). Waiting on the
+  owner: the plain words in `data/`, and the merge. Added 2026-12-27.
+
 - **Claim tree preview, bring-your-own-key costs and public writing** - owner direction from a
   2026-12-25 discussion. Goal: a working version as fast as possible. Sub-claims are banded on
   their own evidence, including contrary evidence, and feed the claims above; doing this properly

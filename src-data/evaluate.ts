@@ -41,6 +41,8 @@ export interface ClaimResult {
   pointOf: string[];
   /** What the surviving evidence says the claim's figure is; null when the claim states none. */
   supported: SupportedRange | null;
+  /** Each source that survives the engine's grading, and the cluster it counts in. Empty when aggregated. */
+  clusterOf: Map<string, string>;
 }
 
 /**
@@ -64,15 +66,17 @@ export interface SupportedRange {
 }
 
 /**
- * Reads survival and clustering from the engine's own normalisation, so the range uses exactly
- * the evidence the band used. normalize() is internal to the engine; it is called here, not
+ * Reads survival and clustering from the engine's own normalisation, so the range and the site use
+ * exactly the evidence the band used. normalize() is internal to the engine; it is called here, not
  * re-implemented, because a second copy of the survival rule could drift from the first.
  */
-function supportedRange(claim: ClaimFile, ledger: LedgerInput): SupportedRange | null {
+function survivingClusters(ledger: LedgerInput): Map<string, string> {
+  return new Map(normalize(ledger).survivingLines.map((l) => [l.originId, l.clusterId ?? l.originId]));
+}
+
+function supportedRange(claim: ClaimFile, clusterOf: Map<string, string>): SupportedRange | null {
   const q = claim.quantity;
   if (!q) return null;
-  const normalized = normalize(ledger);
-  const clusterOf = new Map(normalized.survivingLines.map((l) => [l.originId, l.clusterId ?? l.originId]));
   const counted = q.values.filter((v) => clusterOf.has(v.originId)).map((v) => ({ ...v, clusterId: clusterOf.get(v.originId)! }));
   const excluded = q.values.filter((v) => !clusterOf.has(v.originId));
   const lows = counted.map((v) => v.low);
@@ -315,6 +319,8 @@ export function evaluateData(dir: string): DataResult {
       verdict = evaluate(ledger);
     }
     bands.set(id, verdict.band);
+    // Only from a ledger the engine accepted: a refused ledger has no survival to read.
+    const clusterOf = ledger && !verdict.refusalReason ? survivingClusters(ledger) : new Map<string, string>();
 
     results.set(id, {
       claim,
@@ -323,8 +329,8 @@ export function evaluateData(dir: string): DataResult {
       inputHash: sha256(hashInput),
       neededBy: (neededBy.get(id) ?? []).sort(),
       pointOf: (pointOf.get(id) ?? []).sort(),
-      // Only from a ledger the engine accepted: a refused ledger has no survival to read.
-      supported: ledger && !verdict.refusalReason ? supportedRange(claim, ledger) : null,
+      supported: ledger && !verdict.refusalReason ? supportedRange(claim, clusterOf) : null,
+      clusterOf,
     });
   }
 

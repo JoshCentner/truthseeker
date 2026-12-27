@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.4.0
+templateVersion: 0.5.0
 claimKind: claim
 id: in-2026-8-people-together-own-80-of-the-world-s-bcb97579
 canonicalRestatement: |
@@ -176,3 +176,19 @@ on the most recent data available in 2026.
 **Adjacent claims a reader may conflate with it** (each is unevaluated here unless linked):
 - "In 2017, eight men owned as much as the poorest half of the world." Not banded here.
 - "Billionaire wealth rose by $2.5 trillion in 2025." Not banded here.
+
+## 12. In plain words
+
+| Part | Words |
+|---|---|
+| why | Even a generous sum puts the richest 8 at 22% at most, and the real share is far lower. |
+| else | It looks like an old number. In 2017 Oxfam counted 8 men who owned as much as the poorest half. |
+| else | That was never 80% of everything. |
+| change | The 2026 rich list itself |
+| change | How Oxfam did its 2026 sums |
+
+| Origin | What it says about this claim |
+|---|---|
+| oxfam-hk-2026 | The richest 8 hold about $4 trillion at most. Billionaires alone hold $18.3 trillion. |
+| ubs-gwr-2026 | It covers all the world's wealth but doesn't single out 8 people. |
+| oxfam-2017-8-men | It is about 2016, not 2026. |

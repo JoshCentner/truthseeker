@@ -1,4 +1,4 @@
-import { el, escapeText, link, pageLink, join, empty, document as htmlDocument, type Html, CLOSED_CLAIM_BOX, claimPicker } from './html.js';
+import { el, escapeText, link, pageLink, join, empty, document as htmlDocument, type Html } from './html.js';
 import { renderMarkdown } from './markdown.js';
 import { PAGE_STYLE } from './style.js';
 import { lookup, has, BANDS, allTerms } from './vocabulary.js';
@@ -7,14 +7,15 @@ import type { OriginFile } from '../files.js';
 import { ENGINE_VERSION } from '../../src/index.js';
 
 /**
- * The site's three page templates: the index, one page per claim, one page per
- * source. Pure functions of the evaluated data, so the same files always build
+ * The record pages: every record in tables, one page per claim, one page per
+ * source. The home page, with the answers as pictures, is app.ts. Pure functions of the evaluated data, so the same files always build
  * the same bytes (no timestamp anywhere: the commit that built a page is its
  * date).
  *
  * Layout on disk, which every link below assumes:
  *
  *   index.html
+ *   records.html
  *   claims/<claim-id>.html
  *   origins/<origin-id>.html
  *   data/<table>.jsonl
@@ -90,8 +91,12 @@ function page(title: string, body: Html): string {
   return htmlDocument(title, PAGE_STYLE, body);
 }
 
-function siteNav(prefix: string): Html {
-  return el('nav', { class: 'site' }, pageLink(`${prefix}index.html`, escapeText('← All claims')));
+function siteNav(prefix: string, claimId?: string): Html {
+  return el(
+    'nav',
+    { class: 'site' },
+    claimId ? pageLink(`${prefix}index.html#${claimId}`, escapeText('← Back to the answer')) : pageLink(`${prefix}records.html`, escapeText('← All the records')),
+  );
 }
 
 /** Claims that need this one, each with the role it plays for them. */
@@ -377,8 +382,12 @@ function renderEvidence(r: ClaimResult, data: DataResult, terms: Terms): Html {
 }
 
 function renderIndependence(r: ClaimResult): Html {
-  const map = r.verdict.dependenceMap;
-  if (!map || map.length === 0) return empty;
+  if (r.clusterOf.size === 0) return empty;
+  // The engine's dependence map lists only sources that share something. One that stands alone is a
+  // cluster of its own, so count from the clusters themselves.
+  const shared = r.verdict.dependenceMap ?? [];
+  const alone = [...r.clusterOf.keys()].filter((id) => !shared.some((c) => c.memberLineIds.includes(id)));
+  const map = [...shared, ...alone.map((id) => ({ memberLineIds: [id], channels: [] as string[] }))];
   const items = map.map((c) =>
     el(
       'li',
@@ -484,7 +493,7 @@ function renderScreens(r: ClaimResult, terms: Terms): Html {
 }
 
 /** A source a reader can recognise: the site it is on, and its record's own first sentence about it. */
-function describeSource(origin: OriginFile): { site: string; what: string } {
+export function describeSource(origin: OriginFile): { site: string; what: string } {
   const site = /^https?:\/\/(?:www\.)?([^/?#]+)/i.exec(origin.url)?.[1] ?? origin.id;
   const authored = /\*\*What it is:\*\*\s*([\s\S]*?)(?:\n\s*\n|\n\*\*|$)/.exec(origin.body)?.[1] ?? '';
   const what = authored.replace(/\s+/g, ' ').replace(/[*`]/g, '').split(/(?<=\.)\s(?=[A-Z])/)[0]!.trim();
@@ -566,7 +575,7 @@ export function renderClaimPage(r: ClaimResult, data: DataResult, options: SiteO
   const body = el(
     'main',
     {},
-    siteNav(UP),
+    siteNav(UP, claim.id),
     partOf,
     el(
       'header',
@@ -708,59 +717,10 @@ export function renderOriginPage(origin: OriginFile, data: DataResult, options: 
 
 export const DATASET_TABLES = ['claims', 'origins', 'citations', 'edges', 'verdicts'] as const;
 
-const HOW_STEPS = [
-  { icon: '✏️', title: 'Write down the claim', text: 'Say exactly what is being checked. Big claims are split into smaller ones.' },
-  { icon: '🔎', title: 'Look for clues', text: 'Find where the information comes from, for and against.' },
-  { icon: '⚖️', title: 'Weigh each clue', text: 'A photo or a measurement counts for more than “someone told me”.' },
-  { icon: '👯', title: 'Spot the copycats', text: 'Clues from the same place count as one. A rumour repeated ten times is still one rumour.' },
-  { icon: '📏', title: 'Follow the rule book', text: 'Fixed rules pick the answer, not an AI. The same clues always give the same answer.' },
-  { icon: '👀', title: 'Show the working', text: 'You get a word and the reasons, never a score. Anyone can check it and suggest a fix.' },
-] as const;
-
-/** F-24: the method as a picture, in words a child can follow. */
-function renderHowItWorks(): Html {
-  return el(
-    'section',
-    { class: 'how' },
-    el('h2', {}, escapeText('How it works')),
-    el(
-      'ol',
-      {},
-      join(
-        HOW_STEPS.map((step) =>
-          el(
-            'li',
-            {},
-            el('span', { class: 'how-icon' }, escapeText(step.icon)),
-            el('div', {}, el('strong', {}, escapeText(step.title)), el('p', {}, escapeText(step.text))),
-          ),
-        ),
-      ),
-    ),
-  );
-}
-
-export function renderIndexPage(data: DataResult, options: SiteOptions): string {
+/** Every record in tables, for a reader who wants all of it. The home page is app.ts. */
+export function renderRecordsPage(data: DataResult, options: SiteOptions): string {
   const terms = new Terms();
   const all = [...data.results.values()].sort((a, b) => a.claim.id.localeCompare(b.claim.id));
-  // A point claim is reached from the claim it corrects, so it is not a separate starting place.
-  const roots = all.filter((r) => r.neededBy.length === 0 && r.pointOf.length === 0);
-
-  // Whole claims first, then the parts they rest on.
-  const claimOptions = [...roots, ...all.filter((r) => !roots.includes(r))].map((r) =>
-    el(
-      'li',
-      { class: `card band-${r.verdict.band ?? 'none'}` },
-      pageLink(claimHref(r.claim.id, ''), escapeText(r.claim.restatement), { class: 'card-title' }),
-      el(
-        'p',
-        { class: 'card-meta' },
-        chip(r.verdict.band, terms),
-        r.claim.protocolClean ? empty : el('span', { class: 'caveat-mark' }, escapeText('worked example, not protocol-clean')),
-      ),
-    ),
-  );
-
   const claimRows = all.map((r) => {
     const links = [
       ...parentsOf(r, data).map((p) => pageLink(claimHref(p.id, ''), escapeText(p.restatement))),
@@ -799,33 +759,19 @@ export function renderIndexPage(data: DataResult, options: SiteOptions): string 
   const body = el(
     'main',
     {},
+    el('nav', { class: 'site' }, pageLink('index.html', escapeText('← Home'))),
     el(
       'header',
       {},
       el('p', { class: 'eyebrow' }, escapeText('Truthseeker')),
-      el('h1', {}, escapeText('Test a claim')),
+      el('h1', {}, escapeText('All the records')),
     ),
-    CLOSED_CLAIM_BOX,
+    el('h2', {}, escapeText('Every claim, including sub-claims')),
     el(
-      'p',
-      { class: 'group-note' },
-      escapeText('Switched off here: this website has no AI key. To check your own claim, run the project yourself with your own Gemini key, which needs billing turned on.'),
-    ),
-    el(
-      'p',
-      {},
-      link(`${repoUrl}/archive/refs/heads/${options.branch}.zip`, 'Download the project'),
-      escapeText(' · '),
-      link(repoUrl, 'See it on GitHub'),
-    ),
-    el('h2', {}, escapeText('View existing claims')),
-    claimPicker(el('ul', { class: 'cards', id: 'claim-list' }, join(claimOptions))),
-    renderHowItWorks(),
-    fold('Every claim, including sub-claims', el(
       'div',
       { class: 'scroll-x' },
       el('table', {}, el('thead', {}, el('tr', {}, th('Claim'), th('Band'), th('Type'), th('Part of, or the point behind'))), el('tbody', {}, join(claimRows))),
-    )),
+    ),
     fold(
       'The sources',
       join([
@@ -850,5 +796,5 @@ export function renderIndexPage(data: DataResult, options: SiteOptions): string 
     el('ul', {}, join(DATASET_TABLES.map((t) => el('li', {}, pageLink(`data/${t}.jsonl`, escapeText(`${t}.jsonl`)))))),
     el('footer', {}, el('p', {}, escapeText(`Built by rule engine ${ENGINE_VERSION} from the data/ folder of the repository.`))),
   );
-  return page('Truthseeker claims', body);
+  return page('Truthseeker records', body);
 }

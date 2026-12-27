@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.4.0
+templateVersion: 0.5.0
 claimKind: origin
 id: <origin-id: short kebab-case, unique across data/origins/; file name = <id>.md>
 url: <where the origin itself was fetched, not a downstream copy>
@@ -83,3 +83,12 @@ Record the grade in `reliability`.
 
 **Basis** (verified lookups only; domain-relevant where possible): <...>
 **Intent evidence if fabricator:** <...>
+
+## In plain words
+
+Optional: delete this section and the site shows the source's web address instead. The picture is one
+of photo, sum, satellite, report or check.
+
+| Short name | Picture |
+|---|---|
+| <what a reader would call it, in two to four words> | <photo / sum / satellite / report / check> |

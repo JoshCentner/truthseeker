@@ -1,6 +1,7 @@
 # UX: approaches, judge and critique
 
-Work towards a site that is far more visual and far calmer. Nothing here is live.
+Work towards a site that is far more visual and far calmer. F is built into the site in
+`src-data/site/app.ts` (F-26); the prototypes here stay as the record of how it was chosen.
 
 | Read | For |
 |---|---|
@@ -29,11 +30,21 @@ An AI judge is a filter, not a reader. The next proof is a few real people on th
 one of them a child, with the Great Wall claim and the Contested one.
 
 **Owner picked F, 2026-12-26.** Its claim pages are worked out in [approaches.md](approaches.md) and are
-the first tab of the viewer. They have not been judged.
+the first tab of the viewer. They have not been judged,
+and neither has the built page.
 
 ## Before F goes live
 
-- The owner checks the short wording in `prototypes/claims.js` and `prototypes/deeper.js`: it is a plain retelling of `data/`, so
-  it is a content judgement. The site would need it as a field in each record, not a side file.
-- Site pages carry no script today except the claim search on the home page. F needs one more fixed
-  script. The existing claim pages stay as the full working, and as the version that needs no script.
+- The owner checks the plain words. They now sit in each record, under "In plain words", and retell it
+  for a 10-year-old. The engine never reads them.
+- Real people try it.
+
+## What changed between the prototype and the site
+
+- The claim is shown in its exact recorded wording, not a paraphrase, because that is what was judged.
+- Sides, piles and sunk stones are read off the engine's result. Nothing in the picture is placed by hand.
+- "An example, checked by hand" moved above the clues (SC-005). A record saved from a pipeline run says
+  instead that AI checked it and no person has.
+- A claim with no plain words still gets a page, drawn from the record's own fields.
+- It works with scripts off: the address picks the view, and every story is simply on show.
+- The old home page's tables are at `records.html`.

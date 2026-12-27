@@ -42,6 +42,7 @@ always produce identical bytes.
 | `point` | id of the claim stating this claim's point with figures the evidence supports, or null. Banded separately; it never feeds this claim's band |
 | `quantity` | `{name, unit, claimedValue}` for a claim that states a figure (`claimedValue` null when it states only a bound), or null |
 | `rivals` | `[{id, statement, plausibility}]`; plausibility null for rivals marked n/a |
+| `plain` | `{why, elses, changes, sources: [{originId, says}]}`: the plain retelling shown on the site, or null when none is written |
 | `sourceFile` | the Markdown file this row came from |
 
 ### origins.jsonl
@@ -55,6 +56,7 @@ always produce identical bytes.
 | `reliability` | `strong`, `mixed`, `unknown`, `poor`, `fabricator` |
 | `channels` | `{data, method, institution, motive}`: sources sharing any key count as one cluster |
 | `downgrades`, `upgrades` | fired triggers and verified upgrades, each with its named mechanism |
+| `plain` | `{name, picture}`: the short name and picture shown on the site, or null |
 | `sourceFile` | the Markdown file this row came from |
 
 ### citations.jsonl

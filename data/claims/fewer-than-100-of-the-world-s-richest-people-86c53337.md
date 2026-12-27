@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.4.0
+templateVersion: 0.5.0
 claimKind: claim
 id: fewer-than-100-of-the-world-s-richest-people-86c53337
 canonicalRestatement: |
@@ -85,3 +85,12 @@ Computed by the engine, never written here. It is shown at the top of this recor
 - "80 people owned 80% of the world's wealth in 2016; 8 in 2026." The literal claim, banded
   separately: this is its point.
 - "Wealth inequality is rising." Not banded here.
+
+## 12. In plain words
+
+| Part | Words |
+|---|---|
+| why | It needs both years to hold. The 2026 half has nothing solid behind it. |
+| else | Both years lean on one family of estimates. |
+| else | And the 2026 half uses a count that is ten years old. |
+| change | A new answer on either year |

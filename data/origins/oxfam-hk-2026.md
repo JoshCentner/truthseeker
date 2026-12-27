@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.4.0
+templateVersion: 0.5.0
 claimKind: origin
 id: oxfam-hk-2026
 url: https://oxfam.org.hk/en/news-and-publication/billionaire-wealth-jumps-three-times-faster-in-2025-to-its-highest-peak-ever-oxfam-hong-kong-urges-stepped-up-action
@@ -61,3 +61,9 @@ interested party, under the protocol that carries corroboration value only.
 
 **Basis:** an affiliate of the same organisation as the other Oxfam origins; same assessment. Mixed.
 **Intent evidence if fabricator:** n/a.
+
+## In plain words
+
+| Short name | Picture |
+|---|---|
+| Oxfam Hong Kong, 2026 | report |

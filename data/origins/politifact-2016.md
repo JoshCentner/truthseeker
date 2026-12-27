@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.4.0
+templateVersion: 0.5.0
 claimKind: origin
 id: politifact-2016
 url: https://www.politifact.com/factchecks/2016/feb/17/bernie-sanders/pretty-much-money-sanders-says-80-richest-own-more/
@@ -58,3 +58,9 @@ Re-runnable.
 
 **Basis:** a named, sourced, published methodology with a full source list. Strong.
 **Intent evidence if fabricator:** n/a.
+
+## In plain words
+
+| Short name | Picture |
+|---|---|
+| PolitiFact check, 2016 | check |
