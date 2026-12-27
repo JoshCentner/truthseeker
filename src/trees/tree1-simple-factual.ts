@@ -101,14 +101,22 @@ export function evaluateTree1(input: LedgerInput, normalized: NormalizedLedger):
     };
   }
 
-  const support = strengthOf(
-    diagnosticLines.filter((l) => l.diagnosticity.claim === 'consistent'),
-    normalized,
-  );
-  const counter = strengthOf(
-    diagnosticLines.filter((l) => l.diagnosticity.claim === 'inconsistent'),
-    normalized,
-  );
+  // Step 3: an interested party's testimony corroborates but never carries. So a
+  // side resting on nothing else gives way to a side something else carries, and
+  // the rule reads the same in both directions. With nothing carried against it,
+  // it keeps its small weight: it survived, so the claim is not Unsupported.
+  const linesMarked = (mark: 'consistent' | 'inconsistent'): EvidenceLine[] =>
+    diagnosticLines.filter((l) => l.diagnosticity.claim === mark);
+  const carried = (lines: EvidenceLine[]): boolean => lines.some((l) => !normalized.corroborationOnly.has(l.originId));
+  const givesWay = (side: EvidenceLine[], other: EvidenceLine[]): boolean => side.length > 0 && !carried(side) && carried(other);
+  const linesFor = linesMarked('consistent');
+  const linesAgainst = linesMarked('inconsistent');
+  const clause = (side: string): string =>
+    `Step 3: everything ${side} the claim is testimony from an interested party, which cannot carry a side alone`;
+  if (givesWay(linesFor, linesAgainst)) met.push(cond('T1-STAKE-ONLY-FOR', clause('for')));
+  if (givesWay(linesAgainst, linesFor)) met.push(cond('T1-STAKE-ONLY-AGAINST', clause('against')));
+  const support = strengthOf(givesWay(linesFor, linesAgainst) ? [] : linesFor, normalized);
+  const counter = strengthOf(givesWay(linesAgainst, linesFor) ? [] : linesAgainst, normalized);
   const hasCounter = counter.clusterCount > 0;
   const noSupport = support.clusterCount === 0;
   const sides = compareSides(counter, support);
