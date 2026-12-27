@@ -118,6 +118,11 @@ describe('the site built from data/', () => {
       expect(names(column(Y2016, 0)).join()).not.toContain('shaky');
     });
 
+    it('says why a clue from someone with a stake was set aside', () => {
+      const craft = doc.getElementById('a-spacecraft-from-the-apollo-11-mission-landed-04e3af6f')!;
+      expect(craft.textContent).toContain('A sceptic\'s measurements, has a stake');
+    });
+
     it('shows what a cause claim leaves out, how people say it, and the pattern it rests on', () => {
       const id = 'smoking-cigarettes-for-years-makes-a-person-f61420be';
       const base = 'people-who-smoke-cigarettes-get-lung-cancer-f282eba6';

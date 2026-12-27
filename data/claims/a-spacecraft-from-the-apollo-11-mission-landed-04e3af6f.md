@@ -58,7 +58,7 @@ needs: none
 | jodrell-bank-apollo-11-luna-15 | C | I | I |
 | isro-ohrc-apollo-sites-2021 | C | I | I |
 | lroc-apollo-11-m175124932r | C | I | I |
-| baysinger-apollo-11-reception-1969 | C | I | C |
+| baysinger-apollo-11-reception-1969 | N | I | C |
 | white-chandrayaan-critique | I | C | N |
 
 ### Notes on the marks
@@ -69,14 +69,15 @@ needs: none
 - **jodrell-bank-apollo-11-luna-15.** Checked: the Moon was about 16 degrees up in England at touchdown, so the
   telescope could see it.
 - **baysinger-apollo-11-reception-1969.** The signal came from the Moon's direction, which rules out a
-  studio. Alone it does not rule out a craft in orbit.
+  studio. It does not rule out a craft in orbit, so the claim mark is N, changed from C: the same
+  treatment the mirror gets in the claim about people.
 - **white-chandrayaan-critique.** The one source found that argues against the claim with measurements.
   He first measured a screenshot. In April 2022 he opened India's raw file and still saw three legs
   (https://www.aulis.com/j_white_col4.htm); an earlier version of this record wrongly said nobody had.
   Its author makes films arguing the landings were faked, so he gains if believed and is an interested
-  party. NASA is marked the same way. The protocol treats an interested party's testimony as assertion for
-  carrying a claim; the engine keeps it at testimony, so this one line holds the band at Probable. The
-  marks were set before the band was computed and were not changed afterwards (TASKS.md, R-09).
+  party. NASA is marked the same way. The protocol says an interested party's testimony cannot
+  carry a side alone. Until engine 0.5.0 that rule was not applied, and this one line held the band at Probable.
+  The marks were set before the band was computed and were not changed afterwards (TASKS.md, R-09).
 
 ## 4. Independence
 
@@ -136,7 +137,8 @@ Computed by the engine, never written here. It is shown at the top of this recor
 
 ## 10. What would change this verdict
 
-- The owner's ruling on how much an interested party's testimony counts against a claim (R-09).
+- Anyone without a stake reading white-chandrayaan-critique's three legs in India's file.
+- The owner rejecting the stake rule (R-09): the band would fall back to Probable.
 - An independent re-measurement of the released Indian file, either way.
 - The reflector position turning out not to match the lander in the photographs.
 
@@ -150,7 +152,7 @@ Computed by the engine, never written here. It is shown at the top of this recor
 
 | Part | Words |
 |---|---|
-| why | It left a mirror behind. Lasers were bouncing off it within two weeks, and still do. One sceptic's measurement disagrees, so this stays at Probable. |
+| why | It left a mirror behind. Lasers were bouncing off it within two weeks, and still do. One sceptic reads India's photo differently, but he has a stake and nothing else backs him up. |
 | else | It could have circled the Moon without landing. But then there would be no mirror on the ground. |
 | change | An expert re-measuring India's photo, either way |
 | change | The mirror turning out to be somewhere else |
@@ -161,5 +163,5 @@ Computed by the engine, never written here. It is shown at the top of this recor
 | jodrell-bank-apollo-11-luna-15 | A British observatory followed the lander down as it happened, while also watching a Soviet robot crash nearby. |
 | isro-ohrc-apollo-sites-2021 | India's orbiter photographed the bottom half of the lander still sitting there in 2021. |
 | lroc-apollo-11-m175124932r | NASA's orbiter shows the lander and the gear around it. |
-| baysinger-apollo-11-reception-1969 | He heard the astronauts on home-made gear, but only when his aerial pointed at the Moon. |
+| baysinger-apollo-11-reception-1969 | He heard the astronauts, but only when his aerial pointed at the Moon. A craft circling it would sound the same. |
 | white-chandrayaan-critique | He says India's photo shows a different craft. He checked the real file too. By his own numbers the size is close to right. |

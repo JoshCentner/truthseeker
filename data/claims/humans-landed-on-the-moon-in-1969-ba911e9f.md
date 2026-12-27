@@ -69,8 +69,8 @@ Computed by the engine, never written here. It is shown at the top of this recor
 
 ## 10. What would change this verdict
 
-- The landing sub-claim moving up. The compound is the lower of the two, and people walking is now the higher.
-- The owner's ruling on R-09, which is the only thing holding the landing sub-claim.
+- Either load-bearing sub-claim moving. The compound is the lower of the two.
+- The owner rejecting the stake rule (R-09): the landing sub-claim, and this one, would fall back to Probable.
 
 ## 11. Scope and non-inference
 
@@ -83,7 +83,7 @@ Computed by the engine, never written here. It is shown at the top of this recor
 
 | Part | Words |
 |---|---|
-| why | Groups with nothing in common found signs of the landing, and walking trails show from orbit. One sceptic's measurement is all that keeps this from the top answer. |
+| why | Groups with nothing in common found signs of the landing, and walking trails show from orbit. One sceptic disagrees, but nothing else backs him up. |
 | else | Robots can land too, and Soviet ones did. So we checked the craft and the people separately. |
 | else | "It would have been too hard to fake" is a popular argument, but it is the weakest one here. |
 | change | An expert re-measuring India's photo, to settle the sceptic's point |

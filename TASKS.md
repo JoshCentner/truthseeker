@@ -101,15 +101,20 @@ against.
 
 ---
 
-- [ ] **R-09 · Does an interested party's testimony count against a claim?** — *Methodology*
-  The protocol (Step 3) says an interested party's testimony is "treated as assertion for carrying a
-  claim; corroboration value only". The engine (`src/normalize/weight.ts`) leaves it at testimony, so on
-  its own it can hold a claim below Established. Found on the Moon landing: one sceptic's measurement of a
-  screenshot is the only thing between "a craft landed" and Established. The marks were set before the band
-  was computed and have not been changed. Whatever is decided must apply the same way to both sides.
-  Built for review on `feat/013-stake-rule`. It lifts the Moon landing to Established. It also drops "8 people own
-  80%" and the compound over it from Doubtful to Unsupported, because the evidence against comes only from Oxfam,
-  marked as interested. Opening Oxfam's method note would likely regrade that source and undo the side effect.
+- [ ] **R-09 · Validate the stake rule** — *Methodology*
+  The protocol (Step 3) says an interested party's testimony has "corroboration value only". The engine did not apply
+  that until 0.5.0, built on 2026-12-27 with the owner's go-ahead. A side resting only on such testimony now gives way
+  to a side that something else carries, for or against alike. With nothing carried against it, it keeps its small
+  weight, so the claim is not called Unsupported. It moves one claim, "a craft landed" (Probable to Established), and
+  the Moon landing over it. The first draft, on `feat/013-stake-rule`, wrongly moved two wealth claims and is superseded.
+
+- [ ] **R-14 · Decide the five checks in [ADR 0003](docs/adr/0003-checks-on-the-records.md)** — *Methodology*, *Schema* for check 3
+  Proposed after two wrong or fragile answers got past every check. Nothing is built.
+
+- [ ] **R-15 · Validate the Oxfam regrade** — *Content*
+  Its 2026 method note was opened, so `oxfam-hk-2026` went from testimony to re-testable. "8 people own 80%" stays
+  Doubtful, now against 0.54% at most (was 22%). The 2026 "fewer than 100" claim and the one over both years went from
+  Unsupported to Contested, because the note gives a 2026 count of 12.
 
 - [ ] **R-10 · Can one physical record alone reach Probable?** — *Methodology*
   The protocol's Tree 1 allows Probable on "one physical/re-testable cluster". The engine asks for two

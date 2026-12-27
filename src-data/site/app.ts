@@ -55,6 +55,8 @@ interface Clue {
   /** Clues with the same root count once. */
   root: string;
   hasStake: boolean;
+  /** Its side rests only on sources with a stake, so the engine set it aside. */
+  stakeOnly: boolean;
 }
 
 // ---------------------------------------------------------------------------
@@ -122,10 +124,16 @@ const SHORE = el(
 // Reading a result
 // ---------------------------------------------------------------------------
 
+/** Did this side rest only on people with a stake, and give way to the other side? */
+function stakeOnly(r: ClaimResult, side: Side): boolean {
+  return r.verdict.conditionsMet.some((c) => c.id === `T1-STAKE-ONLY-${side.key.toUpperCase()}`);
+}
+
 /** Did the engine find that clues on this side could not back it up? Its own condition says so. */
 function sideFails(r: ClaimResult, side: Side): boolean {
   const met = new Set(r.verdict.conditionsMet.map((c) => c.id));
   if (side.key === 'neither') return false;
+  if (stakeOnly(r, side)) return true;
   return met.has('T1-ALL-NONDIAGNOSTIC') || (side.key === 'for' && met.has('T1-UNSUPPORTED-NO-SUPPORT'));
 }
 
@@ -153,6 +161,7 @@ function cluesOn(r: ClaimResult, side: Side, data: DataResult): Clue[] {
         state: unopened ? 'unopened' : side.key !== 'neither' && (!survives || r.fitsRival.has(origin.id) || sideFails(r, side)) ? 'sunk' : 'floats',
         root: r.clusterOf.get(origin.id) ?? origin.id,
         hasStake: ev.lines.find((l) => l.originId === origin.id)?.interestedParty ?? false,
+        stakeOnly: stakeOnly(r, side),
       } satisfies Clue;
     });
 }
@@ -168,6 +177,7 @@ function pileName(pile: Clue[]): string {
   const data = first!.origin.channels.data;
   const shared = data && pile.every((c) => c.origin.channels.data === data) ? 'same data' : 'same source';
   const name = pile.length > 1 ? `${pile.length} clues, ${shared}` : first!.name;
+  if (pile.every((c) => c.stakeOnly)) return `${name}, has a stake`;
   return pile.every((c) => c.state === 'sunk') ? `${name}, too shaky` : name;
 }
 
@@ -205,7 +215,7 @@ const h1 = (text: string, css?: string) => el('h1', { class: css, tabindex: '-1'
 const backTo = (id: string, label: string, name: 'back' | 'close' = 'back') => pageLink(`#${id}`, icon(name), { class: 'back', title: label });
 
 function story(id: string, side: Side, pile: Clue[]): Html {
-  const notes = [side.word, ...(pile.every((c) => c.state === 'sunk') ? ['Too shaky to back it up'] : []), ...(pile.length > 1 ? ['Same root, so they count once'] : [])];
+  const notes = [side.word, ...(pile.every((c) => c.stakeOnly) ? ['Has a stake in the answer, so it can’t count alone'] : pile.every((c) => c.state === 'sunk') ? ['Too shaky to back it up'] : []), ...(pile.length > 1 ? ['Same root, so they count once'] : [])];
   const tell = (c: Clue) =>
     el('div', { class: 'clue' }, el('h3', {}, escapeText(c.name)), el('p', {}, escapeText(`${c.says} `), link(c.origin.url, 'See it')));
   const rest = pile.slice(3);

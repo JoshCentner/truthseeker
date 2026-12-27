@@ -84,10 +84,9 @@ Each mark is made on what the origin's own page says, plus arithmetic. Nothing f
   number of adults is also known. That figure is not on the page. **borrowed-80-percent C**: "over
   half of global personal wealth remained concentrated in the United States and mainland China" is
   the kind of share statistic that rival says was fused with a headcount.
-- **oxfam-hk-2026, claim I. Changed from the earlier run's N.** From the page alone: the richest
-  person holds about half a trillion dollars, so the eight richest hold at most about $4 trillion,
-  while all billionaires together hold $18.3 trillion. Eight people cannot hold 80% of the world's
-  wealth when they hold under a quarter of billionaires' wealth. **mundane C**: it is the January
+- **oxfam-hk-2026, claim I. Changed from the earlier run's N.** From the methodology
+  note, opened 2026-12-27: the 12 richest people together hold $2.635 trillion of $493.7 trillion, about
+  half of one percent. Eight of them cannot hold 80%. **mundane C**: it is the January
   2026 instance of the same "richest versus bottom half" comparison.
 - **oxfam-2017-8-men, claim N**: on its own it cannot bound world wealth shares (see the 2016
   sub-claim), and for 2026 it is a decade-old proxy besides. It is the origin of the circulating "8",
@@ -98,10 +97,9 @@ Each mark is made on what the origin's own page says, plus arithmetic. Nothing f
 
 | Origin | Low | High | How it was read |
 |---|---|---|---|
-| oxfam-hk-2026 | — | 22 | The richest person holds about $0.5 trillion, so the richest 8 hold at most about $4 trillion, while billionaires alone hold $18.3 trillion. $4 trillion is at most 22% of billionaire wealth, and world household wealth is far larger, so the real share is well under this. |
+| oxfam-hk-2026 | — | 0.54 | The 12 richest hold $2.635 trillion of $493.7 trillion in total personal wealth, which is 0.534%. The richest 8 hold less than the richest 12. |
 
-A loose upper bound: the page gives no total for world household wealth. The Forbes 2026 list and a
-world wealth total from a source outside the wealth series would tighten it a great deal.
+An upper bound. The earlier bound was 22%, worked out from the press release before the note was opened.
 
 ## 4. Independence
 
@@ -141,21 +139,18 @@ that absence is already counted as the contrary lines. `silenceFinding: none`.
 
 ### Against the claim
 
-Billionaire wealth in total was $18.3 trillion in late 2025 and the richest single fortune about
-$0.5 trillion, so the eight richest hold at most about $4 trillion: under a quarter of what
-billionaires alone hold, before counting anyone else's wealth. The "8" is Oxfam's 2017 headcount on
+The 12 richest people held $2.635 trillion in late 2025, out of about $494 trillion in all: about half of
+one percent, where the claim says 80. The "8" is Oxfam's 2017 headcount on
 2016 data, re-dated.
 
 The weakness is the evidence, not the argument: the only line that carries it is one interested
-party's release at testimony grade. A non-Oxfam source for the same Forbes figures would carry it
-properly.
+party's. Its inputs are public and its sums can be re-run, but nobody outside Oxfam has been cited doing so.
 
 ### For the claim, against its contrary evidence
 
-The 2026 lines are an advocacy release whose method note was not fetched and a bank's marketing
-release with no world total on the page; neither was written to test this claim. But any defence has
-to put world household wealth under about $5 trillion, below the $18.3 trillion billionaires alone
-hold. No reading of either source allows it.
+The 2026 lines are an advocacy group's figures and a bank's marketing release; neither was written to test
+this claim. But any defence has to put world wealth under about $3.3 trillion, below the $18.3 trillion
+billionaires alone hold. No reading of either source allows it.
 
 **Recorded as `untested`**, as for the 2016 sub-claim.
 
@@ -166,7 +161,6 @@ Computed by the engine, never written here. It is shown at the top of this recor
 ## 10. What would change this verdict
 
 - The Forbes 2026 list fetched as its own origin: a second, independent cluster.
-- Oxfam's 2026 methodology note fetched: oxfam-hk-2026 likely regrades from testimony to re_testable.
 - A blind counter-steelman recorded as survived (spec 006).
 
 ## 11. Scope and non-inference
@@ -181,14 +175,13 @@ on the most recent data available in 2026.
 
 | Part | Words |
 |---|---|
-| why | Even a generous sum puts the richest 8 at 22% at most, and the real share is far lower. |
+| why | The richest 12 people hold about half of 1% of the world's wealth. So 8 people can't hold 80%. |
 | else | It looks like an old number. In 2017 Oxfam counted 8 men who owned as much as the poorest half. |
 | else | That was never 80% of everything. |
 | change | The 2026 rich list itself |
-| change | How Oxfam did its 2026 sums |
 
 | Origin | What it says about this claim |
 |---|---|
-| oxfam-hk-2026 | The richest 8 hold about $4 trillion at most. Billionaires alone hold $18.3 trillion. |
+| oxfam-hk-2026 | The 12 richest hold about $2.6 trillion, out of roughly $494 trillion. |
 | ubs-gwr-2026 | It covers all the world's wealth but doesn't single out 8 people. |
 | oxfam-2017-8-men | It is about 2016, not 2026. |
