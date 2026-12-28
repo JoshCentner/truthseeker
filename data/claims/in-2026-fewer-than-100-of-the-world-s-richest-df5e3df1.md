@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.4.0
+templateVersion: 0.6.0
 claimKind: claim
 id: in-2026-fewer-than-100-of-the-world-s-richest-df5e3df1
 canonicalRestatement: |
@@ -60,15 +60,14 @@ Simple factual.
 
 | Origin | claim | artifact |
 |---|---|---|
-| oxfam-hk-2026 | N | N |
+| oxfam-hk-2026 | C | C |
 | oxfam-2017-8-men | C | C |
 
 ### Notes on the marks
 
-- **oxfam-hk-2026, claim N.** The page puts the poorest half's wealth at about $2.5 trillion and
-  the richest person's at about $0.5 trillion, but it gives no combined figure for the richest 100,
-  or for any other count. So from the page alone it cannot say how many of the richest would match
-  the poorest half.
+- **oxfam-hk-2026, claim C, changed from N.** The methodology note, opened 2026-12-27, gives the current count: the
+  12 richest held $2.635 trillion and the poorest half $2.567 trillion. **artifact C**, the same call as for
+  every other count here: the poorest half's total is an estimate, which is exactly what that rival doubts.
 - **oxfam-2017-8-men, claim C, with D3.** Eight people matched the poorest half in 2016. Unless that
   count grew more than tenfold by 2026, it is still under 100. That is an assumption, which is what
   the D3 step records. **artifact C**: it rests on the same wealth series, as for the 2016 point.
@@ -77,8 +76,7 @@ Simple factual.
 
 | Origin | Low | High | How it was read |
 |---|---|---|---|
-
-No source in the record states a 2026 count, so the evidence supports no figure yet.
+| oxfam-hk-2026 | — | 12 | The 12 richest held a little more than the poorest half, so no more than 12 were needed. |
 
 ## 4. Independence
 
@@ -88,9 +86,8 @@ Both lines join one cluster through the Oxfam institution, method and motive cha
 
 **Contrary-evidence search:** none beyond the literal claim's search.
 
-**Silence check:** Oxfam's January 2026 report is the expected place for a current count. The
-release fetched here does not state one; the report's methodology note was not fetched. That is a
-gap in what was fetched, not evidence of absence, so `silenceFinding: none`.
+**Silence check:** Oxfam's January 2026 report is the expected place for a current count, and its
+methodology note states one. `silenceFinding: none`.
 
 ## 6. Rivals
 
@@ -111,8 +108,8 @@ gap in what was fetched, not evidence of absence, so `silenceFinding: none`.
 
 ### Against the claim
 
-The only line that supports it is a decade-old count used as a proxy. Billionaire wealth rose
-sharply to 2025, which would lower the count, but that is an inference, not a measurement.
+Both counts come from Oxfam and both lean on an estimate of what the poorest half own. If that estimate is far
+too low, the count is wrong, and nothing here rules that out.
 
 ### For the claim, against its contrary evidence
 
@@ -124,7 +121,7 @@ Computed by the engine, never written here. It is shown at the top of this recor
 
 ## 10. What would change this verdict
 
-- Oxfam's January 2026 methodology note, fetched and graded: it should state the current count.
+- A measure of the poorest half's wealth that does not depend on the same kind of estimate.
 - The Forbes 2026 list fetched directly, summed against a poorest-half total from outside the
   wealth series.
 
@@ -134,3 +131,18 @@ Computed by the engine, never written here. It is shown at the top of this recor
 richest people hold as much as the poorest half.
 **Adjacent claims a reader may conflate with it** (each is unevaluated here unless linked):
 - "8 people own 80% of the world's wealth in 2026." The literal claim, banded separately.
+
+## 12. In plain words
+
+| Part | Words |
+|---|---|
+| why | Oxfam counts 12 people for 2026. But that leans on an estimate of what the poorest half own, and nothing here checks that estimate. |
+| else | The poorest half may own more than the estimates say. |
+| else | Then it could take over 100 rich people to match them. |
+| change | A better measure of what the poorest half own |
+| change | The 2026 rich list, checked against a different count |
+
+| Origin | What it says about this claim |
+|---|---|
+| oxfam-2017-8-men | It fits the claim, but it measured 2016. |
+| oxfam-hk-2026 | It says the 12 richest had more than the poorest half. |

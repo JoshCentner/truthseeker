@@ -1,10 +1,11 @@
 ---
-templateVersion: 0.4.0
+templateVersion: 0.6.0
 claimKind: origin
 id: visual-acuity-calculation-pmc3972694
 url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3972694
 retrieved: 2026-09-15
 retrievalStatus: retrieved
+opened: full
 status: current
 correctedFormOf: none
 startingGrade: re_testable
@@ -63,3 +64,9 @@ Migrated on 2026-11-22 from the stored manual run (`tools/manual-run/transcripts
 it was graded under the name `lopez-gil-optometry`. Every value above is the run's own. The run
 recorded no trigger as fired and did not break the triggers down row by row; the three rows marked
 n/a are triggers that cannot apply to a calculation, so the result is the same.
+
+## In plain words
+
+| Short name | Picture |
+|---|---|
+| Eyesight maths | sum |

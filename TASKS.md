@@ -101,6 +101,62 @@ against.
 
 ---
 
+- [x] **R-09 · Validate the stake rule** — *Methodology*
+  Approved by the owner, 2026-12-28.
+  The protocol (Step 3) says an interested party's testimony has "corroboration value only". The engine did not apply
+  that until 0.5.0, built on 2026-12-27 with the owner's go-ahead. A side resting only on such testimony now gives way
+  to a side that something else carries, for or against alike. With nothing carried against it, it keeps its small
+  weight, so the claim is not called Unsupported. It moves one claim, "a craft landed" (Probable to Established), and
+  the Moon landing over it. The first draft, on `feat/013-stake-rule`, wrongly moved two wealth claims and is superseded.
+
+- [ ] **R-14 · Review the checks and the process log** — *Methodology*, *Schema*
+  Built on 2026-12-28: [ADR 0003](docs/adr/0003-checks-on-the-records.md) (five checks) and
+  [ADR 0004](docs/adr/0004-process-list-and-log.md) (one list of steps, a log of every rule and model call, one second
+  look when a check asks for it). To check: the second look's two search instructions (`SECOND_LOOK` in
+  `src-pipeline/run-pipeline.ts`), and the `opened` value given to each source. Sources read through an extract were
+  marked `part`; older sources were marked `full` from what their records say.
+
+- [ ] **R-16 · Validate the withdrawn-source rule** — *Methodology · mirror rule*
+  Found by check 5, built 2026-12-28 with the owner's go-ahead. A retracted source against a claim is dropped (engine
+  0.6.0). A retracted source for it refutes only if the band would be lower without it, all retracted sources taken
+  together (engine 0.7.0). The protocol now defines "load-bearing" that way. No committed band moved.
+  Still to decide: a claim that loses needed support comes out Refuted ("false"), even when one good source is left.
+  The protocol asks for that, but it also says losing support is not proof of falsity (Unsupported).
+  Not open: Refuted needing one decisive cluster where Established needs two. The owner decided that on 2026-09-17
+  (PROJECT-TRACKER, spec 006). An earlier version of this entry wrongly listed it.
+
+- [ ] **R-15 · Validate the Oxfam regrade** — *Content*
+  Its 2026 method note was opened, so `oxfam-hk-2026` went from testimony to re-testable. "8 people own 80%" stays
+  Doubtful, now against 0.54% at most (was 22%). The 2026 "fewer than 100" claim and the one over both years went from
+  Unsupported to Contested, because the note gives a 2026 count of 12.
+
+- [ ] **R-10 · Can one physical record alone reach Probable?** — *Methodology*
+  The protocol's Tree 1 allows Probable on "one physical/re-testable cluster". The engine asks for two
+  clusters of any kind. No current record turns on it. Found while grading the Moon landing.
+
+- [ ] **R-11 · Validate the Moon landing records** — *Content*
+  `survived` on people walking: approved by the owner, 2026-12-28. The rest is still a draft.
+  Four claims and eight sources, drafted by hand on 2026-12-27 from live web sources. Check first: `survived` on
+  people walking (changed from `untested` after finding the Soviet tracking account and a sceptic's own look at
+  India's raw file; made knowing it would raise the band), the mirror and voices no longer counting for people, `survived`
+  on the landing (a Soviet test of the samples, as told by NASA's history), the Indian photographs graded
+  down to testimony because the raw files were not opened, and NASA's and India's photographs counted as
+  independent.
+
+- [ ] **R-12 · Let a cause claim reach Established** — *Methodology* (part of F-01)
+  The protocol's Tree 2 says what Established needs: cause before effect, experimental evidence with a
+  retrievable method, consistency across two or more independent settings, confounding ruled out, and a
+  survived attack. The engine stops at Probable whatever the evidence ("smoking causes lung cancer" does
+  too). To decide with it: does an experiment have to be on people? Nobody can assign smoking at random, so
+  read strictly, smoking itself might not pass. The engine also reads only four fields for a cause claim and
+  ignores its evidence lines, so nothing checks that the lines support those fields.
+
+- [ ] **R-13 · Validate the smoking records and the framing rule** — *Content*
+  Two claims and seven sources, drafted by hand on 2026-12-27; several papers were read only in abstract or
+  excerpt, as each record says. The framing rule is new: a cause claim must answer four questions (how much
+  of the cause, compared with what, how big a difference, does it always happen) or the reader refuses it.
+  It never touches the band. If approved, Step 1 of the protocol should say the same.
+
 ## F — Features (go through spec-kit; next feature number is 007)
 
 Priority order. Depends-on lines are hard blockers; everything else can be reordered.
@@ -173,7 +229,7 @@ Priority order. Depends-on lines are hard blockers; everything else can be reord
   itself still never becomes an origin. Acceptance: the Great Wall re-run recovers the astronaut
   statements without a human adding the URL.
 
-- [ ] **F-03 · `protocol_version` and `registry_version` on every run** — *Schema · Principle III*
+- [ ] **F-03 · `protocol_version` and `registry_version` on every run** (the log now stamps the engine, the schema, and fingerprints of the step list and source list; the stored trace does not) — *Schema · Principle III*
   Two of the six required stamps are missing from every stored run. Add `PROTOCOL_VERSION` (from
   AGENT-PROTOCOL-v3.md — decide who bumps it and when) and `REGISTRY_VERSION` (bumped on every
   `SEED_REGISTRY` change, enforced by a test that hashes the registry and compares to a committed
@@ -181,7 +237,7 @@ Priority order. Depends-on lines are hard blockers; everything else can be reord
   `render-claim.ts` to stop naming the absence. Small, unblocked, and every later run without it
   is another record to migrate — do this early.
 
-- [ ] **F-04 · Deterministic checks pass, run on every run** — *Principle III, V; Dev Workflow*
+- [ ] **F-04 · Deterministic checks pass, run on every run** (partly built, see R-14) — *Principle III, V; Dev Workflow*
   The constitution lists nine checks that "run on every run". Some hold structurally inside the
   engine (zero-weight assertions, non-diagnostic exclusion, Tree 3 cap) but none are reported,
   and several are unimplemented: every origin has URL + fetch timestamp + content hash; cluster
@@ -342,6 +398,20 @@ Priority order. Depends-on lines are hard blockers; everything else can be reord
   - The decomposition step that proposes the tree does not exist yet (relates to F-01).
   - Token estimates have no measured basis until F-14; bring-your-own-key relates to F-12.
 
+- [~] **F-26 - A site that is far more visual and far calmer**
+  Owner direction, 2026-12-26: the page is text heavy, black on white, and feels like work. Six
+  approaches prototyped and judged in two rounds ([docs/ux/](docs/ux/README.md)); F, Stones on water,
+  ranks first and is the owner's pick. Its claim pages are drawn. Built into the site
+  (`src-data/site/app.ts`), with the plain words in each record (template 0.5.0). Open: owner checks the
+  plain words and merges, then real readers try it. The Moon landing now
+  gives it a claim that comes out Probable (R-11), and the smoking pattern the first that
+  comes out Established (R-13).
+
+- [~] **F-25 - Home page: test a claim, pick a claim, how it works**
+  Owner direction, 2026-12-26. The new-claim box is shown switched off, with download and GitHub
+  links; existing claims are picked from a type-to-filter list. Adds the site's one script (home
+  page only, fixed text), which relaxes "no executable content" for that page.
+
 - [~] **F-23 - A claim page people can understand**
   Owner direction, 2026-12-26: the thing to validate now is that people can read an existing claim
   and understand it. Claim pages lead with the verdict and a brief "why", with the working folded
@@ -368,7 +438,8 @@ Priority order. Depends-on lines are hard blockers; everything else can be reord
 
 ## C - Content (public writing)
 
-- [ ] **C-01 - Infographic on the rationale** - for LinkedIn. Cover why the method works this way,
+- [~] **C-01 - Infographic on the rationale** - a plain "How it works" picture is on the site's
+  home page (2026-12-26). Still open for LinkedIn: Cover why the method works this way,
   the claim tree, and seeing the cost before committing tokens.
 - [ ] **C-02 - Articles on the rationale** - for Josh to post on LinkedIn.
 

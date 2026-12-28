@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.4.0
+templateVersion: 0.6.0
 claimKind: claim
 id: in-2016-80-of-the-world-s-wealth-was-owned-by-020e0082
 canonicalRestatement: |
@@ -91,3 +91,12 @@ Computed by the engine, never written here. It is shown at the top of this recor
   (`point` in the frontmatter), shown beside this claim's band.
 - "Wealth inequality is rising." Not banded here.
 - "The top 1% own about half of global wealth." Not banded here.
+
+## 12. In plain words
+
+| Part | Words |
+|---|---|
+| why | Both halves of this claim are doubtful, so the whole claim is too. |
+| else | The counts of 80 and 8 are real. They come from Oxfam's yearly reports. |
+| else | But they compare a few people with the poorest half, not with 80% of everything. |
+| change | A new answer on either half |

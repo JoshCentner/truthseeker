@@ -75,6 +75,7 @@ describe('run-pipeline end to end (accept path, User Stories 1-5)', () => {
       'adversarial',
       'skip-step:counter-steelman',
       'assemble-ledger',
+      'skip-step:follow-up:second-source',
     ]);
 
     const verdict = evaluate(result.ledger);

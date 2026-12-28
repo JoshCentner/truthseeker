@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.4.0
+templateVersion: 0.6.0
 claimKind: claim
 id: in-2016-80-people-together-owned-80-of-the-e390ee93
 canonicalRestatement: |
@@ -190,3 +190,20 @@ wealth at some point in 2016.
 **Adjacent claims a reader may conflate with it** (each is unevaluated here unless linked):
 - "In 2016 the richest 62 (or 80) people owned as much as the poorest half." Not banded here.
 - "The top 1% owned about half of global wealth in 2016." Not banded here.
+
+## 12. In plain words
+
+| Part | Words |
+|---|---|
+| why | The reports say those 80 people owned under 1%. That is as much as the poorest half of the world, not 80% of everything. |
+| else | It looks like a mix-up. Oxfam said 80 people own as much as the poorest half of the world. That half owns under 1%. |
+| else | Somewhere along the way, "the poorest half" became "80%". |
+| change | A count of the world's wealth from someone else |
+| change | A fair go at proving the claim right |
+
+| Origin | What it says about this claim |
+|---|---|
+| oxfam-2015-80-people | The richest 80 own as much as the poorest half, which is under 1% of all wealth. |
+| oxfam-2016-62-people | It counts 62 people owning as much as the poorest half. |
+| politifact-2016 | The richest 80 held under 0.76% of all personal wealth. |
+| oxfam-2017-8-men | It counts 8 men, a different question from this claim. |

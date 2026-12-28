@@ -49,6 +49,8 @@ export function buildDataset(data: DataResult): Dataset {
     point: claim.point,
     quantity: claim.quantity ? { name: claim.quantity.name, unit: claim.quantity.unit, claimedValue: claim.quantity.claimed } : null,
     rivals: claim.evaluated?.rivals ?? [],
+    plain: claim.plain,
+    framing: claim.framing,
     sourceFile: `data/claims/${claim.id}.md`,
   }));
 
@@ -59,6 +61,7 @@ export function buildDataset(data: DataResult): Dataset {
       url: o.url,
       retrieved: o.retrieved,
       retrievalStatus: o.retrievalStatus,
+      opened: o.opened,
       status: o.status,
       correctedFormOf: o.correctedFormOf,
       startingGrade: o.startingGrade,
@@ -66,6 +69,7 @@ export function buildDataset(data: DataResult): Dataset {
       channels: o.channels,
       downgrades: o.downgrades,
       upgrades: o.upgrades,
+      plain: o.plain,
       sourceFile: `data/origins/${o.id}.md`,
     }));
 

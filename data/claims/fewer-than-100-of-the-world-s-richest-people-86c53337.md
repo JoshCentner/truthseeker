@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.4.0
+templateVersion: 0.6.0
 claimKind: claim
 id: fewer-than-100-of-the-world-s-richest-people-86c53337
 canonicalRestatement: |
@@ -62,8 +62,7 @@ n/a: see the sub-claims.
 
 ### Against the claim
 
-See the sub-claims. Both rest on one family of wealth estimates, and the 2026 half rests on a
-decade-old count.
+See the sub-claims. Both rest on Oxfam's counts, which lean on estimates of what the poorest half own.
 
 ### For the claim, against its contrary evidence
 
@@ -75,8 +74,7 @@ Computed by the engine, never written here. It is shown at the top of this recor
 
 ## 10. What would change this verdict
 
-- An independent estimate of the poorest half's wealth (World Inequality Database), and a current
-  count from Oxfam's 2026 methodology note or the Forbes 2026 list.
+- A measure of the poorest half's wealth that does not lean on the same kind of estimate.
 
 ## 11. Scope and non-inference
 
@@ -85,3 +83,12 @@ Computed by the engine, never written here. It is shown at the top of this recor
 - "80 people owned 80% of the world's wealth in 2016; 8 in 2026." The literal claim, banded
   separately: this is its point.
 - "Wealth inequality is rising." Not banded here.
+
+## 12. In plain words
+
+| Part | Words |
+|---|---|
+| why | It needs both years to hold. Oxfam's counts fit both, but they lean on an estimate nothing here checks. |
+| else | Both years lean on one family of estimates. |
+| else | If the poorest half own much more than estimated, the count would be higher. |
+| change | A new answer on either year |

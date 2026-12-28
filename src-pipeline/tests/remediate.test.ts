@@ -16,10 +16,10 @@ function validate(raw: unknown): { ok: true; value: Parsed } | { ok: false; viol
 describe('remediate() (FR-040, FR-041, FR-042, FR-043)', () => {
   it('succeeds on attempt 1 with no retry', async () => {
     const llm = new MockLlmClient([{ generate: { text: JSON.stringify({ value: 'ok' }) } }]);
-    const result = await remediate('test-step', llm, () => 'prompt', validate);
+    const result = await remediate('rivals', llm, () => 'prompt', validate);
     expect(result.ok).toBe(true);
     expect(result.attempts.length).toBe(1);
-    expect(result.attempts[0]).toEqual({ step: 'test-step', attemptNumber: 1, violation: null, succeeded: true });
+    expect(result.attempts[0]).toEqual({ step: 'rivals', attemptNumber: 1, violation: null, succeeded: true });
   });
 
   it('fails attempt 1, succeeds attempt 2, with the violation quoted back into the retry prompt', async () => {
@@ -29,7 +29,7 @@ describe('remediate() (FR-040, FR-041, FR-042, FR-043)', () => {
     ]);
     const promptsSeen: (string | undefined)[] = [];
     const result = await remediate(
-      'test-step',
+      'rivals',
       llm,
       (violation) => {
         promptsSeen.push(violation);
@@ -53,7 +53,7 @@ describe('remediate() (FR-040, FR-041, FR-042, FR-043)', () => {
       { generate: { text: JSON.stringify({ wrongField: 2 }) } },
       { generate: { text: JSON.stringify({ wrongField: 3 }) } },
     ]);
-    const result = await remediate('test-step', llm, () => 'prompt', validate, 2); // maxAttempts=2 -> 3 total calls
+    const result = await remediate('rivals', llm, () => 'prompt', validate, 2); // maxAttempts=2 -> 3 total calls
     expect(result.ok).toBe(false);
     expect(result.attempts.length).toBe(3);
     expect(result.attempts.every((a) => !a.succeeded)).toBe(true);
@@ -65,7 +65,7 @@ describe('remediate() (FR-040, FR-041, FR-042, FR-043)', () => {
       { generate: { text: 'not json at all' } },
       { generate: { text: JSON.stringify({ value: 'ok' }) } },
     ]);
-    const result = await remediate('test-step', llm, () => 'prompt', validate);
+    const result = await remediate('rivals', llm, () => 'prompt', validate);
     expect(result.ok).toBe(true);
     expect(result.attempts[0]!.violation).toContain('not valid JSON');
   });

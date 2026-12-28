@@ -7,14 +7,15 @@ import type { OriginFile } from '../files.js';
 import { ENGINE_VERSION } from '../../src/index.js';
 
 /**
- * The site's three page templates: the index, one page per claim, one page per
- * source. Pure functions of the evaluated data, so the same files always build
+ * The record pages: every record in tables, one page per claim, one page per
+ * source. The home page, with the answers as pictures, is app.ts. Pure functions of the evaluated data, so the same files always build
  * the same bytes (no timestamp anywhere: the commit that built a page is its
  * date).
  *
  * Layout on disk, which every link below assumes:
  *
  *   index.html
+ *   records.html
  *   claims/<claim-id>.html
  *   origins/<origin-id>.html
  *   data/<table>.jsonl
@@ -90,8 +91,12 @@ function page(title: string, body: Html): string {
   return htmlDocument(title, PAGE_STYLE, body);
 }
 
-function siteNav(prefix: string): Html {
-  return el('nav', { class: 'site' }, pageLink(`${prefix}index.html`, escapeText('← All claims')));
+function siteNav(prefix: string, claimId?: string): Html {
+  return el(
+    'nav',
+    { class: 'site' },
+    claimId ? pageLink(`${prefix}index.html#${claimId}`, escapeText('← Back to the answer')) : pageLink(`${prefix}records.html`, escapeText('← All the records')),
+  );
 }
 
 /** Claims that need this one, each with the role it plays for them. */
@@ -377,8 +382,12 @@ function renderEvidence(r: ClaimResult, data: DataResult, terms: Terms): Html {
 }
 
 function renderIndependence(r: ClaimResult): Html {
-  const map = r.verdict.dependenceMap;
-  if (!map || map.length === 0) return empty;
+  if (r.clusterOf.size === 0) return empty;
+  // The engine's dependence map lists only sources that share something. One that stands alone is a
+  // cluster of its own, so count from the clusters themselves.
+  const shared = r.verdict.dependenceMap ?? [];
+  const alone = [...r.clusterOf.keys()].filter((id) => !shared.some((c) => c.memberLineIds.includes(id)));
+  const map = [...shared, ...alone.map((id) => ({ memberLineIds: [id], channels: [] as string[] }))];
   const items = map.map((c) =>
     el(
       'li',
@@ -484,7 +493,7 @@ function renderScreens(r: ClaimResult, terms: Terms): Html {
 }
 
 /** A source a reader can recognise: the site it is on, and its record's own first sentence about it. */
-function describeSource(origin: OriginFile): { site: string; what: string } {
+export function describeSource(origin: OriginFile): { site: string; what: string } {
   const site = /^https?:\/\/(?:www\.)?([^/?#]+)/i.exec(origin.url)?.[1] ?? origin.id;
   const authored = /\*\*What it is:\*\*\s*([\s\S]*?)(?:\n\s*\n|\n\*\*|$)/.exec(origin.body)?.[1] ?? '';
   const what = authored.replace(/\s+/g, ' ').replace(/[*`]/g, '').split(/(?<=\.)\s(?=[A-Z])/)[0]!.trim();
@@ -566,7 +575,7 @@ export function renderClaimPage(r: ClaimResult, data: DataResult, options: SiteO
   const body = el(
     'main',
     {},
-    siteNav(UP),
+    siteNav(UP, claim.id),
     partOf,
     el(
       'header',
@@ -708,30 +717,10 @@ export function renderOriginPage(origin: OriginFile, data: DataResult, options: 
 
 export const DATASET_TABLES = ['claims', 'origins', 'citations', 'edges', 'verdicts'] as const;
 
-export function renderIndexPage(data: DataResult, options: SiteOptions): string {
+/** Every record in tables, for a reader who wants all of it. The home page is app.ts. */
+export function renderRecordsPage(data: DataResult, options: SiteOptions): string {
   const terms = new Terms();
   const all = [...data.results.values()].sort((a, b) => a.claim.id.localeCompare(b.claim.id));
-  // A point claim is reached from the claim it corrects, so it is not a separate starting place.
-  const roots = all.filter((r) => r.neededBy.length === 0 && r.pointOf.length === 0);
-
-  const rootCards = roots.map((r) => {
-    const subs = r.claim.needs.length;
-    return el(
-      'li',
-      { class: `card band-${r.verdict.band ?? 'none'}` },
-      pageLink(claimHref(r.claim.id, ''), escapeText(r.claim.restatement), { class: 'card-title' }),
-      el(
-        'p',
-        { class: 'card-meta' },
-        chip(r.verdict.band, terms),
-        escapeText(terms.plain(r.claim.type)),
-        subs ? escapeText(` · rests on ${subs} sub-${subs === 1 ? 'claim' : 'claims'}`) : empty,
-        pointMeta(r, data, terms, ''),
-        r.claim.protocolClean ? empty : el('span', { class: 'caveat-mark' }, escapeText(' · worked example, not protocol-clean')),
-      ),
-    );
-  });
-
   const claimRows = all.map((r) => {
     const links = [
       ...parentsOf(r, data).map((p) => pageLink(claimHref(p.id, ''), escapeText(p.restatement))),
@@ -770,28 +759,19 @@ export function renderIndexPage(data: DataResult, options: SiteOptions): string 
   const body = el(
     'main',
     {},
+    el('nav', { class: 'site' }, pageLink('index.html', escapeText('← Home'))),
     el(
       'header',
       {},
       el('p', { class: 'eyebrow' }, escapeText('Truthseeker')),
-      el('h1', {}, escapeText('Claims, and the evidence behind them')),
-      el(
-        'p',
-        {},
-        escapeText(
-          'Each claim here is assessed against its sources by a published protocol. The verdict, called a band, is computed by a deterministic rule engine from the written evidence record: no model chooses it, and it is never a score. Every record is a plain text file in a public git repository, so anyone can read exactly why a claim landed where it did, and propose a correction.',
-        ),
-      ),
-      el('p', {}, link(repoUrl, 'The project on GitHub')),
+      el('h1', {}, escapeText('All the records')),
     ),
-    el('h2', {}, escapeText('Claims')),
-    el('p', { class: 'group-note' }, escapeText('Start here. Each one opens its full record, and links to the sub-claims it rests on.')),
-    roots.length ? el('ul', { class: 'cards' }, join(rootCards)) : el('p', {}, escapeText('No claims yet.')),
-    fold('Every claim, including sub-claims', el(
+    el('h2', {}, escapeText('Every claim, including sub-claims')),
+    el(
       'div',
       { class: 'scroll-x' },
       el('table', {}, el('thead', {}, el('tr', {}, th('Claim'), th('Band'), th('Type'), th('Part of, or the point behind'))), el('tbody', {}, join(claimRows))),
-    )),
+    ),
     fold(
       'The sources',
       join([
@@ -816,5 +796,5 @@ export function renderIndexPage(data: DataResult, options: SiteOptions): string 
     el('ul', {}, join(DATASET_TABLES.map((t) => el('li', {}, pageLink(`data/${t}.jsonl`, escapeText(`${t}.jsonl`)))))),
     el('footer', {}, el('p', {}, escapeText(`Built by rule engine ${ENGINE_VERSION} from the data/ folder of the repository.`))),
   );
-  return page('Truthseeker claims', body);
+  return page('Truthseeker records', body);
 }

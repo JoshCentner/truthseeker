@@ -1,6 +1,7 @@
 import type { LlmClient } from './llm-client.js';
 import type { CandidateOrigin } from './types.js';
 import { partitionCandidates, type SourceScreening } from './source-policy.js';
+import { stepFor } from '../src-process/steps.js';
 
 /** Implementation-level parameters, not spec-level ambiguities (tasks.md T024's own note) —
  * the *shape* of the stopping condition is the accepted FR-011 clarification; these exact
@@ -41,17 +42,26 @@ export interface DiscoveryResult {
   excluded: SourceScreening[];
 }
 
-export async function discoverCandidates(claim: string, llm: LlmClient): Promise<DiscoveryResult> {
+/** A second look (src-process/checks.ts): what to skip, what to look for, and the step it is logged under. */
+export interface SecondLook {
+  known: string[];
+  ask: string;
+  step: string;
+  because: string;
+}
+
+export async function discoverCandidates(claim: string, llm: LlmClient, again?: SecondLook): Promise<DiscoveryResult> {
   const candidates: CandidateOrigin[] = [];
   const excluded: SourceScreening[] = [];
   let emptyAttempts = 0;
 
   while (emptyAttempts < MAX_EMPTY_ATTEMPTS) {
-    const alreadyFound = candidates.map((c) => c.url);
-    const prompt = buildSearchPrompt(claim, alreadyFound);
-    const response = await llm.generateWithSearch(prompt);
+    const alreadyFound = [...(again?.known ?? []), ...candidates.map((c) => c.url)];
+    const prompt = buildSearchPrompt(claim, alreadyFound) + (again ? `\n\n${again.ask}` : '');
+    const because = again?.because ?? (candidates.length ? 'Fewer than two separate sites so far.' : stepFor('search').when);
+    const response = await llm.generateWithSearch(prompt, { step: again?.step ?? 'search', because });
 
-    const seen = new Set([...candidates.map((c) => c.url), ...excluded.map((e) => e.url)]);
+    const seen = new Set([...alreadyFound, ...excluded.map((e) => e.url)]);
     const newUrls = response.groundingUrls.filter((url) => !seen.has(url));
     if (newUrls.length === 0) {
       emptyAttempts++;

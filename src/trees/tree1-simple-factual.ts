@@ -1,6 +1,7 @@
 import type { LedgerInput, ConditionRef, WarrantGrade, EvidenceLine } from '../schema/ledger.js';
 import { WARRANT_GRADE_ORDER } from '../schema/ledger.js';
-import type { NormalizedLedger } from '../normalize/index.js';
+import { normalize, type NormalizedLedger } from '../normalize/index.js';
+import { bandRank } from '../schema/bandOrder.js';
 import type { TreeResult } from './types.js';
 
 export type { TreeResult } from './types.js';
@@ -41,6 +42,27 @@ function compareSides(a: SideStrength, b: SideStrength): number {
 }
 
 /**
+ * Protocol, Tree 1: retracted support is load-bearing when the claim's band would have been lower
+ * without it. Everything retracted is taken away together: two withdrawn sources that could each
+ * stand in for the other would otherwise both look unneeded.
+ *
+ * Only "lower" counts. Removing a source can raise a band, when it was the link that made two
+ * others count as one, and a claim cannot fall because its evidence got stronger.
+ */
+function wasLoadBearing(input: LedgerInput, normalized: NormalizedLedger): boolean {
+  const gone = new Set(normalized.retractedSupport);
+  const bandOf = (ledger: LedgerInput) => bandRank(evaluateTree1(ledger, normalize(ledger)).band);
+  const asIfStanding: LedgerInput = { ...input, origins: input.origins.map((o) => (gone.has(o.id) ? { ...o, retracted: false } : o)) };
+  const asIfNeverFound: LedgerInput = {
+    ...input,
+    origins: input.origins.filter((o) => !gone.has(o.id)),
+    warrants: input.warrants.filter((w) => !gone.has(w.originId)),
+    diagnosticityEntries: input.diagnosticityEntries.filter((e) => !gone.has(e.lineOriginId)),
+  };
+  return bandOf(asIfNeverFound) < bandOf(asIfStanding);
+}
+
+/**
  * Tree 1 (simple factual claims). No model call anywhere in this path: every
  * branch is a fixed condition over the already-normalized ledger.
  *
@@ -71,8 +93,11 @@ export function evaluateTree1(input: LedgerInput, normalized: NormalizedLedger):
   });
 
   // A falsity finding takes priority over any burden finding.
-  if (normalized.hasRetractedOrigin) {
-    return refuted('T1-REFUTED', 'Tree 1: load-bearing origin retracted');
+  if (normalized.retractedSupport.length > 0) {
+    if (wasLoadBearing(input, normalized)) {
+      return refuted('T1-REFUTED', 'Tree 1: load-bearing origin retracted (the band was lower without it)');
+    }
+    met.push(cond('T1-RETRACTED-NOT-LOAD-BEARING', 'Step 2: retracted support dropped; the band was no lower without it'));
   }
   // Must stay above the Established and Probable gates.
   if (input.adversarialStatus === 'failed') {
@@ -82,7 +107,7 @@ export function evaluateTree1(input: LedgerInput, normalized: NormalizedLedger):
   const unsupported = (id: string, clause: string): TreeResult => ({
     band: 'unsupported',
     qualifier: null,
-    conditionsMet: [cond(id, clause)],
+    conditionsMet: [...met, cond(id, clause)],
     cappingConditions: [],
   });
 
@@ -96,19 +121,27 @@ export function evaluateTree1(input: LedgerInput, normalized: NormalizedLedger):
     return {
       band: 'contested',
       qualifier: 'insufficient_evidence',
-      conditionsMet: [cond('T1-ALL-NONDIAGNOSTIC', 'Tree 1: no diagnostic evidence survives (FR-023)')],
+      conditionsMet: [...met, cond('T1-ALL-NONDIAGNOSTIC', 'Tree 1: no diagnostic evidence survives (FR-023)')],
       cappingConditions: [cond('T1-CAP-NONDIAGNOSTIC', 'no line separates the claim from a live rival')],
     };
   }
 
-  const support = strengthOf(
-    diagnosticLines.filter((l) => l.diagnosticity.claim === 'consistent'),
-    normalized,
-  );
-  const counter = strengthOf(
-    diagnosticLines.filter((l) => l.diagnosticity.claim === 'inconsistent'),
-    normalized,
-  );
+  // Step 3: an interested party's testimony corroborates but never carries. So a
+  // side resting on nothing else gives way to a side something else carries, and
+  // the rule reads the same in both directions. With nothing carried against it,
+  // it keeps its small weight: it survived, so the claim is not Unsupported.
+  const linesMarked = (mark: 'consistent' | 'inconsistent'): EvidenceLine[] =>
+    diagnosticLines.filter((l) => l.diagnosticity.claim === mark);
+  const carried = (lines: EvidenceLine[]): boolean => lines.some((l) => !normalized.corroborationOnly.has(l.originId));
+  const givesWay = (side: EvidenceLine[], other: EvidenceLine[]): boolean => side.length > 0 && !carried(side) && carried(other);
+  const linesFor = linesMarked('consistent');
+  const linesAgainst = linesMarked('inconsistent');
+  const clause = (side: string): string =>
+    `Step 3: everything ${side} the claim is testimony from an interested party, which cannot carry a side alone`;
+  if (givesWay(linesFor, linesAgainst)) met.push(cond('T1-STAKE-ONLY-FOR', clause('for')));
+  if (givesWay(linesAgainst, linesFor)) met.push(cond('T1-STAKE-ONLY-AGAINST', clause('against')));
+  const support = strengthOf(givesWay(linesFor, linesAgainst) ? [] : linesFor, normalized);
+  const counter = strengthOf(givesWay(linesAgainst, linesFor) ? [] : linesAgainst, normalized);
   const hasCounter = counter.clusterCount > 0;
   const noSupport = support.clusterCount === 0;
   const sides = compareSides(counter, support);

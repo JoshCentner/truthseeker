@@ -1,10 +1,11 @@
 ---
-templateVersion: 0.4.0
+templateVersion: 0.6.0
 claimKind: origin
 id: nasa-earth-observatory-aster
 url: https://earthobservatory.nasa.gov/images/1455/great-wall-of-china
 retrieved: 2026-09-15
 retrievalStatus: retrieved
+opened: full
 status: current
 correctedFormOf: none
 startingGrade: physical_documentary
@@ -63,3 +64,9 @@ value above is the run's own, except `channelInstitution: nasa`, which the run n
 (contamination channels were not yet a pipeline step). It is keyed because this page and
 `nasa-chiao-iss-photo` come from the same institution, and counting them as independent would be
 the lenient error.
+
+## In plain words
+
+| Short name | Picture |
+|---|---|
+| Satellite picture | satellite |

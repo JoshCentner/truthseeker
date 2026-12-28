@@ -1,10 +1,11 @@
 ---
-templateVersion: 0.4.0
+templateVersion: 0.6.0
 claimKind: origin
 id: ubs-gwr-2026
 url: https://www.ubs.com/global/en/media/display-page-ndp/en-20260630-gwr-2026.html
 retrieved: 2026-10-07
 retrievalStatus: retrieved
+opened: full
 status: current
 correctedFormOf: none
 startingGrade: physical_documentary
@@ -60,3 +61,9 @@ estimate of global household wealth (the fact-check politifact-2016 relies on it
 UBS is a wealth manager and the release doubles as marketing; that interest is recorded per claim,
 not here. Strong.
 **Intent evidence if fabricator:** n/a.
+
+## In plain words
+
+| Short name | Picture |
+|---|---|
+| Bank wealth report, 2026 | report |

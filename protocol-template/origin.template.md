@@ -1,10 +1,11 @@
 ---
-templateVersion: 0.4.0
+templateVersion: 0.6.0
 claimKind: origin
 id: <origin-id: short kebab-case, unique across data/origins/; file name = <id>.md>
 url: <where the origin itself was fetched, not a downstream copy>
 retrieved: <YYYY-MM-DD>
 retrievalStatus: <retrieved | could_not_retrieve>
+opened: <full | part | no>
 status: <current | retracted | corrected>
 correctedFormOf: <none | origin-id this origin is the corrected version of>
 startingGrade: <re_testable | physical_documentary | contemporaneous_record | testimony | assertion>
@@ -30,6 +31,9 @@ FILL-IN RULES
   the row labels byte-for-byte; no `|` inside a cell.
 
 FIELD NOTES
+- opened: how much of the source itself was read here. full = all of it that bears on the claim; part = an
+  abstract, an extract, one table, or someone's account of it; no = could_not_retrieve. If an answer rests on a
+  source that was not read in full, the claim must say so in its section 10.
 - retrievalStatus could_not_retrieve: graded as bare assertion whatever startingGrade says.
 - status retracted: the line is removed (and a load-bearing retraction refutes). status corrected:
   this origin was superseded; cite the corrected one (whose correctedFormOf names this id). The
@@ -83,3 +87,12 @@ Record the grade in `reliability`.
 
 **Basis** (verified lookups only; domain-relevant where possible): <...>
 **Intent evidence if fabricator:** <...>
+
+## In plain words
+
+Optional: delete this section and the site shows the source's web address instead. The picture is one
+of photo, sum, satellite, report, check, laser or radio.
+
+| Short name | Picture |
+|---|---|
+| <what a reader would call it, in two to four words> | <photo / sum / satellite / report / check / laser / radio> |

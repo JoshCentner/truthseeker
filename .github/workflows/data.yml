@@ -24,6 +24,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The commit before too: main itself for a pull request, the last main for a push.
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -34,6 +37,10 @@ jobs:
       # Refuses any invalid record, and any band the committed lock does not record.
       # Fix with: npm run data -- evaluate, then commit data/verdicts.lock.json.
       - run: npm run data -- check
+      # Refuses a band that moved with no reason in data/band-changes.md.
+      - run: |
+          git show HEAD^1:data/verdicts.lock.json > /tmp/before.lock.json
+          npm run data -- moves /tmp/before.lock.json
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

@@ -6,6 +6,8 @@ import { DataError } from './files.js';
 import { evaluateData, lockFor, compareLock, LOCK_FILE, type DataLock, type DataResult } from './evaluate.js';
 import { renderSite, writeSite } from './site/build.js';
 import { saveRun, SaveRunError } from './from-run.js';
+import { recordProblems, unexplainedMoves } from './checks.js';
+import { workingOf } from './working.js';
 
 /**
  * The data tool. No network, no key, no cost.
@@ -13,6 +15,8 @@ import { saveRun, SaveRunError } from './from-run.js';
  *   id "<restatement>"   print the claim id (and file name) a restatement derives
  *   check [dir]          validate everything; report claims whose band is stale. Writes nothing.
  *   evaluate [dir]       validate, evaluate, write the lock (data/verdicts.lock.json)
+ *   working <claim-id>   every step behind one claim's answer, in order
+ *   moves <old-lock>     claims whose band differs from an older lock with no reason in data/band-changes.md
  *   import <run.json>    write a completed pipeline run into data/ (and the lock)
  *   build [dir] [out]    check, then write the site and the dataset (default out: dist-site)
  *
@@ -29,6 +33,8 @@ function usage(): never {
   console.error('Usage: npm run data -- id "<restatement>"');
   console.error('       npm run data -- check [data-dir]');
   console.error('       npm run data -- evaluate [data-dir]');
+  console.error('       npm run data -- working <claim-id>');
+  console.error('       npm run data -- moves <old-lock.json>');
   console.error('       npm run data -- import <run.json> [data-dir]');
   console.error('       npm run data -- build [data-dir] [out-dir]');
   process.exit(EXIT.usage);
@@ -100,6 +106,28 @@ if (command === 'import') {
   }
   process.exit(EXIT.ok);
 }
+if (command === 'working' || command === 'moves') {
+  if (!rest[0]) usage();
+  const data = evaluateOrExit(path.resolve('data'));
+  if (command === 'moves') {
+    const old = readLock(rest[0]);
+    if (!old) usage();
+    const missing = unexplainedMoves(data, old);
+    console.log(missing.length ? missing.join('\n') : 'every band that moved has a reason');
+    process.exit(missing.length ? EXIT.invalid : EXIT.ok);
+  }
+  const r = data.results.get(rest[0]);
+  if (!r) {
+    console.error(`no claim "${rest[0]}"`);
+    process.exit(EXIT.invalid);
+  }
+  console.log(`${r.claim.restatement.trim()}\n${r.verdict.band ?? 'no band'}\n`);
+  for (const w of workingOf(r, data)) {
+    console.log(`${w.step.name}  [${w.how}]`);
+    for (const line of w.found) console.log(`   ${line}`);
+  }
+  process.exit(EXIT.ok);
+}
 if (command !== 'evaluate' && command !== 'check' && command !== 'build') usage();
 
 const dirArg = rest[0] ?? 'data';
@@ -114,6 +142,11 @@ if (command === 'evaluate') {
   process.exit(EXIT.ok);
 }
 
+const unsaid = recordProblems(result);
+if (unsaid.length) {
+  console.error(`${unsaid.length} check(s) not answered in the record:\n${unsaid.map((p) => `  - ${p}`).join('\n')}`);
+  process.exit(EXIT.invalid);
+}
 const dirty = reportStaleness(result, lockFile, dirArg);
 if (command === 'check' || dirty) process.exit(dirty ? EXIT.stale : EXIT.ok);
 

@@ -1,5 +1,7 @@
 import type { LlmClient } from './llm-client.js';
 import type { RemediationAttempt } from './types.js';
+import { stepFor } from '../src-process/steps.js';
+import { RETRY } from '../src-process/report.js';
 
 /**
  * FR-042, research.md §9: a conservative starting constant, not yet informed
@@ -32,7 +34,8 @@ export async function remediate<T>(
 
   for (let attemptNumber = 1; attemptNumber <= maxAttempts + 1; attemptNumber++) {
     const prompt = buildPrompt(violation);
-    const response = await llm.generate(prompt);
+    const because = violation ? `${RETRY}the last reply was refused because ${violation}` : stepFor(step).when;
+    const response = await llm.generate(prompt, { step, because });
 
     let parsed: unknown;
     let parseViolation: string | null = null;

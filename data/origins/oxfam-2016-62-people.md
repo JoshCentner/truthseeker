@@ -1,10 +1,11 @@
 ---
-templateVersion: 0.4.0
+templateVersion: 0.6.0
 claimKind: origin
 id: oxfam-2016-62-people
 url: https://www.oxfam.org/en/press-releases/62-people-own-same-half-world-reveals-oxfam-davos-report
 retrieved: 2026-10-07
 retrievalStatus: retrieved
+opened: full
 status: current
 correctedFormOf: none
 startingGrade: re_testable
@@ -56,3 +57,9 @@ negative wealth (top 1% share 50.1% vs 49.8% excluding debt). Re-runnable.
 
 **Basis:** as oxfam-2015-80-people. The later self-revision is disclosed good-faith error. Mixed.
 **Intent evidence if fabricator:** n/a.
+
+## In plain words
+
+| Short name | Picture |
+|---|---|
+| Oxfam report, 2016 | report |

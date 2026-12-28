@@ -1,10 +1,11 @@
 ---
-templateVersion: 0.4.0
+templateVersion: 0.6.0
 claimKind: origin
 id: nasa-chiao-iss-photo
 url: https://www.nasa.gov/vision/space/workinginspace/great_wall.html
 retrieved: 2026-09-16
 retrievalStatus: retrieved
+opened: full
 status: current
 correctedFormOf: none
 startingGrade: physical_documentary
@@ -62,3 +63,9 @@ photograph and named the photographer.
 Migrated on 2026-11-22 from the stored manual run (`tools/manual-run/transcripts/great-wall/`). Every
 value above is the run's own, except `channelInstitution: nasa`, which the run never assessed. See
 `nasa-earth-observatory-aster` for why it is keyed.
+
+## In plain words
+
+| Short name | Picture |
+|---|---|
+| Astronaut's photo | photo |

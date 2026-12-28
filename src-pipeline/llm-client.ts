@@ -1,4 +1,5 @@
 import { GoogleGenAI } from '@google/genai';
+import type { CallContext } from '../src-process/log.js';
 
 // ---------------------------------------------------------------------------
 // T005: the interface every other module in this feature depends on. Nothing
@@ -6,10 +7,17 @@ import { GoogleGenAI } from '@google/genai';
 // whole orchestration testable without a real key or network access.
 // ---------------------------------------------------------------------------
 
+/** What the provider says a call used. Absent when it does not say. */
+export interface TokenUse {
+  in: number;
+  out: number;
+}
+
 export interface LlmClient {
   readonly modelId: string;
-  generate(prompt: string): Promise<{ text: string }>;
-  generateWithSearch(prompt: string): Promise<{ text: string; groundingUrls: string[] }>;
+  /** `context` names the step and why it ran, for the process log (src-process/log.ts). The model never sees it. */
+  generate(prompt: string, context?: CallContext): Promise<{ text: string; tokens?: TokenUse }>;
+  generateWithSearch(prompt: string, context?: CallContext): Promise<{ text: string; groundingUrls: string[]; tokens?: TokenUse }>;
 }
 
 /** Thrown by GeminiLlmClient specifically for an authorization failure (FR-010) — the
@@ -81,19 +89,19 @@ export class GeminiLlmClient implements LlmClient {
     this.client = new GoogleGenAI({ apiKey });
   }
 
-  async generate(prompt: string): Promise<{ text: string }> {
+  async generate(prompt: string): Promise<{ text: string; tokens?: TokenUse }> {
     try {
       const response = await this.client.models.generateContent({
         model: this.modelId,
         contents: prompt,
       });
-      return { text: response.text ?? '' };
+      return { text: response.text ?? '', ...tokensOf(response.usageMetadata) };
     } catch (err) {
       throw translateError(err);
     }
   }
 
-  async generateWithSearch(prompt: string): Promise<{ text: string; groundingUrls: string[] }> {
+  async generateWithSearch(prompt: string): Promise<{ text: string; groundingUrls: string[]; tokens?: TokenUse }> {
     try {
       const response = await this.client.models.generateContent({
         model: this.modelId,
@@ -104,11 +112,17 @@ export class GeminiLlmClient implements LlmClient {
       const groundingUrls = chunks
         .map((c) => c.web?.uri)
         .filter((u): u is string => typeof u === 'string');
-      return { text: response.text ?? '', groundingUrls };
+      return { text: response.text ?? '', groundingUrls, ...tokensOf(response.usageMetadata) };
     } catch (err) {
       throw translateError(err);
     }
   }
+}
+
+/** Thinking tokens are billed as output, so they are counted there. */
+function tokensOf(usage: { promptTokenCount?: number; candidatesTokenCount?: number; thoughtsTokenCount?: number } | undefined): { tokens?: TokenUse } {
+  if (usage?.promptTokenCount === undefined) return {};
+  return { tokens: { in: usage.promptTokenCount, out: (usage.candidatesTokenCount ?? 0) + (usage.thoughtsTokenCount ?? 0) } };
 }
 
 /** FR-010: an authorization failure MUST be distinguishable from every other

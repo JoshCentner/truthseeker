@@ -1,5 +1,5 @@
 import type { LedgerInput, EvidenceLine, Cluster, ContaminationChannel, Rival } from '../schema/ledger.js';
-import { gradeWarrant, survives } from './weight.js';
+import { corroboratesOnly, gradeWarrant, survives } from './weight.js';
 import { buildClusters, buildDependenceMap } from './clusters.js';
 import { markRivalsRebutted, computeDiagnosticity } from './diagnosticity.js';
 
@@ -10,8 +10,14 @@ export interface NormalizedLedger {
   clusters: Cluster[];
   dependenceMap: { clusterId: string; channels: ContaminationChannel[]; memberLineIds: string[] }[];
   rivals: Rival[];
-  /** True when a load-bearing origin was retracted, per FR-032's Refuted condition. */
-  hasRetractedOrigin: boolean;
+  /**
+   * Retracted origins that were marked for the claim. Tree 1 decides whether the claim depended on
+   * them. A retracted origin on any other side is only dropped (protocol Step 2): losing evidence
+   * against a claim cannot show the claim false.
+   */
+  retractedSupport: string[];
+  /** Surviving origins that may corroborate a side but never carry one (Step 3, interested party). */
+  corroborationOnly: Set<string>;
 }
 
 export function normalize(input: LedgerInput): NormalizedLedger {
@@ -21,7 +27,9 @@ export function normalize(input: LedgerInput): NormalizedLedger {
     return gradeWarrant(origin, warrant);
   });
 
-  const hasRetractedOrigin = input.origins.some((o) => o.retracted);
+  const retractedSupport = input.origins
+    .filter((o) => o.retracted && input.diagnosticityEntries.some((e) => e.lineOriginId === o.id && e.against === 'claim' && e.mark === 'consistent'))
+    .map((o) => o.id);
   const gradedWarrants = gradedOrNull.filter((g): g is NonNullable<typeof g> => g !== null);
 
   const survivingWarrants = gradedWarrants.filter((w) => survives(w.finalGrade));
@@ -52,6 +60,7 @@ export function normalize(input: LedgerInput): NormalizedLedger {
     clusters,
     dependenceMap,
     rivals: ratedRivals,
-    hasRetractedOrigin,
+    retractedSupport,
+    corroborationOnly: new Set(survivingWarrants.filter(corroboratesOnly).map((w) => w.originId)),
   };
 }

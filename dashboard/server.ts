@@ -5,7 +5,7 @@ import { handleTree, type TreeOptions } from './tree-handler.js';
 import { runWithProgress } from './run-with-progress.js';
 import { startEventStream, writeEvent } from './sse.js';
 import type { RunRequest } from './types.js';
-import type { LlmClient } from '../src-pipeline/index.js';
+import { readRunLog, type LlmClient } from '../src-pipeline/index.js';
 
 const PORT = Number(process.env.DASHBOARD_SERVER_PORT ?? 3001);
 
@@ -71,7 +71,7 @@ async function handleRun(req: IncomingMessage, res: ServerResponse, llm?: LlmCli
   let saved: { files: string[] } | { error: string } | undefined;
   if (saveTo && result.kind === 'completed') {
     try {
-      saved = saveRun(result.ledger, result.trace, saveTo);
+      saved = saveRun(result.ledger, result.trace, saveTo, await readRunLog(result.trace.runId));
     } catch (err) {
       saved = { error: err instanceof Error ? err.message : String(err) };
     }

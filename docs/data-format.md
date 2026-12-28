@@ -42,6 +42,8 @@ always produce identical bytes.
 | `point` | id of the claim stating this claim's point with figures the evidence supports, or null. Banded separately; it never feeds this claim's band |
 | `quantity` | `{name, unit, claimedValue}` for a claim that states a figure (`claimedValue` null when it states only a bound), or null |
 | `rivals` | `[{id, statement, plausibility}]`; plausibility null for rivals marked n/a |
+| `plain` | `{said, why, elses, changes, sources: [{originId, says}]}`: the plain retelling shown on the site, or null when none is written |
+| `framing` | `[{ask, said, checked}]`: what the claim leaves out as people say it, and how it was checked. Four rows on every causal claim, else usually empty |
 | `sourceFile` | the Markdown file this row came from |
 
 ### origins.jsonl
@@ -50,11 +52,13 @@ always produce identical bytes.
 |---|---|
 | `id`, `url`, `retrieved` | identity, where it was fetched, and when (YYYY-MM-DD) |
 | `retrievalStatus` | `retrieved` or `could_not_retrieve` (counted as a bare assertion) |
+| `opened` | How much of the source was read for the record: `full`, `part` (an abstract, an extract, one table, or an account of it) or `no` |
 | `status`, `correctedFormOf` | `current`, `retracted` or `corrected`, and the id it corrects |
 | `startingGrade` | `re_testable`, `physical_documentary`, `contemporaneous_record`, `testimony`, `assertion` |
 | `reliability` | `strong`, `mixed`, `unknown`, `poor`, `fabricator` |
 | `channels` | `{data, method, institution, motive}`: sources sharing any key count as one cluster |
 | `downgrades`, `upgrades` | fired triggers and verified upgrades, each with its named mechanism |
+| `plain` | `{name, picture}`: the short name and picture shown on the site, or null |
 | `sourceFile` | the Markdown file this row came from |
 
 ### citations.jsonl

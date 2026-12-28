@@ -1,53 +1,95 @@
 {
   "lockVersion": 1,
   "readerVersion": "0.4.0",
-  "engineVersion": "0.4.0",
+  "engineVersion": "0.7.0",
   "schemaVersion": "0.2.0",
   "claims": {
+    "a-spacecraft-from-the-apollo-11-mission-landed-04e3af6f": {
+      "inputHash": "27846b8f7efe94f9e07d79e64a0023cf708a97184ee158aa5341c8c37dce8d3b",
+      "band": "established",
+      "qualifier": null,
+      "tree": "tree1_simple_factual",
+      "refusalReason": null
+    },
     "fewer-than-100-of-the-world-s-richest-people-86c53337": {
-      "inputHash": "f6de7a5b5fd8988b0489e0bb33360454606f902c90d65d16e6b644aa1cf35998",
-      "band": "unsupported",
+      "inputHash": "40835ed9f52bbbedf6f49ddb18a636ed3426f9c5187c01e042454dbc7a0834a8",
+      "band": "contested",
+      "qualifier": "insufficient_evidence",
+      "tree": "aggregation",
+      "refusalReason": null
+    },
+    "humans-landed-on-the-moon-in-1969-ba911e9f": {
+      "inputHash": "ca4645eb42fb06fd27ab997bd8f7f8e7ee91623d0dd0a221f4a2150057cfcb6f",
+      "band": "established",
       "qualifier": null,
       "tree": "aggregation",
       "refusalReason": null
     },
     "in-2016-80-of-the-world-s-wealth-was-owned-by-020e0082": {
-      "inputHash": "da505dbf2f9d2b3f843871f6aac1313052e5776a0ccb9ab0e570d7dfe550aa12",
+      "inputHash": "e343b7e38cf28e2f8488ac7ef83b6afddcf6e046ff107fdffbeb1863ba8279b0",
       "band": "doubtful",
       "qualifier": null,
       "tree": "aggregation",
       "refusalReason": null
     },
     "in-2016-80-people-together-owned-80-of-the-e390ee93": {
-      "inputHash": "5dfd02cbff5a70bb9b0565255e1e4128f1d3430831e7a70cc79320eae50421d2",
+      "inputHash": "ca6887e65bfe9beacefb3285b5f12007004bac7068d5c18a99e7be59bb782aed",
       "band": "doubtful",
       "qualifier": "doubtful_no_surviving_support",
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
     "in-2016-fewer-than-100-of-the-world-s-richest-d619ab8d": {
-      "inputHash": "3ff39e9e713f3abeea69986304e55fd836cd04cf23ff0cc9669e2a7ea1c32027",
+      "inputHash": "1ade7e2dc5e1e26a331bfe031105e79ee9500fc83ad062e2369b02384180d74f",
       "band": "contested",
       "qualifier": "insufficient_evidence",
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
     "in-2026-8-people-together-own-80-of-the-world-s-bcb97579": {
-      "inputHash": "02986b21c3492f87da96a3cf90002178603283b8874096e5b0f1a447cd2b5566",
+      "inputHash": "7bffdbdf6feda3f5fa437d53f88cb95073b4eb4c6b2865e858730a312f55fc8b",
       "band": "doubtful",
       "qualifier": "doubtful_no_surviving_support",
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
     "in-2026-fewer-than-100-of-the-world-s-richest-df5e3df1": {
-      "inputHash": "fcc6d4f6f1345a4a17b1c5fbead6dec9c2e2a91acbfe1eb3ac35fd84c828de04",
-      "band": "unsupported",
+      "inputHash": "b7282b8491f95931aafb146e405642e0ed4557ecc3b18ec8ba5134e533dc2608",
+      "band": "contested",
+      "qualifier": "insufficient_evidence",
+      "tree": "tree1_simple_factual",
+      "refusalReason": null
+    },
+    "people-walked-on-the-surface-of-the-moon-in-1969-846c7cac": {
+      "inputHash": "d96b6b8fc21c2aa31df12f38e5e20b3a2036b9d29c7580c80fe2082f9cb235b9",
+      "band": "established",
       "qualifier": null,
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
+    "people-who-smoke-cigarettes-get-lung-cancer-f282eba6": {
+      "inputHash": "d4c64f70d308834739f5bf5bfb7e7c91b607e91f903e00fe1945d8c31d78fcc4",
+      "band": "established",
+      "qualifier": null,
+      "tree": "tree1_simple_factual",
+      "refusalReason": null
+    },
+    "smoking-cigarettes-for-years-makes-a-person-f61420be": {
+      "inputHash": "20411be3c6884524de2df6d1d9df9474842021dd6f83ac2e7c74c6c55b4d69bf",
+      "band": "probable",
+      "qualifier": null,
+      "tree": "tree2_causal",
+      "refusalReason": null
+    },
+    "the-apollo-11-moonwalk-broadcast-could-not-have-1c770f7d": {
+      "inputHash": "2f745e2c4ca0faeb705604f4ffa2a4cf2b36d7859f870e8ed6a51adf3fdba738",
+      "band": "contested",
+      "qualifier": "insufficient_evidence",
+      "tree": "tree1_simple_factual",
+      "refusalReason": null
+    },
     "the-great-wall-of-china-is-visible-from-space-3df4fb19": {
-      "inputHash": "462d85370c58ef116b9643bd7fca556099fc603cb42a9bb81f877c782ca85dcd",
+      "inputHash": "474b05e809178ae6f35a2d2b55877a8bab9735d215a162a6501e57f3d68862e7",
       "band": "doubtful",
       "qualifier": "doubtful_no_surviving_support",
       "tree": "tree1_simple_factual",

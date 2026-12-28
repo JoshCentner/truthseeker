@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { DataResult } from '../evaluate.js';
 import { buildDataset, toJsonl } from '../export.js';
-import { renderClaimPage, renderIndexPage, renderOriginPage, DATASET_TABLES, type SiteOptions } from './pages.js';
+import { renderHomePage } from './app.js';
+import { renderClaimPage, renderRecordsPage, renderOriginPage, DATASET_TABLES, type SiteOptions } from './pages.js';
 
 /**
  * Renders the whole site into memory: path (relative to the site root) to file
@@ -11,7 +12,8 @@ import { renderClaimPage, renderIndexPage, renderOriginPage, DATASET_TABLES, typ
  */
 export function renderSite(data: DataResult, options: SiteOptions): Map<string, string> {
   const files = new Map<string, string>();
-  files.set('index.html', renderIndexPage(data, options));
+  files.set('index.html', renderHomePage(data, options));
+  files.set('records.html', renderRecordsPage(data, options));
   for (const r of [...data.results.values()].sort((a, b) => a.claim.id.localeCompare(b.claim.id))) {
     files.set(`claims/${r.claim.id}.html`, renderClaimPage(r, data, options));
   }

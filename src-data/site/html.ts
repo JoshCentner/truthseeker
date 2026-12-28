@@ -9,8 +9,9 @@
  * passing through silently. This module inverts that. It can only emit tags
  * whose names appear in ALLOWED_TAGS below, with attributes whose names appear
  * in ALLOWED_ATTRS, and it escapes every piece of text on the way in. To emit a
- * <script> the code would have to contain a line emitting a <script>, and there
- * is no such line.
+ * <script> the code would have to contain a line emitting a <script>. There is
+ * one, SITE_SCRIPT below: fixed text, on the home page only, with no
+ * value from any record in it. el() still cannot make one.
  *
  * That single mechanism covers FR-027a (strip raw HTML), FR-027b (escape
  * run-record strings) and FR-027d (no executable content) at once, rather than
@@ -37,7 +38,7 @@ const ALLOWED_TAGS = new Set([
 
 /** Attributes a generated page may carry. Note the absence of every `on*`
  * handler, `style`, `src`, and anything else that can execute or fetch. */
-const ALLOWED_ATTRS = new Set(['class', 'id', 'href', 'lang', 'charset', 'name', 'content', 'title', 'colspan', 'scope']);
+const ALLOWED_ATTRS = new Set(['class', 'id', 'href', 'lang', 'charset', 'name', 'content', 'title', 'colspan', 'scope', 'tabindex']);
 
 const VOID_TAGS = new Set(['meta', 'br', 'hr']);
 
@@ -84,12 +85,12 @@ export function isSafeHref(raw: string): boolean {
 
 /**
  * A link between two pages of the generated site: an optional single `../`,
- * at most one folder, a kebab-case file name, and an optional fragment. Claim
+ * at most one folder, a kebab-case file name, and an optional fragment; or a fragment alone. Claim
  * and origin ids are kebab-case by construction (identity.ts, files.ts), so
  * every legitimate internal link matches and nothing a contributor writes can
  * widen it: no scheme, no `//`, no query, no traversal past the site root.
  */
-const LOCAL_PAGE = /^(\.\.\/)?([a-z0-9-]+\/)?[a-z0-9-]+\.(html|jsonl)(#[a-z0-9-]+)?$/;
+const LOCAL_PAGE = /^((\.\.\/)?([a-z0-9-]+\/)?[a-z0-9-]+\.(html|jsonl)(#[a-z0-9-]+)?|#[a-z0-9-]+)$/;
 
 export function isLocalPageHref(raw: string): boolean {
   return LOCAL_PAGE.test(raw);
@@ -176,3 +177,135 @@ export function document(title: string, styleCss: string, body: Html): string {
   ]);
   return `<!doctype html>\n${el('html', { lang: 'en' }, el('head', {}, head), el('body', {}, body))}\n`;
 }
+
+/** The complete set of drawing tags. No <image>, <use>, <a>, <foreignObject> or <animate>: none can load or run anything. */
+const SVG_TAGS = new Set(['svg', 'g', 'path', 'ellipse', 'circle']);
+const SVG_ATTRS = new Set([
+  'class', 'viewBox', 'preserveAspectRatio', 'width', 'height', 'd', 'cx', 'cy', 'r', 'rx', 'ry', 'transform',
+  'fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin', 'stroke-opacity', 'opacity',
+]);
+/** Numbers, path letters, names and #colours. No colon, quote or angle bracket, so no URL and no markup. */
+const SVG_VALUE = /^[#\w\s.,()-]*$/;
+
+/**
+ * Constructs one drawing element. The stones are the only pictures on the site and are drawn by this
+ * code, so nothing a contributor writes becomes an attribute here; it throws if that ever changes.
+ */
+export function svg(tag: string, attrs: Record<string, string | number>, ...children: Html[]): Html {
+  if (!SVG_TAGS.has(tag)) throw new Error(`html.svg: tag "${tag}" is not in the allowlist`);
+  const rendered = Object.entries(attrs)
+    .map(([name, value]) => {
+      if (!SVG_ATTRS.has(name)) throw new Error(`html.svg: attribute "${name}" is not in the allowlist`);
+      if (!SVG_VALUE.test(String(value))) throw new Error(`html.svg: refusing value for ${name}: ${value}`);
+      return ` ${name}="${value}"`;
+    })
+    .join('');
+  // Every picture has its meaning in words beside it, so a screen reader skips the drawing.
+  const hide = tag === 'svg' ? ' aria-hidden="true" focusable="false"' : '';
+  return asHtml(`<${tag}${rendered}${hide}>${children.join('')}</${tag}>`);
+}
+
+const PLAIN_ID = /^[a-z0-9-]+$/;
+
+/** A button that shows one hidden part of the page. It can name that part and nothing else. */
+export function tapButton(className: string, controls: string, ...children: Html[]): Html {
+  if (!PLAIN_ID.test(controls) || !/^[a-z -]+$/.test(className)) throw new Error(`html.tapButton: bad id or class: ${controls}`);
+  return asHtml(`<button type="button" class="${className}" aria-expanded="false" aria-controls="${controls}">${children.join('')}</button>`);
+}
+
+/** Puts back what a tapButton replaced. */
+export function closeButton(child: Html): Html {
+  return asHtml(`<button type="button" class="shut" aria-label="Close">${child}</button>`);
+}
+
+/** The switched-off box for a new claim. Fixed markup with no value from any record. */
+export const CLOSED_CLAIM_BOX = asHtml(
+  '<input class="own" type="text" disabled aria-label="Test your own claim (switched off on this website)" placeholder="Test your own claim">',
+);
+
+/** The search field and the list it filters. */
+export function claimPicker(list: Html): Html {
+  return asHtml(
+    '<div class="pick"><input id="claim-search" type="search" autocomplete="off" aria-label="Pick a claim we have checked" aria-controls="claim-list" placeholder="Pick a claim we\u2019ve checked">' +
+      list +
+      '<p id="claim-none" hidden>No claim matches. Try another word.</p></div>',
+  );
+}
+
+/**
+ * The home page's one script: it filters the claim list as you type, swaps a tapped stone's story in
+ * for the reason, and moves to the top when the view changes. It only shows and hides what is already
+ * on the page: no network, no storage, and it never writes markup. Which view is showing is the
+ * address's #fragment and plain CSS, so without this script every claim still opens and every story
+ * is simply on show.
+ */
+export const SITE_SCRIPT = `(function () {
+  document.documentElement.className = 'js';
+  var box = document.getElementById('claim-search');
+  var list = document.getElementById('claim-list');
+  var none = document.getElementById('claim-none');
+  var items = Array.prototype.slice.call(list.children);
+  function show(open) {
+    var words = box.value.toLowerCase().split(' ').filter(Boolean);
+    var hits = items.filter(function (item) {
+      var text = item.textContent.toLowerCase();
+      var hit = words.every(function (word) { return text.indexOf(word) !== -1; });
+      item.hidden = !hit;
+      return hit;
+    });
+    list.hidden = !open || hits.length === 0;
+    none.hidden = !open || hits.length > 0;
+    box.closest('.low').classList.toggle('open', open);
+    return hits;
+  }
+  show(false);
+  ['focus', 'click', 'input'].forEach(function (name) { box.addEventListener(name, function () { show(true); }); });
+  box.closest('.pick').addEventListener('keydown', function (event) {
+    var links = items.filter(function (item) { return !item.hidden; }).map(function (item) { return item.querySelector('a'); });
+    var at = links.indexOf(document.activeElement);
+    if (event.key === 'Escape') { box.focus(); show(false); }
+    if (event.key === 'Enter' && document.activeElement === box && links.length) links[0].click();
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      (links[at + (event.key === 'ArrowDown' ? 1 : -1)] || box).focus();
+    }
+  });
+  function reset(view) {
+    view.classList.remove('told');
+    Array.prototype.forEach.call(view.querySelectorAll('.stone'), function (stone) { stone.setAttribute('aria-expanded', 'false'); });
+    Array.prototype.forEach.call(view.querySelectorAll('.story'), function (story) { story.classList.remove('on'); });
+  }
+  document.addEventListener('click', function (event) {
+    if (!event.target.closest('.pick')) show(false);
+    var stone = event.target.closest('.stone');
+    var shut = event.target.closest('.shut');
+    if (!stone && !shut) return;
+    var view = event.target.closest('.view');
+    var was = stone && stone.getAttribute('aria-expanded') === 'true';
+    var from = view.querySelector('.stone[aria-expanded="true"]');
+    reset(view);
+    if (shut && from) from.focus();
+    if (!stone || was) return;
+    var story = document.getElementById(stone.getAttribute('aria-controls'));
+    stone.setAttribute('aria-expanded', 'true');
+    story.classList.add('on');
+    view.classList.add('told');
+    var place = story.getBoundingClientRect();
+    if (place.bottom > innerHeight) scrollBy(0, Math.min(place.bottom - innerHeight + 16, place.top - 120));
+  });
+  function arrive() {
+    box.value = '';
+    show(false);
+    var view = document.getElementById(location.hash.slice(1)) || document.getElementById('home');
+    if (!view.classList.contains('view')) return;
+    reset(view);
+    scrollTo(0, 0);
+    var title = view.querySelector('h1');
+    document.title = view.id === 'home' ? 'Truthseeker: is it true?' : title.textContent + ' - Truthseeker';
+    title.focus({ preventScroll: true });
+  }
+  addEventListener('hashchange', arrive);
+  if (location.hash) arrive();
+})();`;
+
+export const siteScript = (): Html => asHtml(`<script>${SITE_SCRIPT}</script>`);

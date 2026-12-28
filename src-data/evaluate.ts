@@ -1,4 +1,7 @@
 import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { parseLog, verifyLog, type LogEntry } from '../src-process/log.js';
 import {
   evaluate,
   aggregate,
@@ -41,6 +44,10 @@ export interface ClaimResult {
   pointOf: string[];
   /** What the surviving evidence says the claim's figure is; null when the claim states none. */
   supported: SupportedRange | null;
+  /** Each source that survives the engine's grading, and the cluster it counts in. Empty when aggregated. */
+  clusterOf: Map<string, string>;
+  /** Sources that fit the claim and a rival nobody has ruled out, so the engine leaves them out of the band. */
+  fitsRival: Set<string>;
 }
 
 /**
@@ -64,15 +71,21 @@ export interface SupportedRange {
 }
 
 /**
- * Reads survival and clustering from the engine's own normalisation, so the range uses exactly
- * the evidence the band used. normalize() is internal to the engine; it is called here, not
+ * Reads survival and clustering from the engine's own normalisation, so the range and the site use
+ * exactly the evidence the band used. normalize() is internal to the engine; it is called here, not
  * re-implemented, because a second copy of the survival rule could drift from the first.
  */
-function supportedRange(claim: ClaimFile, ledger: LedgerInput): SupportedRange | null {
+function survivingClusters(ledger: LedgerInput): Map<string, string> {
+  return new Map(normalize(ledger).survivingLines.map((l) => [l.originId, l.clusterId ?? l.originId]));
+}
+
+function fittingRival(ledger: LedgerInput): Set<string> {
+  return new Set(normalize(ledger).survivingLines.filter((l) => l.nonDiagnostic).map((l) => l.originId));
+}
+
+function supportedRange(claim: ClaimFile, clusterOf: Map<string, string>): SupportedRange | null {
   const q = claim.quantity;
   if (!q) return null;
-  const normalized = normalize(ledger);
-  const clusterOf = new Map(normalized.survivingLines.map((l) => [l.originId, l.clusterId ?? l.originId]));
   const counted = q.values.filter((v) => clusterOf.has(v.originId)).map((v) => ({ ...v, clusterId: clusterOf.get(v.originId)! }));
   const excluded = q.values.filter((v) => !clusterOf.has(v.originId));
   const lows = counted.map((v) => v.low);
@@ -97,6 +110,8 @@ export interface DataResult {
   results: Map<string, ClaimResult>;
   /** Origins no claim cites. Not an error; reported so dead files are noticed. */
   uncitedOrigins: string[];
+  /** Process logs stored beside the records, by claim id. Whole and unedited, or the data is refused. */
+  logs: Map<string, LogEntry[]>;
 }
 
 const sha256 = (s: string) => createHash('sha256').update(s, 'utf8').digest('hex');
@@ -244,6 +259,20 @@ function buildLedger(claim: ClaimFile, origins: Map<string, OriginFile>, bands: 
   };
 }
 
+function readLogs(dir: string, files: DataFiles, problems: string[]): Map<string, LogEntry[]> {
+  const folder = path.join(dir, 'logs');
+  const logs = new Map<string, LogEntry[]>();
+  for (const name of fs.existsSync(folder) ? fs.readdirSync(folder).filter((n) => n.endsWith('.jsonl')).sort() : []) {
+    const id = name.replace(/\.jsonl$/, '');
+    const entries = parseLog(fs.readFileSync(path.join(folder, name), 'utf8').replace(/\r\n/g, '\n'));
+    const broken = verifyLog(entries);
+    if (!files.claims.has(id)) problems.push(`${dir}/logs/${name}: no claim with this id`);
+    if (broken.length) problems.push(`${dir}/logs/${name}: edited or incomplete at entry ${broken.join(', ')}`);
+    logs.set(id, entries);
+  }
+  return logs;
+}
+
 function refusal(reason: string): Verdict {
   return {
     band: null,
@@ -269,6 +298,7 @@ export function evaluateData(dir: string): DataResult {
   const files = readDataFiles(dir);
   const problems = [...files.problems];
   const order = topologicalOrder(files, problems);
+  const logs = readLogs(dir, files, problems);
   if (problems.length > 0) throw new DataError(problems);
 
   const { claims, origins } = files;
@@ -315,6 +345,8 @@ export function evaluateData(dir: string): DataResult {
       verdict = evaluate(ledger);
     }
     bands.set(id, verdict.band);
+    // Only from a ledger the engine accepted: a refused ledger has no survival to read.
+    const clusterOf = ledger && !verdict.refusalReason ? survivingClusters(ledger) : new Map<string, string>();
 
     results.set(id, {
       claim,
@@ -323,14 +355,15 @@ export function evaluateData(dir: string): DataResult {
       inputHash: sha256(hashInput),
       neededBy: (neededBy.get(id) ?? []).sort(),
       pointOf: (pointOf.get(id) ?? []).sort(),
-      // Only from a ledger the engine accepted: a refused ledger has no survival to read.
-      supported: ledger && !verdict.refusalReason ? supportedRange(claim, ledger) : null,
+      supported: ledger && !verdict.refusalReason ? supportedRange(claim, clusterOf) : null,
+      clusterOf,
+      fitsRival: ledger && !verdict.refusalReason ? fittingRival(ledger) : new Set<string>(),
     });
   }
 
   const cited = new Set([...claims.values()].flatMap((c) => (c.evaluated?.lines ?? []).map((l) => l.originId)));
   const uncitedOrigins = [...origins.keys()].filter((o) => !cited.has(o)).sort();
-  return { dir, files, order, results, uncitedOrigins };
+  return { dir, files, order, results, uncitedOrigins, logs };
 }
 
 // ---------------------------------------------------------------------------
