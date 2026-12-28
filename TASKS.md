@@ -101,7 +101,8 @@ against.
 
 ---
 
-- [ ] **R-09 · Validate the stake rule** — *Methodology*
+- [x] **R-09 · Validate the stake rule** — *Methodology*
+  Approved by the owner, 2026-12-28.
   The protocol (Step 3) says an interested party's testimony has "corroboration value only". The engine did not apply
   that until 0.5.0, built on 2026-12-27 with the owner's go-ahead. A side resting only on such testimony now gives way
   to a side that something else carries, for or against alike. With nothing carried against it, it keeps its small
@@ -134,6 +135,7 @@ against.
   clusters of any kind. No current record turns on it. Found while grading the Moon landing.
 
 - [ ] **R-11 · Validate the Moon landing records** — *Content*
+  `survived` on people walking: approved by the owner, 2026-12-28. The rest is still a draft.
   Four claims and eight sources, drafted by hand on 2026-12-27 from live web sources. Check first: `survived` on
   people walking (changed from `untested` after finding the Soviet tracking account and a sceptic's own look at
   India's raw file; made knowing it would raise the band), the mirror and voices no longer counting for people, `survived`
