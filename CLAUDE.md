@@ -12,7 +12,8 @@ overrides every other document: name the principle a change touches.
 - `npm test` runs everything, keyless and offline. CI ([data.yml](.github/workflows/data.yml)) runs
   it plus `npm run data -- check`. For the engine, the merge gate is the fixture suite
   (`tests/suite/run-fixtures.test.ts` over `tests/fixtures/cases/`, one hand-worked case per file).
-- `npm run lint` covers `src/` and `src-data/` only.
+- `npm run data -- moves <old-lock>` (CI): a band that moved needs a line in `data/band-changes.md`.
+- `npm run lint` covers `src/`, `src-data/` and `src-process/` only.
 - `npx tsc -p tsconfig.test.json` is the typecheck. `npm run build` compiles `src/` alone. Neither
   reaches `tools/`: run a `tools/` script to prove it still loads.
 
@@ -24,6 +25,7 @@ overrides every other document: name the principle a change touches.
 | `data/` | The records, and the only store ([data/README.md](data/README.md)) |
 | `src-data/` | Reads `data/`, runs the engine, writes `data/verdicts.lock.json`, builds `dist-site/` (site + JSONL) |
 | `protocol-template/` | Fill-in claim and origin templates ([README](protocol-template/README.md) maps fields to the engine) |
+| `src-process/` | The one list of steps, the process log, the checks and the rule list ([ADR 0004](docs/adr/0004-process-list-and-log.md)). `npm run log -- show\|report` |
 | `src-pipeline/` | LLM pipeline; only `runPipeline()` is public ([README](src-pipeline/README.md)) |
 | `dashboard/`, `ui/` | Key-brokering server on :3001 and the Vite frontend ([README](dashboard/README.md)) |
 | `tools/manual-run/` | Keyless replay of the real pipeline: `node --import tsx tools/manual-run/run.mts "<claim>" --slug <name>` writes `transcripts/<slug>/record.json` beside the transcript |
@@ -60,6 +62,10 @@ code lives in `src-data/` now. Older specs, briefs and TASKS entries still name 
 - **The home page is one page of views** (`src-data/site/app.ts`): the address's `#fragment` picks one in
   CSS, and `SITE_SCRIPT` is the site's only script. The picture is read off the engine's result; only the
   words come from a record's optional "In plain words" tables.
+- **The site's process page is drawn from `src-process/steps.ts` and `rules.ts`.** Their words are read by visitors. A new
+  pipeline step must be on the list or the run throws; a new rule needs a test for and against or it won't compile.
+- **Every model call goes through `ProcessLog.watch()`** and says which step it is and why it ran. Never call a client directly.
+- **An answer that leans on one source must name it** in the record's section 10, or `data check` refuses it.
 - **A claim's id comes from its wording.** Reworded means a new claim: add a new file and keep the
   old one.
 - **`src-data/tests/` use the real `data/` as fixtures.** Inventory checks read the folder, but

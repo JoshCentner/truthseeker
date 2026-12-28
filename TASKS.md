@@ -108,8 +108,18 @@ against.
   weight, so the claim is not called Unsupported. It moves one claim, "a craft landed" (Probable to Established), and
   the Moon landing over it. The first draft, on `feat/013-stake-rule`, wrongly moved two wealth claims and is superseded.
 
-- [ ] **R-14 · Decide the five checks in [ADR 0003](docs/adr/0003-checks-on-the-records.md)** — *Methodology*, *Schema* for check 3
-  Proposed after two wrong or fragile answers got past every check. Nothing is built.
+- [ ] **R-14 · Review the checks and the process log** — *Methodology*, *Schema*
+  Built on 2026-12-28: [ADR 0003](docs/adr/0003-checks-on-the-records.md) (five checks) and
+  [ADR 0004](docs/adr/0004-process-list-and-log.md) (one list of steps, a log of every rule and model call, one second
+  look when a check asks for it). To check: the second look's two search instructions (`SECOND_LOOK` in
+  `src-pipeline/run-pipeline.ts`), and the `opened` value given to each source. Sources read through an extract were
+  marked `part`; older sources were marked `full` from what their records say.
+
+- [ ] **R-16 · Two rules that are not even-handed** — *Methodology · mirror rule*
+  Found by check 5, not changed. (a) A retracted source makes the engine call the claim Refuted even when that source
+  was against the claim (`hasRetractedOrigin`). The protocol says to drop the source's line, and refutes only when the
+  evidence holding the claim up collapses. (b) Established needs two independent clusters; Refuted needs one decisive
+  one. No current record turns on either. The tests record today's behaviour, and the site's process page admits both.
 
 - [ ] **R-15 · Validate the Oxfam regrade** — *Content*
   Its 2026 method note was opened, so `oxfam-hk-2026` went from testimony to re-testable. "8 people own 80%" stays
@@ -214,7 +224,7 @@ Priority order. Depends-on lines are hard blockers; everything else can be reord
   itself still never becomes an origin. Acceptance: the Great Wall re-run recovers the astronaut
   statements without a human adding the URL.
 
-- [ ] **F-03 · `protocol_version` and `registry_version` on every run** — *Schema · Principle III*
+- [ ] **F-03 · `protocol_version` and `registry_version` on every run** (the log now stamps the engine, the schema, and fingerprints of the step list and source list; the stored trace does not) — *Schema · Principle III*
   Two of the six required stamps are missing from every stored run. Add `PROTOCOL_VERSION` (from
   AGENT-PROTOCOL-v3.md — decide who bumps it and when) and `REGISTRY_VERSION` (bumped on every
   `SEED_REGISTRY` change, enforced by a test that hashes the registry and compares to a committed
@@ -222,7 +232,7 @@ Priority order. Depends-on lines are hard blockers; everything else can be reord
   `render-claim.ts` to stop naming the absence. Small, unblocked, and every later run without it
   is another record to migrate — do this early.
 
-- [ ] **F-04 · Deterministic checks pass, run on every run** — *Principle III, V; Dev Workflow*
+- [ ] **F-04 · Deterministic checks pass, run on every run** (partly built, see R-14) — *Principle III, V; Dev Workflow*
   The constitution lists nine checks that "run on every run". Some hold structurally inside the
   engine (zero-weight assertions, non-diagnostic exclusion, Tree 3 cap) but none are reported,
   and several are unimplemented: every origin has URL + fetch timestamp + content hash; cluster

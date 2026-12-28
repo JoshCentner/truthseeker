@@ -1,10 +1,11 @@
 ---
-templateVersion: 0.5.0
+templateVersion: 0.6.0
 claimKind: origin
 id: lroc-apollo-11-m175124932r
 url: https://lroc.im-ldi.com/images/484
 retrieved: 2026-12-27
 retrievalStatus: retrieved
+opened: part
 status: current
 correctedFormOf: none
 startingGrade: physical_documentary

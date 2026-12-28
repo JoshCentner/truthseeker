@@ -36,6 +36,18 @@ other process on the same machine (see `research.md` §5). Exit codes distinguis
 `0` completed, `1` rejected, `2` needs human review, `3` authorization failed, `4` usage error,
 `5` unexpected error, `6` needs clarification.
 
+## What a run leaves behind
+
+Every rule and every model call is logged as it happens to `runs/logs/<run-id>.jsonl` ([ADR 0004](../docs/adr/0004-process-list-and-log.md)):
+
+```bash
+npm run log -- show runs/logs/<run-id>.jsonl --full   # one run, step by step, with why each step ran
+npm run log -- report                                 # where time, tokens and retries go across all runs
+```
+
+`runPipeline()` and the dashboard take one second look when a check flags the answer. `runOrchestration()` does so only
+with `followUps: true`, so a scripted or replayed run is never asked for replies it does not have.
+
 ## Public contract
 
 `runPipeline(claim, apiKey, options?)`, exported from [`index.ts`](./index.ts), is the only

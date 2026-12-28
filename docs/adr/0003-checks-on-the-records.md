@@ -1,6 +1,8 @@
 # ADR 0003: Checks that catch a wrong or fragile answer
 
-**Status:** proposed, 2026-12-27. Awaiting the owner. None of the five checks is built.
+**Status:** built on `feat/012-ux-approaches`, 2026-12-28, at the owner's direction. Awaiting his review. Proposed 2026-12-27.
+Checks 1 to 3 are `src-process/checks.ts`, held against the records by `src-data/checks.ts`. Check 4 is `npm run data -- moves`
+in CI. Check 5 is `tests/suite/protocol-rules.test.ts` over `src-process/rules.ts`.
 
 ## What went wrong
 
@@ -13,7 +15,7 @@ Two answers were wrong or misleading on the same day, and `npm run data -- check
    it had not been opened. The record said so, in a sentence no program reads. The first draft of the stake rule then
    moved the claim from Doubtful to Unsupported, which the band definitions forbid while contrary evidence survives.
 
-## Proposed checks
+## The checks
 
 All five are plain code: no model, no network, same input, same output (Principle I). None sets or changes a band.
 
@@ -45,14 +47,13 @@ radio recording. Check 3 named Oxfam's unopened note.
 - *The moonwalk broadcast could not have been faked* is Contested, and falls to Unsupported without
   `berry-faking-footage-2019`.
 
-Checks 4 and 5 were not run. That they would have caught these cases is reasoning, not a result.
+Checks 4 and 5 were not run then. Building check 5 found two rules that treat the sides differently for no stated reason
+(TASKS R-16). The site's process page says so.
 
 ## Cost
 
-Checks 1 and 2 need no template change. Check 3 needs a template field, so `TEMPLATE_VERSION` moves and every origin
-gets the field. Check 4 needs a small file and a CI step. Check 5 is the largest: the protocol has to be numbered first.
-
-**Suggested order:** 1 and 2, then 4, then 3, then 5.
+Check 3 added a template field, `opened`, so `TEMPLATE_VERSION` is 0.6.0. A record saved from a pipeline run is not refused
+for a flag, because it has no hand-written section to name the source in; the site shows the flag.
 
 ## What these do not catch
 

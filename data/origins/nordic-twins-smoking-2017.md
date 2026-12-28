@@ -1,10 +1,11 @@
 ---
-templateVersion: 0.5.0
+templateVersion: 0.6.0
 claimKind: origin
 id: nordic-twins-smoking-2017
 url: https://core.ac.uk/download/287760251.pdf
 retrieved: 2026-12-27
 retrievalStatus: retrieved
+opened: part
 status: current
 correctedFormOf: none
 startingGrade: re_testable

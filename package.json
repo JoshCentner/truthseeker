@@ -12,14 +12,15 @@
     "build": "tsc -p tsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "eslint src src-data",
+    "lint": "eslint src src-data src-process",
     "dev": "vite",
     "ui:build": "vite build",
     "preview": "vite preview",
     "pipeline": "tsx src-pipeline/cli.ts",
     "dashboard:server": "tsx dashboard/server.ts",
     "data": "tsx src-data/cli.ts",
-    "start": "node tools/start.mjs"
+    "start": "node tools/start.mjs",
+    "log": "tsx src-process/cli.ts"
   },
   "dependencies": {
     "@google/genai": "^2.22.0",

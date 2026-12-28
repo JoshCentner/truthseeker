@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.5.0
+templateVersion: 0.6.0
 claimKind: claim
 id: people-walked-on-the-surface-of-the-moon-in-1969-846c7cac
 canonicalRestatement: |
@@ -140,6 +140,8 @@ Computed by the engine, never written here. It is shown at the top of this recor
 
 ## 10. What would change this verdict
 
+- Losing `isro-ohrc-apollo-sites-2021`. The answer rests on it: without it the band falls to Contested. It was
+  read as one person's account of the pictures, and the pictures themselves were not opened here.
 - The Indian Apollo 12 photograph opened and checked: that line rises to a physical record.
 - Proof that the trails in India's file were added after it was taken.
 - The owner ruling that `survived` is too generous here: the band would fall back to Probable.

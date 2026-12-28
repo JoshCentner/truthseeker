@@ -9,6 +9,7 @@ export interface RunWithProgressOptions {
   /** Injectable for tests (research.md's MockLlmClient-based testing strategy)
    * — defaults to a real GeminiLlmClient built from the supplied key. */
   llm?: LlmClient;
+  followUps?: boolean;
 }
 
 /**
@@ -37,6 +38,8 @@ export async function runWithProgress(
   try {
     const result = await runOrchestration(claim, llm, {
       requester: options.requester,
+      // A scripted client has no replies for a second look, so tests ask for one by name.
+      followUps: options.followUps ?? options.llm === undefined,
       onProgress: (step) => {
         onProgress(step);
         if (aborted()) {

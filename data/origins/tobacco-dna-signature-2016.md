@@ -1,10 +1,11 @@
 ---
-templateVersion: 0.5.0
+templateVersion: 0.6.0
 claimKind: origin
 id: tobacco-dna-signature-2016
 url: https://pubmed.ncbi.nlm.nih.gov/27811275/
 retrieved: 2026-12-27
 retrievalStatus: retrieved
+opened: part
 status: current
 correctedFormOf: none
 startingGrade: physical_documentary

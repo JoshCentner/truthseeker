@@ -61,6 +61,7 @@ export function buildDataset(data: DataResult): Dataset {
       url: o.url,
       retrieved: o.retrieved,
       retrievalStatus: o.retrievalStatus,
+      opened: o.opened,
       status: o.status,
       correctedFormOf: o.correctedFormOf,
       startingGrade: o.startingGrade,

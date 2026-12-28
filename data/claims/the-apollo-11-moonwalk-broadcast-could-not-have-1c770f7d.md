@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.5.0
+templateVersion: 0.6.0
 claimKind: claim
 id: the-apollo-11-moonwalk-broadcast-could-not-have-1c770f7d
 canonicalRestatement: |
@@ -96,6 +96,7 @@ Computed by the engine, never written here. It is shown at the top of this recor
 
 ## 10. What would change this verdict
 
+- Losing `berry-faking-footage-2019`, the only source for it. It was read through an extract, not in full.
 - A documented attempt to recreate the broadcast using only 1969 equipment, whichever way it came out.
 - A second specialist's analysis, resting on period equipment manuals.
 

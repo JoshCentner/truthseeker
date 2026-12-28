@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.5.0
+templateVersion: 0.6.0
 claimKind: claim
 id: the-great-wall-of-china-is-visible-from-space-3df4fb19
 canonicalRestatement: |

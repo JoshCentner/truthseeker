@@ -9,6 +9,8 @@ import { claimIdFor } from '../identity.js';
 import { renderSite } from '../site/build.js';
 import { DATASET_TABLES } from '../site/pages.js';
 import { FRAMING_ASKS, TEMPLATE_VERSION } from '../files.js';
+import { STEPS } from '../../src-process/steps.js';
+import { RULES } from '../../src-process/rules.js';
 
 const SITE = { repository: 'example/truthseeker', branch: 'main' };
 const TOP = 'in-2016-80-of-the-world-s-wealth-was-owned-by-020e0082';
@@ -72,7 +74,7 @@ describe('the site built from data/', () => {
     expect(doc.querySelector('input.own')?.hasAttribute('disabled')).toBe(true);
     // Home comes last, so plain CSS can show it only when no other view is asked for.
     expect(Array.from(doc.querySelectorAll('.view')).at(-1)?.id).toBe('home');
-    const order = ['input.own', 'a[href$=".zip"]', '#claim-search', 'a[href="#how"]'].map((q) => doc.querySelector(`#home ${q}`)!);
+    const order = ['input.own', 'a[href$=".zip"]', '#claim-search', 'a[href="#approach"]'].map((q) => doc.querySelector(`#home ${q}`)!);
     for (const [k, next] of order.slice(1).entries()) expect(order[k]!.compareDocumentPosition(next) & 4).toBeTruthy();
     expect(docOf(site.get('records.html')!).querySelector(`table a[href="claims/${Y2016}.html"]`)).not.toBeNull();
   });
@@ -131,6 +133,30 @@ describe('the site built from data/', () => {
       const deeper = doc.getElementById(`${id}-deeper`)!;
       expect(Array.from(deeper.querySelectorAll('.framed h3')).map((h) => h.textContent)).toEqual(FRAMING_ASKS);
       expect(deeper.querySelector(`a[href="#${base}"]`)).not.toBeNull();
+    });
+
+    it('says on the answer itself when it leans on one source', () => {
+      const leans = (id: string) => doc.getElementById(id)!.querySelector('.lean')?.textContent;
+      expect(leans('people-walked-on-the-surface-of-the-moon-in-1969-846c7cac')).toBe('It leans on one source: Indian orbiter photos, which we’ve only read in part.');
+      expect(leans('a-spacecraft-from-the-apollo-11-mission-landed-04e3af6f')).toBeUndefined();
+    });
+
+    it('sets out the approach, and the process from the same list the pipeline runs', () => {
+      expect(Array.from(doc.querySelectorAll('#approach .stone span')).map((s) => s.textContent)).toEqual(['Provenance', 'Warrant', 'Trust']);
+      const text = doc.getElementById('process')!.textContent!;
+      for (const s of STEPS) for (const part of [s.name, s.say, s.when, s.limit]) expect(text, s.id).toContain(part);
+      for (const rule of RULES) {
+        expect(text).toContain(rule.say);
+        if ('uneven' in rule) expect(text).toContain(rule.uneven);
+      }
+    });
+
+    it('shows every step for every claim, and never passes hand work off as logged', () => {
+      for (const id of data.results.keys()) {
+        const tags = Array.from(doc.querySelectorAll(`#${id}-steps .tag`)).map((t) => t.textContent);
+        expect(tags).toHaveLength(STEPS.length);
+        expect(tags).not.toContain('AI, logged');
+      }
     });
 
     it('marks a side question, so a weak supplementary part does not look like a crack in the answer', () => {
@@ -232,6 +258,7 @@ id: evil-source
 url: javascript:alert(document.cookie)
 retrieved: 2026-01-01
 retrievalStatus: could_not_retrieve
+opened: no
 status: current
 correctedFormOf: none
 startingGrade: testimony

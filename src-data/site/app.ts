@@ -4,6 +4,11 @@ import { describeSource, type SiteOptions } from './pages.js';
 import { lookup } from './vocabulary.js';
 import type { ClaimResult, DataResult } from '../evaluate.js';
 import { SAVED_RUN_PROVENANCE, type OriginFile, type Picture } from '../files.js';
+import { CHECKS, type Finding } from '../../src-process/checks.js';
+import { PILLARS, STEPS as PROCESS, type Pillar } from '../../src-process/steps.js';
+import { RULES } from '../../src-process/rules.js';
+import { findingsFor, LOG_FOLDER } from '../checks.js';
+import { workingOf, type Worked } from '../working.js';
 
 /**
  * F-26: the home page, design F "Stones on water" (docs/ux/). One page holding every view: home, each
@@ -63,7 +68,7 @@ interface Clue {
 // Drawing
 // ---------------------------------------------------------------------------
 
-const PICTURES: Record<Picture | 'unopened' | 'pen' | 'back' | 'next' | 'close', string> = {
+const PICTURES: Record<Picture | 'unopened' | 'root' | 'weigh' | 'shield' | 'pen' | 'back' | 'next' | 'close', string> = {
   photo: 'M5 6H8L9.500 4H14.500L16 6H19Q21 6 21 8V17Q21 19 19 19H5Q3 19 3 17V8Q3 6 5 6ZM8.500 12.500A3.500 3.500 0 1 0 15.500 12.500A3.500 3.500 0 1 0 8.500 12.500',
   sum: 'M4 7H11M7.500 3.500V10.500M14 7H20M4 17H11M14 15H20M14 19H20',
   satellite: 'M9 12L12 9L15 12L12 15ZM8 5L11 8L8 11L5 8ZM16 13L19 16L16 19L13 16ZM9.500 14.500L7 17M5 15A4 4 0 0 0 9 19',
@@ -72,6 +77,9 @@ const PICTURES: Record<Picture | 'unopened' | 'pen' | 'back' | 'next' | 'close',
   laser: 'M3 4L12 16L21 4M16.500 4.500L21 4L21.500 8.500M5 20H19',
   radio: 'M12 12V21M9 21H15M12 9A1.500 1.500 0 1 0 12 12A1.500 1.500 0 1 0 12 9M8 14.500A5.500 5.500 0 0 1 8 6.500M16 6.500A5.500 5.500 0 0 1 16 14.500M5 17.500A9.500 9.500 0 0 1 5 3.500M19 3.500A9.500 9.500 0 0 1 19 17.500',
   unopened: 'M6 3H15L19 7V21H6ZM9.500 10.500L14.500 15.500M14.500 10.500L9.500 15.500',
+  root: 'M12 3V12M12 12L6 20M12 12L18 20M12 12V21M8 5Q12 2 16 5',
+  weigh: 'M12 4V20M7 20H17M5 7H19M5 7L2 14H8ZM19 7L16 14H22Z',
+  shield: 'M12 3L20 6V12Q20 18 12 21Q4 18 4 12V6ZM8.500 12L11 14.500L16 9.500',
   pen: 'M4 20L5 16L16 5L19 8L8 19ZM14 7L17 10',
   back: 'M15 5L8 12L15 19',
   next: 'M9 5L16 12L9 19',
@@ -228,6 +236,21 @@ function story(id: string, side: Side, pile: Clue[]): Html {
   );
 }
 
+/** Said on the answer itself, so nobody takes an answer hanging on one source for a sturdier one. */
+function leansOn(r: ClaimResult, data: DataResult): Html {
+  const findings = findingsFor(r, data);
+  const lean = findings.find((f) => f.check === 'take-one-away' && f.outcome === 'flag');
+  if (!lean) return empty;
+  const names = lean.sources.map((s) => nameOf(s.originId, data));
+  const unread = findings.some((f) => f.check === 'not-opened' && f.outcome === 'flag');
+  return p(names.length === 1 ? `It leans on one source: ${names[0]}${unread ? ', which we’ve only read in part' : ''}.` : `Losing any one of these would change it: ${names.join(', ')}.`, 'lean');
+}
+
+const nameOf = (id: string, data: DataResult) => {
+  const origin = data.files.origins.get(id)!;
+  return origin.plain?.name ?? describeSource(origin);
+};
+
 function claimView(r: ClaimResult, data: DataResult): Html {
   const id = r.claim.id;
   const stories: Html[] = [];
@@ -285,7 +308,7 @@ function claimView(r: ClaimResult, data: DataResult): Html {
       'div',
       { class: 'in lake' },
       water,
-      el('div', { class: 'why' }, p(reasonOf(r)), p(r.claim.aggregated ? 'Tap a stone to open that part.' : 'Tap a stone to see its story.', 'hint')),
+      el('div', { class: 'why' }, p(reasonOf(r)), leansOn(r, data), p(r.claim.aggregated ? 'Tap a stone to open that part.' : 'Tap a stone to see its story.', 'hint')),
       ...stories,
       pageLink(`#${id}-deeper`, join([escapeText('Go deeper'), icon('next')]), { class: 'dive' }),
     ),
@@ -355,6 +378,11 @@ function deeperView(r: ClaimResult, data: DataResult, options: SiteOptions): Htm
     );
   }
 
+  const findings = findingsFor(r, data);
+  if (findings.some((f) => f.outcome !== 'not_needed')) {
+    depths.push(join([el('h2', {}, escapeText('How sturdy is it?')), ...findings.filter((f) => f.outcome !== 'not_needed').map((f) => checkRow(f, r, data))]));
+  }
+
   const near = claim.point ? data.results.get(claim.point)! : null;
   const slab = (c: ClaimResult) => pageLink(`#${c.claim.id}`, join([escapeText(c.claim.restatement), el('strong', {}, escapeText(answerOf(c)))]), { class: 'slab' });
   const wholes = r.neededBy.map((w) => data.results.get(w)!);
@@ -369,6 +397,7 @@ function deeperView(r: ClaimResult, data: DataResult, options: SiteOptions): Htm
       el(
         'div',
         { class: 'ends' },
+        pageLink(`#${claim.id}-steps`, escapeText('See every step')),
         pageLink(`claims/${claim.id}.html`, escapeText('Read the full record')),
         link(`https://github.com/${options.repository}/blob/${options.branch}/data/claims/${claim.id}.md`, 'Suggest a fix'),
         pageLink('#home', escapeText('Pick another claim')),
@@ -384,7 +413,162 @@ function deeperView(r: ClaimResult, data: DataResult, options: SiteOptions): Htm
   );
 }
 
-const STEPS = [
+function checkRow(f: Finding, r: ClaimResult, data: DataResult): Html {
+  const flagged = f.outcome === 'flag';
+  const found = f.sources.map((s) =>
+    f.check === 'take-one-away'
+      ? `Without “${nameOf(s.originId, data)}”, ${answerOf(r)} becomes ${s.bandWithout ? lookup(s.bandWithout).plain : 'no answer'}.`
+      : `${nameOf(s.originId, data)}: ${s.found}`,
+  );
+  return el(
+    'div',
+    { class: 'gap framed' },
+    svg('svg', { viewBox: '0 0 104 60', width: 104, height: 60 }, flagged ? pebble(52, 30, 92, 46, { fill: 'none', stroke: '#ffd9a0', 'stroke-width': 2, 'stroke-dasharray': '5 6' }) : ripple(52, 40, 46, 11), stone(52, 30, flagged ? 60 : 84, flagged ? 28 : 40, null)),
+    el('div', {}, el('h3', {}, escapeText(CHECKS[f.check].name)), p(CHECKS[f.check].say, 'was'), ...(flagged ? found.map((t) => p(t)) : [p('It passed.')])),
+  );
+}
+
+const HOW: Record<Worked['how'], string> = { rule: 'Rule', logged: 'AI, logged', 'by hand': 'By hand', 'not done': 'Not done' };
+
+/** What actually happened for one claim, step by step. */
+function stepsView(r: ClaimResult, data: DataResult, options: SiteOptions): Html {
+  const worked = workingOf(r, data);
+  const log = data.logs.has(r.claim.id);
+  const intro = log
+    ? 'A computer ran these steps and logged each one as it happened.'
+    : 'We worked this one through by hand, so the steps that took judgement weren’t logged. The rules ran by computer.';
+  return view(
+    `${r.claim.id}-steps`,
+    'deeper',
+    el('div', { class: 'bar' }, el('div', { class: 'in asked' }, backTo(`${r.claim.id}-deeper`, 'Back'), h1(r.claim.restatement))),
+    el(
+      'div',
+      { class: 'depth depth-1' },
+      el(
+        'div',
+        { class: 'in' },
+        el('h2', {}, escapeText('Every step we took')),
+        p(intro),
+        log ? el('p', {}, link(`https://github.com/${options.repository}/blob/${options.branch}/data/${LOG_FOLDER}/${r.claim.id}.jsonl`, 'Open the log')) : empty,
+        ...worked.map((w) => stepRow(w.step.name, HOW[w.how], w.how === 'rule' ? 'rule' : w.how === 'not done' ? 'off' : 'ai', w.found.map((t) => p(t)))),
+        el('div', { class: 'ends' }, pageLink('#process', escapeText('What each step is for')), pageLink(`#${r.claim.id}`, escapeText('Back to the answer'))),
+      ),
+    ),
+  );
+}
+
+function stepRow(name: string, tag: string, css: 'rule' | 'ai' | 'off', inside: Html[]): Html {
+  const head = join([el('span', {}, escapeText(name)), el('small', { class: `tag ${css}` }, escapeText(tag))]);
+  return inside.length ? el('details', { class: 'step' }, el('summary', {}, head), ...inside) : el('div', { class: 'step plain' }, head);
+}
+
+const APPROACH: { pillar: Pillar; picture: 'root' | 'weigh' | 'shield'; say: string[]; example: string }[] = [
+  {
+    pillar: 'provenance',
+    picture: 'root',
+    say: ['We follow a claim back to where it first appeared. Ten articles copying one report are one source, not ten.', 'If nobody can open the original, it counts for nothing.'],
+    example: '“80 people own 80% of the wealth” began as something else: 80 people owning as much as the poorest half.',
+  },
+  {
+    pillar: 'warrant',
+    picture: 'weigh',
+    say: ['Something anyone can redo is strongest. Then a photo or a record. Then someone’s account. A bare say-so counts for nothing, however often it’s repeated.', 'And a clue has to tell the claim apart from other explanations.'],
+    example: 'A mirror on the Moon shows that something landed. It can’t show that people did, because robots left mirrors too.',
+  },
+  {
+    pillar: 'trust',
+    picture: 'shield',
+    say: ['Who gains if we believe it? Do the sources share a root? Has anyone who wanted it to be false tried to break it?', 'The same questions go to both sides.'],
+    example: 'One sceptic says a Moon photo shows the wrong craft. We show his measurements, but he has a stake, so his word can’t hold up a side alone.',
+  },
+];
+
+function approachView(): Html {
+  return view(
+    'approach',
+    'claim',
+    el(
+      'div',
+      { class: 'sky' },
+      el('div', { class: 'in' }, el('div', { class: 'asked' }, backTo('home', 'Back to the start'), p('Our approach')), h1('Three questions, every time', 'answer three'), p('The answer is only as good as what’s under it.', 'gloss')),
+    ),
+    SHORE,
+    el(
+      'div',
+      { class: 'in lake' },
+      el(
+        'div',
+        { class: 'cols' },
+        ...APPROACH.map((a) => el('div', { class: 'col' }, tapButton('stone', `approach-${a.pillar}`, svg('svg', { viewBox: '0 0 124 78', class: 'pile' }, ripple(62, 58, 58, 14), stone(62, 38, 112, 56, a.picture)), el('span', {}, escapeText(PILLARS[a.pillar].name))))),
+      ),
+      el('div', { class: 'why' }, ...APPROACH.map((a) => p(PILLARS[a.pillar].question)), p('Tap a stone to see how we answer it.', 'hint')),
+      ...APPROACH.map((a) =>
+        el(
+          'div',
+          { class: 'story', id: `approach-${a.pillar}` },
+          el('div', { class: 'top' }, p(PILLARS[a.pillar].name, 'note'), closeButton(icon('close'))),
+          el('div', { class: 'clue' }, el('h3', {}, escapeText(PILLARS[a.pillar].question)), ...a.say.map((t) => p(t)), p(a.example, 'was')),
+        ),
+      ),
+      pageLink('#process', join([escapeText('See every step'), icon('next')]), { class: 'dive' }),
+    ),
+  );
+}
+
+/** Drawn from the list the pipeline itself runs from (src-process/steps.ts), so it cannot say one thing and do another. */
+function processView(data: DataResult, options: SiteOptions): Html {
+  const built = PROCESS.filter((s) => s.built);
+  const byRule = built.filter((s) => s.worker === 'rule').length;
+  const code = (file: string) => link(`https://github.com/${options.repository}/blob/${options.branch}/${file}`, 'See the code');
+  const fact = (label: string, value: string) => el('p', {}, el('strong', {}, escapeText(`${label} `)), escapeText(value));
+  const pillars = Object.entries(PILLARS) as [Pillar, (typeof PILLARS)[Pillar]][];
+  const logged = data.logs.size;
+  const depths = [
+    join([
+      el('h2', {}, escapeText('Rules run the show')),
+      p(`${byRule} of the ${built.length} steps are fixed rules. The other ${built.length - byRule} need reading and judgement, so an AI does them.`),
+      p('A rule always decides which step runs next. An AI never picks the answer.'),
+      el('div', { class: 'ends' }, pageLink('#how', escapeText('Watch one claim go through'))),
+    ]),
+    ...pillars.map(([key, pillar]) =>
+      join([
+        el('h2', {}, escapeText(pillar.name)),
+        p(pillar.question),
+        ...PROCESS.filter((s) => s.pillar === key).map((s) =>
+          stepRow(s.name, s.built ? (s.worker === 'rule' ? 'Rule' : 'AI') : 'Not built yet', s.built ? s.worker : 'off', [p(s.say), fact('Goes in:', s.takes), fact('Comes out:', s.gives), fact('Runs:', s.when), fact('Weak spot:', s.limit), el('p', {}, code(s.code))]),
+        ),
+      ]),
+    ),
+    join([
+      el('h2', {}, escapeText('Checks on the answer')),
+      p('Rules work out which checks an answer needs. If one finds a weak spot, an AI goes back for more, once.'),
+      ...Object.values(CHECKS).map((c) => stepRow(c.name, 'Rule', 'rule', [p(c.say), fact('If it finds something:', c.next)])),
+      stepRow('Explain every change', 'Rule', 'rule', [p('An answer on this site can’t change unless the reason is written down.'), el('p', {}, link(`https://github.com/${options.repository}/blob/${options.branch}/data/band-changes.md`, 'See the changes'))]),
+      stepRow('Test every rule both ways', 'Rule', 'rule', [p('Each rule below is tested on evidence for a claim and on evidence against it, every time the code changes.'), el('p', {}, code('tests/suite/protocol-rules.test.ts'))]),
+    ]),
+    join([
+      el('h2', {}, escapeText('The rules')),
+      p('They pick the answer. They’re the same for both sides, except where it says so.'),
+      ...RULES.map((rule) => ('uneven' in rule ? stepRow(rule.say, 'Differs', 'off', [p(rule.uneven)]) : stepRow(rule.say, 'Same both ways', 'rule', []))),
+      el('p', {}, link(`https://github.com/${options.repository}/blob/${options.branch}/AGENT-PROTOCOL-v3.md`, 'Read the whole method')),
+    ]),
+    join([
+      el('h2', {}, escapeText('Everything gets written down')),
+      p('Each step an automatic check takes is logged as it happens: what ran, why, what went in, what came out, how long it took. Each entry locks the one before, so a changed log shows.'),
+      p('We read the logs to find steps that are slow, waste effort or don’t help, and fix those.'),
+      p(logged ? `${logged} of the ${data.results.size} claims here have a full log.` : 'The claims here so far were worked by hand, before logging was built. Their rules ran by computer. Their judgement calls have no log.', 'aside'),
+      el('div', { class: 'ends' }, pageLink('#approach', escapeText('Our approach')), pageLink('#home', escapeText('Pick a claim'))),
+    ]),
+  ];
+  return view(
+    'process',
+    'deeper',
+    el('div', { class: 'bar' }, el('div', { class: 'in asked' }, backTo('approach', 'Back to our approach'), h1('Our process, step by step'))),
+    ...depths.map((d, i) => el('div', { class: `depth depth-${Math.min(4, Math.floor((i * 4) / depths.length) + 1)}` }, el('div', { class: 'in' }, d))),
+  );
+}
+
+const WALK = [
   { name: 'Write it down', say: 'Say exactly what is being checked.' },
   { name: 'Look for clues', say: 'For it and against it.' },
   { name: 'Weigh each one', say: 'Which side is it on? Can others check it?' },
@@ -411,14 +595,14 @@ function howViews(data: DataResult): Html[] {
     piled,
     piled,
   ];
-  return STEPS.map((step, i) =>
+  return WALK.map((step, i) =>
     view(
       stepId(i),
       'claim how',
       el(
         'div',
         { class: 'sky' },
-        el('div', { class: 'in' }, el('div', { class: 'asked' }, backTo('home', 'Close', 'close'), p(example ? example.claim.restatement : 'How it works')), example && i > 3 ? p(answerOf(example), 'answer') : empty),
+        el('div', { class: 'in' }, el('div', { class: 'asked' }, backTo('process', 'Close', 'close'), p(example ? example.claim.restatement : 'How it works')), example && i > 3 ? p(answerOf(example), 'answer') : empty),
       ),
       SHORE,
       el(
@@ -430,8 +614,8 @@ function howViews(data: DataResult): Html[] {
           'nav',
           { class: 'steps' },
           i ? pageLink(`#${stepId(i - 1)}`, icon('back'), { title: 'Step back' }) : el('span', {}),
-          p(`${i + 1} of ${STEPS.length}`),
-          i < STEPS.length - 1
+          p(`${i + 1} of ${WALK.length}`),
+          i < WALK.length - 1
             ? pageLink(`#${stepId(i + 1)}`, icon('next'), { class: 'go', title: 'Next step' })
             : pageLink(example ? `#${example.claim.id}` : '#home', icon('next'), { class: 'go', title: 'See this claim' }),
         ),
@@ -469,7 +653,7 @@ function homeView(data: DataResult, options: SiteOptions): Html {
           el('p', { class: 'get' }, link(`${repoUrl}/archive/refs/heads/${options.branch}.zip`, 'Download'), link(repoUrl, 'GitHub')),
         ),
         claimPicker(el('ul', { id: 'claim-list' }, ...items)),
-        el('p', { class: 'more' }, pageLink('#how', escapeText('How it works')), pageLink('records.html', escapeText('All the records'))),
+        el('p', { class: 'more' }, pageLink('#approach', escapeText('Our approach')), pageLink('#process', escapeText('Our process')), pageLink('records.html', escapeText('Records'))),
       ),
     ),
   );
@@ -478,7 +662,9 @@ function homeView(data: DataResult, options: SiteOptions): Html {
 export function renderHomePage(data: DataResult, options: SiteOptions): string {
   const claims = [...data.results.values()].sort((a, b) => a.claim.id.localeCompare(b.claim.id));
   const views = [
-    ...claims.flatMap((r) => [claimView(r, data), deeperView(r, data, options)]),
+    ...claims.flatMap((r) => [claimView(r, data), deeperView(r, data, options), stepsView(r, data, options)]),
+    approachView(),
+    processView(data, options),
     ...howViews(data),
     // Last, because CSS shows it only when no view before it is the address's target.
     homeView(data, options),

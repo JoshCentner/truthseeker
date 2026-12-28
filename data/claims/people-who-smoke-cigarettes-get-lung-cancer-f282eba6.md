@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.5.0
+templateVersion: 0.6.0
 claimKind: claim
 id: people-who-smoke-cigarettes-get-lung-cancer-f282eba6
 canonicalRestatement: |
@@ -110,6 +110,8 @@ Computed by the engine, never written here. It is shown at the top of this recor
 
 ## 10. What would change this verdict
 
+- Losing `british-doctors-study-2004`. It alone rules out doctors looking harder at smokers, so without it the band
+  falls to Contested. It was read through an extract, not in full.
 - A large study recording smoking first and finding equal rates.
 
 ## 11. Scope and non-inference

@@ -1,10 +1,11 @@
 ---
-templateVersion: 0.5.0
+templateVersion: 0.6.0
 claimKind: origin
 id: nasa-earth-observatory-aster
 url: https://earthobservatory.nasa.gov/images/1455/great-wall-of-china
 retrieved: 2026-09-15
 retrievalStatus: retrieved
+opened: full
 status: current
 correctedFormOf: none
 startingGrade: physical_documentary

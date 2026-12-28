@@ -1,4 +1,7 @@
 import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { parseLog, verifyLog, type LogEntry } from '../src-process/log.js';
 import {
   evaluate,
   aggregate,
@@ -107,6 +110,8 @@ export interface DataResult {
   results: Map<string, ClaimResult>;
   /** Origins no claim cites. Not an error; reported so dead files are noticed. */
   uncitedOrigins: string[];
+  /** Process logs stored beside the records, by claim id. Whole and unedited, or the data is refused. */
+  logs: Map<string, LogEntry[]>;
 }
 
 const sha256 = (s: string) => createHash('sha256').update(s, 'utf8').digest('hex');
@@ -254,6 +259,20 @@ function buildLedger(claim: ClaimFile, origins: Map<string, OriginFile>, bands: 
   };
 }
 
+function readLogs(dir: string, files: DataFiles, problems: string[]): Map<string, LogEntry[]> {
+  const folder = path.join(dir, 'logs');
+  const logs = new Map<string, LogEntry[]>();
+  for (const name of fs.existsSync(folder) ? fs.readdirSync(folder).filter((n) => n.endsWith('.jsonl')).sort() : []) {
+    const id = name.replace(/\.jsonl$/, '');
+    const entries = parseLog(fs.readFileSync(path.join(folder, name), 'utf8').replace(/\r\n/g, '\n'));
+    const broken = verifyLog(entries);
+    if (!files.claims.has(id)) problems.push(`${dir}/logs/${name}: no claim with this id`);
+    if (broken.length) problems.push(`${dir}/logs/${name}: edited or incomplete at entry ${broken.join(', ')}`);
+    logs.set(id, entries);
+  }
+  return logs;
+}
+
 function refusal(reason: string): Verdict {
   return {
     band: null,
@@ -279,6 +298,7 @@ export function evaluateData(dir: string): DataResult {
   const files = readDataFiles(dir);
   const problems = [...files.problems];
   const order = topologicalOrder(files, problems);
+  const logs = readLogs(dir, files, problems);
   if (problems.length > 0) throw new DataError(problems);
 
   const { claims, origins } = files;
@@ -343,7 +363,7 @@ export function evaluateData(dir: string): DataResult {
 
   const cited = new Set([...claims.values()].flatMap((c) => (c.evaluated?.lines ?? []).map((l) => l.originId)));
   const uncitedOrigins = [...origins.keys()].filter((o) => !cited.has(o)).sort();
-  return { dir, files, order, results, uncitedOrigins };
+  return { dir, files, order, results, uncitedOrigins, logs };
 }
 
 // ---------------------------------------------------------------------------

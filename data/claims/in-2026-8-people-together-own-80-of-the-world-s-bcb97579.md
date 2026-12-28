@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.5.0
+templateVersion: 0.6.0
 claimKind: claim
 id: in-2026-8-people-together-own-80-of-the-world-s-bcb97579
 canonicalRestatement: |
@@ -160,6 +160,8 @@ Computed by the engine, never written here. It is shown at the top of this recor
 
 ## 10. What would change this verdict
 
+- Losing `oxfam-hk-2026`, the only source against it: the band would fall to Unsupported. Its method note was
+  read through an extract of the figures used here, not in full.
 - The Forbes 2026 list fetched as its own origin: a second, independent cluster.
 - A blind counter-steelman recorded as survived (spec 006).
 

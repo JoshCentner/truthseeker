@@ -1,10 +1,11 @@
 ---
-templateVersion: 0.5.0
+templateVersion: 0.6.0
 claimKind: origin
 id: baysinger-apollo-11-reception-1969
 url: https://www.arrl.org/eavesdropping-on-apollo-11
 retrieved: 2026-12-27
 retrievalStatus: retrieved
+opened: part
 status: current
 correctedFormOf: none
 startingGrade: contemporaneous_record

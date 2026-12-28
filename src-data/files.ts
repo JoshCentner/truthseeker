@@ -17,8 +17,8 @@ import type { ClaimType, DiagnosticMark } from '../src/index.js';
  * Nothing here computes a grade, a cluster or a band. Those are the engine's.
  */
 
-/** 0.3.0 added protocolClean and provenance (ADR 0001). 0.4.0 added point and quantity (ADR 0002). 0.5.0 added the optional plain words. */
-export const TEMPLATE_VERSION = '0.5.0';
+/** 0.3.0 added protocolClean and provenance (ADR 0001). 0.4.0 added point and quantity (ADR 0002). 0.5.0 added the optional plain words. 0.6.0 added opened. */
+export const TEMPLATE_VERSION = '0.6.0';
 
 /** How a record saved from a pipeline run opens its provenance, so the site can say no person has checked it. */
 export const SAVED_RUN_PROVENANCE = 'Saved automatically from pipeline run';
@@ -50,6 +50,8 @@ export interface OriginFile {
   url: string;
   retrieved: string;
   retrievalStatus: 'retrieved' | 'could_not_retrieve';
+  /** How much of the source itself was read for this record: all that bears on it, a part (an abstract, one table, an account of it), or nothing. */
+  opened: 'full' | 'part' | 'no';
   status: 'current' | 'retracted' | 'corrected';
   correctedFormOf: string | null;
   startingGrade: StartingGrade;
@@ -343,6 +345,7 @@ export function parseOrigin(source: string, file: string, problems: string[]): O
     url: f.scalar('url'),
     retrieved,
     retrievalStatus: f.oneOf('retrievalStatus', ['retrieved', 'could_not_retrieve'] as const),
+    opened: f.oneOf('opened', ['full', 'part', 'no'] as const),
     status: f.oneOf('status', ['current', 'retracted', 'corrected'] as const),
     correctedFormOf,
     startingGrade: f.oneOf('startingGrade', [
@@ -364,6 +367,9 @@ export function parseOrigin(source: string, file: string, problems: string[]): O
     plain: null,
   };
   f.rejectUnused('an origin');
+  if ((origin.opened === 'no') !== (origin.retrievalStatus === 'could_not_retrieve')) {
+    problems.push(`${file}: opened must be "no" when, and only when, retrievalStatus is could_not_retrieve`);
+  }
 
   const tables = parseTables(parsed.body);
   const plain = findTable(tables, PLAIN_ORIGIN_HEADER);

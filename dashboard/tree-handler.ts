@@ -1,7 +1,10 @@
+import { randomUUID } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { GeminiLlmClient, LlmAuthError, type LlmClient } from '../src-pipeline/index.js';
 import { runHarmGate } from '../src-pipeline/harm-gate.js';
 import { decomposeClaim, parseChildren } from '../src-pipeline/decompose.js';
+import { appendJsonLine, runLogFile } from '../src-pipeline/storage.js';
+import { ProcessLog } from '../src-process/log.js';
 import { annotate, loadCorpus, recordedTree, saveProposal } from './tree.js';
 
 export interface TreeOptions {
@@ -50,8 +53,11 @@ export async function handleTree(req: IncomingMessage, res: ServerResponse, opti
   if (!options.llm && !apiKey) {
     return send(400, { error: 'This claim is not in the repo yet, so an API key is needed to break it down.' });
   }
+  const runId = `tree-${randomUUID()}`;
+  const log = new ProcessLog(runId, (entry) => appendJsonLine(runLogFile(runId), entry));
   try {
-    const llm = options.llm ?? new GeminiLlmClient(apiKey);
+    const llm = log.watch(options.llm ?? new GeminiLlmClient(apiKey));
+    await log.rule('start', 'Someone asked to see the parts of a claim.', claim, () => ({ claim, model: llm.modelId }), (o) => `model ${o.model}`);
     const gate = await runHarmGate(claim, llm, 'tree-preview');
     if (!gate.ok) return send(422, { error: 'The safety check could not read this claim. Try rewording it.' });
     if (gate.value.outcome === 'reject') return send(422, { error: `Out of scope: ${gate.value.rule}` });
@@ -63,5 +69,7 @@ export async function handleTree(req: IncomingMessage, res: ServerResponse, opti
     if (err instanceof LlmAuthError) return send(401, { error: 'The API key was refused.' });
     // Provider errors can echo request details, so only a plain message goes back.
     return send(502, { error: 'The model call failed. Check your key, quota and connection.' });
+  } finally {
+    await log.flush();
   }
 }

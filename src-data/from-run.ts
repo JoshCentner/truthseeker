@@ -12,6 +12,8 @@ import { claimIdFor } from './identity.js';
 import { readDataFiles, SAVED_RUN_PROVENANCE, TEMPLATE_VERSION, TRIGGER_ROWS, UPGRADE_ROWS } from './files.js';
 import { evaluateData, lockFor, LOCK_FILE } from './evaluate.js';
 import type { RunTrace } from '../src-pipeline/types.js';
+import { publicEntry, verifyLog, type LogEntry } from '../src-process/log.js';
+import { LOG_FOLDER } from './checks.js';
 
 export interface SavedRun {
   claimId: string;
@@ -56,6 +58,7 @@ id: ${id}
 url: ${clean(url)}
 retrieved: ${date}
 retrievalStatus: ${origin.retrievalStatus}
+opened: ${origin.retrievalStatus === 'retrieved' ? 'full' : 'no'}
 status: ${origin.retracted ? 'retracted' : 'current'}
 correctedFormOf: none
 startingGrade: ${warrant.startingGrade}
@@ -86,7 +89,7 @@ ${UPGRADE_ROWS.map((r) => `| ${r} | ${upgrades.has(r) ? 'yes' : 'no'} | ${upgrad
 `;
 }
 
-export function saveRun(ledger: LedgerInput, trace: Pick<RunTrace, 'runId' | 'modelIds' | 'completedAt'>, dataDir: string): SavedRun {
+export function saveRun(ledger: LedgerInput, trace: Pick<RunTrace, 'runId' | 'modelIds' | 'completedAt'>, dataDir: string, log: LogEntry[] = []): SavedRun {
   if (ledger.classification.primary !== 'simple_factual') {
     throw new SaveRunError(`only simple factual claims can be saved yet, not ${ledger.classification.primary}`);
   }
@@ -178,18 +181,28 @@ ${rivals.map((r) => `| ${r.id} | ${clean(r.description)} | ${r.plausibilityRelat
 `;
   added.set(`claims/${claimId}.md`, claim(claimId));
 
+  if (log.length) {
+    const broken = verifyLog(log);
+    if (broken.length) throw new SaveRunError(`the process log was edited or is incomplete (entry ${broken.join(', ')}), so nothing was saved`);
+    added.set(`${LOG_FOLDER}/${claimId}.jsonl`, log.map((e) => JSON.stringify(publicEntry(e)) + '\n').join(''));
+  }
+
   // Try it on a copy first, so a bad record never lands in data/.
   const trial = fs.mkdtempSync(path.join(os.tmpdir(), 'save-run-'));
   try {
     fs.cpSync(dataDir, trial, { recursive: true });
-    for (const [file, text] of added) fs.writeFileSync(path.join(trial, file), text);
+    const write = (dir: string) => {
+      if (log.length) fs.mkdirSync(path.join(dir, LOG_FOLDER), { recursive: true });
+      for (const [file, text] of added) fs.writeFileSync(path.join(dir, file), text);
+    };
+    write(trial);
     const result = evaluateData(trial);
     const saved = result.results.get(claimId)!.verdict;
     const original = evaluate({ ...ledger, schemaVersion: saved.schemaVersion, counterAdversarialStatus: ledger.counterAdversarialStatus ?? 'untested' });
     if (saved.band === null || saved.band !== original.band || saved.qualifier !== original.qualifier) {
       throw new SaveRunError(`the saved files would give "${saved.band}" but the run gave "${original.band}", so nothing was saved`);
     }
-    for (const [file, text] of added) fs.writeFileSync(path.join(dataDir, file), text);
+    write(dataDir);
     fs.writeFileSync(path.join(dataDir, LOCK_FILE), JSON.stringify(lockFor(result), null, 2) + '\n');
     return {
       claimId,

@@ -1,10 +1,11 @@
 ---
-templateVersion: 0.5.0
+templateVersion: 0.6.0
 claimKind: origin
 id: british-doctors-study-2004
 url: https://www.doi.org/10.1136/BMJ.38142.554479.AE
 retrieved: 2026-12-27
 retrievalStatus: retrieved
+opened: part
 status: current
 correctedFormOf: none
 startingGrade: re_testable

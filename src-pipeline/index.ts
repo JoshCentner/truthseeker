@@ -17,6 +17,7 @@ export type { LlmClient } from './llm-client.js';
  * apiKey-in/GeminiLlmClient-out shape doesn't allow.
  */
 export { runOrchestration } from './run-pipeline.js';
+export { readRunLog } from './storage.js';
 
 /**
  * FR-007: requires a caller-supplied key; never falls back to an
@@ -37,7 +38,7 @@ export async function runPipeline(
   const llm = new GeminiLlmClient(apiKey, options.modelId);
 
   try {
-    return await runOrchestration(claim, llm, options);
+    return await runOrchestration(claim, llm, { followUps: true, ...options });
   } catch (err) {
     // FR-010: an authorization failure is distinguished from every other
     // failure category this pipeline can produce.

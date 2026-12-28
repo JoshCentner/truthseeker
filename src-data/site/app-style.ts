@@ -76,6 +76,10 @@ summary::-webkit-details-marker { display: none; }
 .framed { align-items: start; padding: 12px 0; } .framed h3 { font-size: 16px; font-weight: 500; color: var(--sun); } .framed .was { font-size: 16px; color: var(--soft); }
 .slab { display: block; background: #f6f0e4; color: var(--night); border-radius: 34px 40px 30px 38px; padding: 20px 26px; margin-bottom: 26px; font-size: 18px; line-height: 1.3; text-decoration: none; }
 .slab strong { display: block; margin-top: 8px; font-size: 25px; font-weight: 500; }
+.step { border-top: 1px solid #ffffff2b; } .step summary, .step.plain { display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 58px; padding: 10px 0; text-decoration: none; font-size: 18px; line-height: 1.3; }
+.step p { font-size: 16px; line-height: 1.45; margin-bottom: 8px; color: var(--soft); } .step p strong { font-weight: 500; color: var(--ink); } .step[open] > :last-child { padding-bottom: 14px; } .step summary span::after { content: ' +'; color: var(--sun); } .step[open] summary span::after { content: ' \\2212'; } .step a { display: inline-block; padding: 8px 0; }
+.tag { flex: none; font-size: 14px; border-radius: 14px; padding: 4px 11px; background: #ffffff1f; } .tag.rule { background: var(--sun); color: var(--night); } .tag.off { background: none; border: 1.5px dashed #6d8a8e; color: #a9bfc0; }
+.lean { margin-top: 10px; font-size: 16px; color: var(--sun); } .answer.three { font-size: 34px; line-height: 1.1; } .clue p + p { margin-top: 10px; } .clue .was { color: var(--sun); }
 .ends a { display: flex; align-items: center; min-height: 48px; }
 
 .how .sky { min-height: 176px; } .how .why { text-align: center; } .how .why h1 { font-size: 27px; line-height: 1.2; font-weight: 500; } .how .asked p { flex: 1; }

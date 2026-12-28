@@ -52,6 +52,7 @@ always produce identical bytes.
 |---|---|
 | `id`, `url`, `retrieved` | identity, where it was fetched, and when (YYYY-MM-DD) |
 | `retrievalStatus` | `retrieved` or `could_not_retrieve` (counted as a bare assertion) |
+| `opened` | How much of the source was read for the record: `full`, `part` (an abstract, an extract, one table, or an account of it) or `no` |
 | `status`, `correctedFormOf` | `current`, `retracted` or `corrected`, and the id it corrects |
 | `startingGrade` | `re_testable`, `physical_documentary`, `contemporaneous_record`, `testimony`, `assertion` |
 | `reliability` | `strong`, `mixed`, `unknown`, `poor`, `fabricator` |

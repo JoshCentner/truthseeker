@@ -33,3 +33,6 @@ verdicts.lock.json        generated: the band the engine computed for each claim
 
 Field reference for the dataset: `docs/data-format.md`. Why it is built this way:
 `docs/adr/0001-git-markdown-data-store.md`.
+
+`band-changes.md` says why any committed answer moved. `logs/` holds the process log of each claim saved from an automatic run
+(none yet).

@@ -65,6 +65,27 @@ export default [
     },
   },
   {
+    // The checks, rules and step list decide things, so they carry the engine's determinism rule.
+    // log.ts is the exception by nature: it records when things happened.
+    files: ['src-process/**/*.ts'],
+    ignores: ['src-process/tests/**', 'src-process/log.ts'],
+    languageOptions: {
+      parser: tsParser,
+      parserOptions: { sourceType: 'module' },
+    },
+    plugins: {
+      '@typescript-eslint': tsPlugin,
+    },
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        { selector: "CallExpression[callee.object.name='Date'][callee.property.name='now']", message: 'A check must give the same answer every time.' },
+        { selector: "NewExpression[callee.name='Date'][arguments.length=0]", message: 'A check must give the same answer every time.' },
+        { selector: "CallExpression[callee.object.name='Math'][callee.property.name='random']", message: 'A check must give the same answer every time.' },
+      ],
+    },
+  },
+  {
     ignores: ['dist/**', 'node_modules/**', 'tests/**'],
   },
 ];

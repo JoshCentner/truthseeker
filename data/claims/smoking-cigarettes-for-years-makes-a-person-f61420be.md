@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.5.0
+templateVersion: 0.6.0
 claimKind: claim
 id: smoking-cigarettes-for-years-makes-a-person-f61420be
 canonicalRestatement: |

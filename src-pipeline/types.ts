@@ -161,4 +161,10 @@ export interface RunOptions {
    * the trace, so a caller can surface live progress during a real,
    * multi-minute run. */
   onProgress?: (step: string) => void;
+  /**
+   * Whether a flagged check may send the run back for more sources, once. On for real runs
+   * (runPipeline, the dashboard). Off by default here so a scripted or replayed run is never asked
+   * for model replies its script does not hold; the skipped follow-up is logged.
+   */
+  followUps?: boolean;
 }
