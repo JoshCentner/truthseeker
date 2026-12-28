@@ -62,7 +62,7 @@ mark against the claim (`consistent` / `inconsistent`); `not_applicable` corrobo
 
 | # | Band | Qualifier | Conditions (ALL must hold) | Protocol clause quoted | Fixture | FR |
 |---|---|---|---|---|---|---|
-| 2 | `refuted` | — | a load-bearing origin is `retracted` | "load-bearing origin retracted or fabricated" | `tree1-refuted` | FR-010 |
+| 2 | `refuted` | — | an origin marked for the claim is `retracted` AND the band is lower without the retracted support (engine 0.7.0; before, any retracted origin) | "load-bearing origin retracted or fabricated" | `tree1-refuted`, `tree1-retracted-*` | FR-010 |
 | 3 | `refuted` | — | `adversarialStatus === 'failed'` | "adversarial Failed on the load-bearing evidence" | `tree1-refuted-adversarial-failed` | FR-020 |
 | 4 | `unsupported` | — | no line survives normalization at any weight — **neither** supporting **nor** opposing | "nothing survives at any weight" | `tree1-unsupported` | FR-011b |
 | 5 | `contested` | `insufficient_evidence` | lines survive but none is diagnostic | "all surviving evidence non-diagnostic" | `tree1-contested-nondiagnostic` | — (unchanged) |

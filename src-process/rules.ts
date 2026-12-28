@@ -30,11 +30,11 @@ export const RULES = [
   },
   {
     id: 'two-roots', source: 'Tree 1', say: 'The top answer needs at least two sources that don’t share a root.',
-    uneven: 'Calling something false needs only one strong source that held up. Whether that is fair is being looked at.',
+    uneven: 'Calling something false can take one source. But it has to be the strongest kind, at least match everything on the other side, and have held up when attacked.',
   },
   {
-    id: 'withdrawn', source: 'Step 2, retracted origins', say: 'A withdrawn source is dropped. If it was holding the claim up, the claim falls.',
-    uneven: 'If the withdrawn source was against the claim, we judge the claim on what’s left. If it was for the claim, the claim falls, today even when other sources still back it up. Whether that last part is right is being looked at.',
+    id: 'withdrawn', source: 'Step 2, retracted origins', say: 'A withdrawn source is dropped. If the answer needed it, the claim falls.',
+    uneven: 'Only a source for the claim can bring it down this way. If a source against it is withdrawn, we judge the claim on what’s left. The person making the claim has to back it up.',
   },
 ] as const satisfies readonly Rule[];
 export type RuleId = (typeof RULES)[number]['id'];

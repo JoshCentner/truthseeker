@@ -23,6 +23,8 @@ const RULE_WORDS: Record<string, string> = {
   'T1-CAP-NONDIAGNOSTIC': 'So nothing tells the claim apart from the others.',
   'T1-STAKE-ONLY-FOR': 'Only people with a stake spoke for it, so that side gave way.',
   'T1-STAKE-ONLY-AGAINST': 'Only people with a stake spoke against it, so that side gave way.',
+  'T1-REFUTED': 'A source it needed was withdrawn.',
+  'T1-RETRACTED-NOT-LOAD-BEARING': 'A source for it was withdrawn, but the answer didn’t need it.',
   'T1-ESTABLISHED': 'At least two separate roots, a record or better, no other explanation left, nothing left against it, and it held up when attacked.',
   'T1-PROBABLE': 'It meets the rules for the top answer except one.',
   'T1-DOUBTFUL': 'What’s left leans against it.',

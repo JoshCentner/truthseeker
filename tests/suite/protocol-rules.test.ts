@@ -96,12 +96,14 @@ const BOTH: Record<RuleId, { for: () => void; against: () => void }> = {
   },
   'two-roots': {
     for: () => expect(band([say('for', PHYSICAL)])).toBe('contested'),
-    // Uneven, and said so on the site: TASKS R-16.
+    // Uneven by the owner's decision of 2026-09-17 (spec 006), and said so on the site.
     against: () => expect(band([say('against', PHYSICAL)], { counterAdversarialStatus: 'survived' })).toBe('refuted'),
   },
   withdrawn: {
-    // Falls even though two good sources remain. Open question, said so on the site: TASKS R-16.
-    for: () => expect(band([{ ...FOR, o: { retracted: true } }, FOR, FOR])).toBe('refuted'),
+    for: () => {
+      expect(band([{ ...FOR, o: { retracted: true } }, FOR])).toBe('refuted');
+      expect(band([{ ...FOR, o: { retracted: true } }, FOR, FOR])).toBe('established');
+    },
     against: () => expect(band([FOR, FOR, { ...AGAINST, o: { retracted: true } }])).toBe('established'),
   },
 };
@@ -168,6 +170,23 @@ describe('what must hold for any evidence at all (2,000 made-up tables)', () => 
         return evaluate(withdrawn).band !== evaluate(without(l, gone)).band;
       }).slice(0, 1),
     ).toEqual([]);
+  });
+
+  it('withdrawing a source for the claim gives Refuted, or the answer without it, and never a better one', () => {
+    let sank = 0;
+    let held = 0;
+    for (const l of cases) {
+      const id = l.diagnosticityEntries.find((e) => e.against === 'claim' && e.mark === 'consistent')?.lineOriginId;
+      if (!id) continue;
+      const before = evaluate(l).band!;
+      const left = evaluate(without(l, id)).band!;
+      const now = evaluate({ ...l, origins: l.origins.map((o) => (o.id === id ? { ...o, retracted: true } : o)) }).band;
+      const needed = bandRank(left) < bandRank(before);
+      expect(now, JSON.stringify(l)).toBe(needed ? 'refuted' : left);
+      if (needed) sank++;
+      else held++;
+    }
+    expect(Math.min(sank, held)).toBeGreaterThan(100);
   });
 
   it('the order sources are listed in never matters', () => {

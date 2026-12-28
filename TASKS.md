@@ -115,15 +115,14 @@ against.
   `src-pipeline/run-pipeline.ts`), and the `opened` value given to each source. Sources read through an extract were
   marked `part`; older sources were marked `full` from what their records say.
 
-- [ ] **R-16 · Rules that are not even-handed** — *Methodology · mirror rule*
-  Found by check 5.
-  - [x] A retracted source made the engine call the claim Refuted even when that source was against the claim. Fixed in
-        engine 0.6.0 (2026-12-28, owner's go-ahead): it is now dropped, as Step 2 says. Only a retracted source marked
-        for the claim refutes. No committed band moved. Needs the owner's methodology review with the rest of the branch.
-  - [ ] A retracted source for a claim refutes it even when other independent sources still back it up. The protocol
-        says "load-bearing" and does not define it. One option: load-bearing means the band would change without it.
-  - [ ] Established needs two independent clusters; Refuted needs one decisive one.
-  No current record turns on either open point. The tests record today's behaviour and the process page admits both.
+- [ ] **R-16 · Validate the withdrawn-source rule** — *Methodology · mirror rule*
+  Found by check 5, built 2026-12-28 with the owner's go-ahead. A retracted source against a claim is dropped (engine
+  0.6.0). A retracted source for it refutes only if the band would be lower without it, all retracted sources taken
+  together (engine 0.7.0). The protocol now defines "load-bearing" that way. No committed band moved.
+  Still to decide: a claim that loses needed support comes out Refuted ("false"), even when one good source is left.
+  The protocol asks for that, but it also says losing support is not proof of falsity (Unsupported).
+  Not open: Refuted needing one decisive cluster where Established needs two. The owner decided that on 2026-09-17
+  (PROJECT-TRACKER, spec 006). An earlier version of this entry wrongly listed it.
 
 - [ ] **R-15 · Validate the Oxfam regrade** — *Content*
   Its 2026 method note was opened, so `oxfam-hk-2026` went from testimony to re-testable. "8 people own 80%" stays

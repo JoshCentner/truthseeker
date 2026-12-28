@@ -47,8 +47,8 @@ radio recording. Check 3 named Oxfam's unopened note.
 - *The moonwalk broadcast could not have been faked* is Contested, and falls to Unsupported without
   `berry-faking-footage-2019`.
 
-Checks 4 and 5 were not run then. Building check 5 found two rules that treat the sides differently for no stated reason
-(TASKS R-16). The site's process page says so.
+Checks 4 and 5 were not run then. Building check 5 found that any retracted source refuted a claim, whichever side it was on
+(TASKS R-16, since fixed). The site's process page lists every rule that differs by side, and why.
 
 ## Cost
 

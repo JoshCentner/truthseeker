@@ -11,11 +11,11 @@ export interface NormalizedLedger {
   dependenceMap: { clusterId: string; channels: ContaminationChannel[]; memberLineIds: string[] }[];
   rivals: Rival[];
   /**
-   * True when a retracted origin was holding the claim up, i.e. marked consistent with it (FR-032's
-   * Refuted condition). A retracted origin on any other side is only dropped (protocol Step 2):
-   * losing evidence against a claim cannot show the claim false.
+   * Retracted origins that were marked for the claim. Tree 1 decides whether the claim depended on
+   * them. A retracted origin on any other side is only dropped (protocol Step 2): losing evidence
+   * against a claim cannot show the claim false.
    */
-  hasRetractedSupport: boolean;
+  retractedSupport: string[];
   /** Surviving origins that may corroborate a side but never carry one (Step 3, interested party). */
   corroborationOnly: Set<string>;
 }
@@ -27,9 +27,9 @@ export function normalize(input: LedgerInput): NormalizedLedger {
     return gradeWarrant(origin, warrant);
   });
 
-  const hasRetractedSupport = input.origins.some(
-    (o) => o.retracted && input.diagnosticityEntries.some((e) => e.lineOriginId === o.id && e.against === 'claim' && e.mark === 'consistent'),
-  );
+  const retractedSupport = input.origins
+    .filter((o) => o.retracted && input.diagnosticityEntries.some((e) => e.lineOriginId === o.id && e.against === 'claim' && e.mark === 'consistent'))
+    .map((o) => o.id);
   const gradedWarrants = gradedOrNull.filter((g): g is NonNullable<typeof g> => g !== null);
 
   const survivingWarrants = gradedWarrants.filter((w) => survives(w.finalGrade));
@@ -60,7 +60,7 @@ export function normalize(input: LedgerInput): NormalizedLedger {
     clusters,
     dependenceMap,
     rivals: ratedRivals,
-    hasRetractedSupport,
+    retractedSupport,
     corroborationOnly: new Set(survivingWarrants.filter(corroboratesOnly).map((w) => w.originId)),
   };
 }
