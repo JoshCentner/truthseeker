@@ -116,6 +116,15 @@ against.
   `src-pipeline/run-pipeline.ts`), and the `opened` value given to each source. Sources read through an extract were
   marked `part`; older sources were marked `full` from what their records say.
 
+- [ ] **R-17 · Validate four new claims, and decide whether a myth nobody serious defends can be Refuted** — *Content*, *Methodology*
+  Drafted by hand on 2026-12-28 from live sources, most read in abstract or extract: MMR and autism (the pattern and the
+  cause), 10% of the brain, flat Earth; eleven sources. Check first: `counterAdversarialStatus: survived` on MMR (the
+  2009 vaccine-court test cases) and on flat Earth (believers' own filmed test).
+  "We use 10% of our brains" comes out Doubtful, like the Great Wall, though everything found is against it. Refuted needs
+  the contrary evidence to have survived a serious attempt to save the claim, and nobody with the skill to test it was
+  found trying. So the least defended myths cannot reach Refuted. The counter-steelman step (F-16) is the protocol's
+  own answer: the process makes the best case for the claim itself. It is not built.
+
 - [ ] **R-16 · Validate the withdrawn-source rule** — *Methodology · mirror rule*
   Found by check 5, built 2026-12-28 with the owner's go-ahead. A retracted source against a claim is dropped (engine
   0.6.0). A retracted source for it refutes only if the band would be lower without it, all retracted sources taken

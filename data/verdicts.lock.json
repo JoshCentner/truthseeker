@@ -11,11 +11,25 @@
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
+    "children-who-get-the-mmr-vaccine-are-diagnosed-7c4ef73b": {
+      "inputHash": "21bf4ebe150e6fc0f14f3b262dfd9a4b57733c15b965d2fd0a76aa2ccb179285",
+      "band": "refuted",
+      "qualifier": null,
+      "tree": "tree1_simple_factual",
+      "refusalReason": null
+    },
     "fewer-than-100-of-the-world-s-richest-people-86c53337": {
       "inputHash": "40835ed9f52bbbedf6f49ddb18a636ed3426f9c5187c01e042454dbc7a0834a8",
       "band": "contested",
       "qualifier": "insufficient_evidence",
       "tree": "aggregation",
+      "refusalReason": null
+    },
+    "getting-the-mmr-vaccine-makes-a-child-more-f22ea257": {
+      "inputHash": "afb79394b87c1b6d67f3e36fce073bfaa93ae222405e684f065b15c84c8dce10",
+      "band": "refuted",
+      "qualifier": null,
+      "tree": "tree2_causal",
       "refusalReason": null
     },
     "humans-landed-on-the-moon-in-1969-ba911e9f": {
@@ -60,6 +74,13 @@
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
+    "people-use-only-about-10-of-their-brains-and-be6971e9": {
+      "inputHash": "d534dd05ba7aef8d80a9a0ec7647c91b5ee97b095f2b1f6ae0be83621b10279e",
+      "band": "doubtful",
+      "qualifier": "doubtful_no_surviving_support",
+      "tree": "tree1_simple_factual",
+      "refusalReason": null
+    },
     "people-walked-on-the-surface-of-the-moon-in-1969-846c7cac": {
       "inputHash": "d96b6b8fc21c2aa31df12f38e5e20b3a2036b9d29c7580c80fe2082f9cb235b9",
       "band": "established",
@@ -85,6 +106,13 @@
       "inputHash": "2f745e2c4ca0faeb705604f4ffa2a4cf2b36d7859f870e8ed6a51adf3fdba738",
       "band": "contested",
       "qualifier": "insufficient_evidence",
+      "tree": "tree1_simple_factual",
+      "refusalReason": null
+    },
+    "the-earth-is-flat-061bf530": {
+      "inputHash": "78687033121ce795c36d9bd5edbe4886025a6f7770e3e2e3be0f1f9bc9cb2264",
+      "band": "refuted",
+      "qualifier": null,
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
