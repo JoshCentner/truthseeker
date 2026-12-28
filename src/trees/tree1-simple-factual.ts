@@ -71,7 +71,7 @@ export function evaluateTree1(input: LedgerInput, normalized: NormalizedLedger):
   });
 
   // A falsity finding takes priority over any burden finding.
-  if (normalized.hasRetractedOrigin) {
+  if (normalized.hasRetractedSupport) {
     return refuted('T1-REFUTED', 'Tree 1: load-bearing origin retracted');
   }
   // Must stay above the Established and Probable gates.

@@ -3,6 +3,7 @@ import { evaluate, type LedgerInput } from '../../src/index.js';
 import { normalize } from '../../src/normalize/index.js';
 import { bandRank } from '../../src/schema/bandOrder.js';
 import { RULES, type RuleId } from '../../src-process/rules.js';
+import { without } from '../../src-process/checks.js';
 import { baseLedger, makeOrigin, makeWarrant } from '../fixtures/helpers.js';
 
 /**
@@ -99,9 +100,9 @@ const BOTH: Record<RuleId, { for: () => void; against: () => void }> = {
     against: () => expect(band([say('against', PHYSICAL)], { counterAdversarialStatus: 'survived' })).toBe('refuted'),
   },
   withdrawn: {
-    for: () => expect(band([{ ...FOR, o: { retracted: true } }, FOR])).toBe('refuted'),
-    // A fault, and said so on the site: TASKS R-16. Withdrawing evidence AGAINST a claim should not sink it.
-    against: () => expect(band([FOR, FOR, { ...AGAINST, o: { retracted: true } }])).toBe('refuted'),
+    // Falls even though two good sources remain. Open question, said so on the site: TASKS R-16.
+    for: () => expect(band([{ ...FOR, o: { retracted: true } }, FOR, FOR])).toBe('refuted'),
+    against: () => expect(band([FOR, FOR, { ...AGAINST, o: { retracted: true } }])).toBe('established'),
   },
 };
 
@@ -154,6 +155,19 @@ describe('what must hold for any evidence at all (2,000 made-up tables)', () => 
     // Unsupported is a finding about effort, not a place on the scale, so it is left out of the comparison.
     expect(failing((l) => evaluate(l).band === 'unsupported' || bandRank(add(l, 'consistent')) >= bandRank(evaluate(l).band!))).toEqual([]);
     expect(failing((l) => evaluate(l).band === 'unsupported' || bandRank(add(l, 'inconsistent')) <= bandRank(evaluate(l).band!))).toEqual([]);
+  });
+
+  it('withdrawing a source against the claim is the same as never having found it', () => {
+    const contrary = (l: LedgerInput) => l.diagnosticityEntries.find((e) => e.against === 'claim' && e.mark === 'inconsistent')?.lineOriginId;
+    const withContrary = cases.filter((l) => contrary(l));
+    expect(withContrary.length).toBeGreaterThan(500);
+    expect(
+      withContrary.filter((l) => {
+        const gone = contrary(l)!;
+        const withdrawn = { ...l, origins: l.origins.map((o) => (o.id === gone ? { ...o, retracted: true } : o)) };
+        return evaluate(withdrawn).band !== evaluate(without(l, gone)).band;
+      }).slice(0, 1),
+    ).toEqual([]);
   });
 
   it('the order sources are listed in never matters', () => {

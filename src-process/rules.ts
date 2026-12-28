@@ -33,8 +33,8 @@ export const RULES = [
     uneven: 'Calling something false needs only one strong source that held up. Whether that is fair is being looked at.',
   },
   {
-    id: 'withdrawn', source: 'Step 2, retracted origins', say: 'If a source is withdrawn, it is dropped, and a claim that rested on it falls.',
-    uneven: 'Today a withdrawn source makes the claim fall even when that source was against it. That is a fault, and it is being looked at.',
+    id: 'withdrawn', source: 'Step 2, retracted origins', say: 'A withdrawn source is dropped. If it was holding the claim up, the claim falls.',
+    uneven: 'If the withdrawn source was against the claim, we judge the claim on what’s left. If it was for the claim, the claim falls, today even when other sources still back it up. Whether that last part is right is being looked at.',
   },
 ] as const satisfies readonly Rule[];
 export type RuleId = (typeof RULES)[number]['id'];

@@ -115,11 +115,15 @@ against.
   `src-pipeline/run-pipeline.ts`), and the `opened` value given to each source. Sources read through an extract were
   marked `part`; older sources were marked `full` from what their records say.
 
-- [ ] **R-16 · Two rules that are not even-handed** — *Methodology · mirror rule*
-  Found by check 5, not changed. (a) A retracted source makes the engine call the claim Refuted even when that source
-  was against the claim (`hasRetractedOrigin`). The protocol says to drop the source's line, and refutes only when the
-  evidence holding the claim up collapses. (b) Established needs two independent clusters; Refuted needs one decisive
-  one. No current record turns on either. The tests record today's behaviour, and the site's process page admits both.
+- [ ] **R-16 · Rules that are not even-handed** — *Methodology · mirror rule*
+  Found by check 5.
+  - [x] A retracted source made the engine call the claim Refuted even when that source was against the claim. Fixed in
+        engine 0.6.0 (2026-12-28, owner's go-ahead): it is now dropped, as Step 2 says. Only a retracted source marked
+        for the claim refutes. No committed band moved. Needs the owner's methodology review with the rest of the branch.
+  - [ ] A retracted source for a claim refutes it even when other independent sources still back it up. The protocol
+        says "load-bearing" and does not define it. One option: load-bearing means the band would change without it.
+  - [ ] Established needs two independent clusters; Refuted needs one decisive one.
+  No current record turns on either open point. The tests record today's behaviour and the process page admits both.
 
 - [ ] **R-15 · Validate the Oxfam regrade** — *Content*
   Its 2026 method note was opened, so `oxfam-hk-2026` went from testimony to re-testable. "8 people own 80%" stays
