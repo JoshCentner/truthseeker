@@ -4,7 +4,8 @@ Turns a raw claim into a `LedgerInput` that [`001`'s rule engine](../src/index.t
 gate runs first and always; an autonomous web-search step finds and retrieves real sources (via
 the model provider's own search grounding, never model memory); each origin is graded blind to
 the claim; diagnosticity is marked against the claim and any identified rivals; adversarial
-testing checks the lead evidence before assembly. Full design rationale is in
+testing checks the lead evidence, and a counter-steelman gives the strongest evidence against the claim
+the same treatment ([`counter-steelman.ts`](./counter-steelman.ts)), before assembly. Full design rationale is in
 [`specs/003-judgment-pipeline-mvp/`](../specs/003-judgment-pipeline-mvp/) — `research.md` and
 `data-model.md` especially.
 

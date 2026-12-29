@@ -95,6 +95,15 @@ export interface RivalHypothesis {
 // Adversarial testing (FR-031-032)
 // ---------------------------------------------------------------------------
 
+/** The counter-steelman's finding (counter-steelman.ts). A model may never report 'failed'. */
+export interface CounterSteelmanOutput {
+  status: 'survived' | 'untested';
+  /** Whether a test ran. 'untested' alone cannot say: it also covers a test that found a weakness. */
+  performed: boolean;
+  testedOriginId: string | null;
+  reason: string;
+}
+
 export interface AdversarialOutput {
   status: AdversarialStatus;
   revisionOccurred: boolean;

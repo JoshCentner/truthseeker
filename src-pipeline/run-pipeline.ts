@@ -11,6 +11,7 @@ import { generateRivals } from './rivals.js';
 import { markDiagnosticity } from './diagnosticity.js';
 import { runAdversarialTest } from './adversarial.js';
 import { assembleLedger } from './assemble-ledger.js';
+import { runCounterSteelman } from './counter-steelman.js';
 import { appendJsonLine, runLogFile } from './storage.js';
 import { SEED_REGISTRY } from './registry.js';
 import { ProcessLog } from '../src-process/log.js';
@@ -265,10 +266,12 @@ async function orchestrate(claim: string, client: LlmClient, options: RunOptions
     async function testAndAssemble(because: string): Promise<LedgerInput> {
       const adversarial = unwrap('adversarial', await runAdversarialTest(claim, origins, grades, diagnostics, llm));
       stamp('adversarial');
-      // The counter-steelman step is not built yet (TASKS F-16), so the run says so.
-      stamp('skip-step:counter-steelman');
-      await log.rule('counter-steelman', 'Not built yet, so every run says it was not done.', null, () => 'untested', () => 'not done');
-      const table = await log.rule('assemble-ledger', because, { origins: origins.map((o) => o.id), grades, diagnostics, rivals, adversarial }, () =>
+      // The mirror of the step above. Unlike the others it never stops the run: see counter-steelman.ts.
+      const counter = await runCounterSteelman(claim, origins, grades, diagnostics, llm);
+      remediationAttempts.push(...counter.attempts);
+      stamp('counter-steelman');
+      await log.rule('counter-steelman', counter.value.testedOriginId ? stepFor('counter-steelman').when : 'Nothing counts against the claim, so there was nothing to test.', counter.value.testedOriginId, () => counter.value, (o) => `${o.status}: ${o.reason}`);
+      const table = await log.rule('assemble-ledger', because, { origins: origins.map((o) => o.id), grades, diagnostics, rivals, adversarial, counter: counter.value }, () =>
         assembleLedger({
           claim,
           classification,
@@ -277,7 +280,7 @@ async function orchestrate(claim: string, client: LlmClient, options: RunOptions
           diagnostics,
           rivals,
           adversarialStatus: adversarial.status,
-          counterAdversarialStatus: 'untested',
+          counterAdversarialStatus: counter.value.status,
           steelmanPerformed: adversarial.performed,
           steelmanRevisionOccurred: adversarial.revisionOccurred,
           extraordinaryClusterSurvivedAdversarialTesting: classification.isExtraordinary ? false : null,

@@ -123,7 +123,8 @@ against.
   "We use 10% of our brains" comes out Doubtful, like the Great Wall, though everything found is against it. Refuted needs
   the contrary evidence to have survived a serious attempt to save the claim, and nobody with the skill to test it was
   found trying. So the least defended myths cannot reach Refuted. The counter-steelman step (F-16) is the protocol's
-  own answer: the process makes the best case for the claim itself. It is not built.
+  own answer: the process makes the best case for the claim itself. Built 2026-12-29. It changes no hand-worked record:
+  this one and the Great Wall keep `untested` until a run does the step (H-02) or R-08 says a hand-made one counts.
 
 - [ ] **R-16 · Validate the withdrawn-source rule** — *Methodology · mirror rule*
   Found by check 5, built 2026-12-28 with the owner's go-ahead. A retracted source against a claim is dropped (engine
@@ -344,7 +345,8 @@ Priority order. Depends-on lines are hard blockers; everything else can be reord
   precondition for the next:
     *2026-12-25, merged to `main`:* parts 1 to 3 built, approved by the owner
   to merge (engine stamped 0.4.0, because 0.3.0 was already stamped on verdicts using the old rule).
-  Part 4, the pipeline counter-steelman step, is not built; runs stamp `skip-step:counter-steelman`.
+  Part 4, the pipeline counter-steelman step, was built on 2026-12-29 on `feat/014-more-claims`, tested with scripted
+  replies only. Awaiting the owner's review: the prompt in `src-pipeline/counter-steelman.ts`.
 
 1. **Protocol amendment** to AGENT-PROTOCOL-v3.md: add a symmetric steelman step ("strongest
      case FOR the claim against the contrary evidence") with output Survived / Failed / Untested,

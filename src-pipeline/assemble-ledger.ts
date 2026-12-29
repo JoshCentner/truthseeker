@@ -21,7 +21,7 @@ export interface AssembleLedgerInput {
   diagnostics: DiagnosticityOutput[];
   rivals: RivalHypothesis[];
   adversarialStatus: 'survived' | 'failed' | 'untested';
-  /** The counter-steelman's outcome. 'untested' until the step exists (FR-033). */
+  /** The counter-steelman's outcome (counter-steelman.ts). */
   counterAdversarialStatus: 'survived' | 'failed' | 'untested';
   steelmanPerformed: boolean;
   steelmanRevisionOccurred: boolean;
