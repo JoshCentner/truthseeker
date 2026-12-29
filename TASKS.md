@@ -123,8 +123,18 @@ against.
   "We use 10% of our brains" comes out Doubtful, like the Great Wall, though everything found is against it. Refuted needs
   the contrary evidence to have survived a serious attempt to save the claim, and nobody with the skill to test it was
   found trying. So the least defended myths cannot reach Refuted. The counter-steelman step (F-16) is the protocol's
-  own answer: the process makes the best case for the claim itself. Built 2026-12-29. It changes no hand-worked record:
-  this one and the Great Wall keep `untested` until a run does the step (H-02) or R-08 says a hand-made one counts.
+  own answer: the process makes the best case for the claim itself. Built 2026-12-29, and
+  run the same day with fresh Claudes instead of Gemini (tools/manual-run/counter-steelman/2026-12-29.md). The brain and
+  the Great Wall stay `untested`: every run found a genuine weakness. MMR held up. No band moved.
+  **Flat Earth: do not approve yet.** Its one decisive source has a gap (haze on a flat Earth bends the horizon as much).
+  It needs a second, different kind of source.
+
+- [ ] **R-18 · Should the counter-steelman see one source or all of them?** — *Methodology · Principle II*
+  Spec 006 FR-030 (owner, 2026-09-17) gives it one source. The protocol says to attack "the opposing lines". Seen
+  alone, the 2012 brain study has a gap that the other sources might cover, and so does the horizon study. Options: keep
+  one source; show all the sources against the claim together, still without grades or rivals; or ask a second question, whether the
+  weakness stops the source counting against the claim. Decide before looking at which claims it would move, and test on new ones.
+  Also: the engine's condition text says the step "was not performed" when it ran and found a weakness. Fix with the next engine bump.
 
 - [ ] **R-16 · Validate the withdrawn-source rule** — *Methodology · mirror rule*
   Found by check 5, built 2026-12-28 with the owner's go-ahead. A retracted source against a claim is dropped (engine

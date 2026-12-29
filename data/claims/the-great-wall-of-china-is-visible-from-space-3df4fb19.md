@@ -132,11 +132,15 @@ evidence points: the independent optics calculation reaches the same conclusion 
 
 ### For the claim, against its contrary evidence
 
-n/a: not performed in the run, which predates this step. The run's attack on the calculation found
+The first run predates this step. Its attack on the calculation found
 the strongest point for the claim: visual acuity measures telling two points apart, while spotting
 one long, high-contrast line is a different task with a much finer threshold, which is why roads and
-contrails are visible far below the acuity limit. That is recorded here but was not run as a blind
-counter-steelman, so `counterAdversarialStatus: untested`.
+contrails are visible far below the acuity limit. That was not a blind test.
+
+On 2026-12-29 fresh Claudes, shown only the claim and one source, ran it blind (tools/manual-run/counter-steelman/2026-12-29.md). Two took the
+astronaut's photo: its page says "difficult or impossible", and only "impossible" contradicts the claim. Two took the calculation:
+the article itself says thin-line detection is not the barrier, so contrast decides it, and it never measures contrast. All four
+found a genuine weakness, so `counterAdversarialStatus: untested`.
 
 ## 9. Band
 
@@ -146,7 +150,7 @@ Computed by the engine, never written here. It is shown at the top of this recor
 
 - Fetching and grading the unread paper (`tandfonline-doi-10824000609480619`): the only source in
   the record arguing for the claim.
-- A blind counter-steelman on the line-detection objection, recorded as survived or failed.
+- A measurement of how much the wall stands out from the ground around it, seen from orbit. The blind test found that is the gap.
 - Astronaut first-hand statements traced to their originals, in either direction.
 
 ## 11. Scope and non-inference

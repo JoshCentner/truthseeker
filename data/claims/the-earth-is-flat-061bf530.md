@@ -88,7 +88,8 @@ add to the case, but a sceptic of space agencies would set them aside, and the c
 
 **Specifics:** people who believe the Earth is flat set out to prove it on film in 2018, with their own equipment. Their
 light test failed in the way a curved Earth predicts. They had the motive and the access. Their skill as testers is the
-weak point. Recorded as `counterAdversarialStatus: survived`. **For the owner to check.**
+weak point. Recorded as `counterAdversarialStatus: survived`. **Do not
+approve yet:** that test is not the source the refutation rests on, and the source it does rest on has a gap (section 8).
 
 ## 8. Steelman
 
@@ -99,7 +100,11 @@ The horizon bends from high enough up, and a test designed by believers came out
 ### For the claim, against its contrary evidence
 
 From the ground, and even from most flights, the horizon does look straight; the study says so. Light bends in air, which can
-hide or show distant objects in ways that confuse simple tests. Neither makes a flat Earth's horizon curve with height.
+hide or show distant objects in ways that confuse simple tests. 
+On 2026-12-29 a fresh Claude, shown only the claim and the horizon study, found a real gap (tools/manual-run/counter-steelman/2026-12-29.md).
+If haze cuts the view off in a circle, a flat Earth's horizon would also look bent from a plane. With haze 200 km away the
+bend comes to 0.52 degrees across that photo; the study measured 0.51. The haze would have to sit at just the right distance, while a
+round Earth predicts the bend from its known size. So the study still favours a round Earth, but it does not settle it alone.
 
 ## 9. Band
 

@@ -113,6 +113,9 @@ flaws, only observe rather than experiment, and could miss a small vulnerable gr
 find "no association" for MMR with high strength of evidence. The Danish and American studies both looked at children at
 higher risk and found no rise. A very small or very rare effect cannot be ruled out by any study of this kind.
 
+On 2026-12-29 a fresh Claude, shown only the claim and the Danish study, argued for the claim and judged that the study held up
+(tools/manual-run/counter-steelman/2026-12-29.md).
+
 ## 9. Band
 
 Computed by the engine, never written here. It is shown at the top of this record's page.

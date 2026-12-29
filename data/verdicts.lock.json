@@ -12,7 +12,7 @@
       "refusalReason": null
     },
     "children-who-get-the-mmr-vaccine-are-diagnosed-7c4ef73b": {
-      "inputHash": "21bf4ebe150e6fc0f14f3b262dfd9a4b57733c15b965d2fd0a76aa2ccb179285",
+      "inputHash": "7395f2285860bfb79c071a13ec5a31ab386a0656f3dac3cfaf1b11bc9a16cc5d",
       "band": "refuted",
       "qualifier": null,
       "tree": "tree1_simple_factual",
@@ -26,7 +26,7 @@
       "refusalReason": null
     },
     "getting-the-mmr-vaccine-makes-a-child-more-f22ea257": {
-      "inputHash": "afb79394b87c1b6d67f3e36fce073bfaa93ae222405e684f065b15c84c8dce10",
+      "inputHash": "f8938ed2e6503bcbb2796761ab9877319e029f5fba20da00bcb7beff2d27edec",
       "band": "refuted",
       "qualifier": null,
       "tree": "tree2_causal",
@@ -75,7 +75,7 @@
       "refusalReason": null
     },
     "people-use-only-about-10-of-their-brains-and-be6971e9": {
-      "inputHash": "d534dd05ba7aef8d80a9a0ec7647c91b5ee97b095f2b1f6ae0be83621b10279e",
+      "inputHash": "a7d1b18b7cb327ab199b6ed6ff83ea672b7227d4952f49e0d6fa19f37e66c1e7",
       "band": "doubtful",
       "qualifier": "doubtful_no_surviving_support",
       "tree": "tree1_simple_factual",
@@ -110,14 +110,14 @@
       "refusalReason": null
     },
     "the-earth-is-flat-061bf530": {
-      "inputHash": "78687033121ce795c36d9bd5edbe4886025a6f7770e3e2e3be0f1f9bc9cb2264",
+      "inputHash": "7bd50ae967487337e496c9946c588422016e26dcc584786bd734a06719c58c10",
       "band": "refuted",
       "qualifier": null,
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
     "the-great-wall-of-china-is-visible-from-space-3df4fb19": {
-      "inputHash": "474b05e809178ae6f35a2d2b55877a8bab9735d215a162a6501e57f3d68862e7",
+      "inputHash": "1d15875e171f8b1cbf4efcac9b526808bcb7d60e45abfa7fd929ead674f0e318",
       "band": "doubtful",
       "qualifier": "doubtful_no_surviving_support",
       "tree": "tree1_simple_factual",

@@ -103,6 +103,10 @@ The scans show blood flow, not nerve cells, and the 2012 figure of over 95% depe
 strictest gave 71%. Even 71% is far above 10%. And in one sense the brain is quiet: an energy calculation suggests
 possibly fewer than 1% of cells in its outer layer can fire hard at once.
 
+On 2026-12-29 two fresh Claudes, shown only the claim and the 2012 study, each built this case (tools/manual-run/counter-steelman/2026-12-29.md).
+Both found the same genuine weakness: the study does not show that the widespread signal is nerve cells working. Both also said
+it does not rescue the claim, since the ordinary, steady response alone covers about 28%. A weakness means `untested`.
+
 ## 9. Band
 
 Computed by the engine, never written here. It is shown at the top of this record's page.
