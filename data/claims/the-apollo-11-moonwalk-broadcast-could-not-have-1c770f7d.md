@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: claim
 id: the-apollo-11-moonwalk-broadcast-could-not-have-1c770f7d
 canonicalRestatement: |

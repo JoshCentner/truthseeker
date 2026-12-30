@@ -1,11 +1,12 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: origin
 id: struve-arc-survey-1855
 url: https://fig.net/organisation/perm/hsm/history_of/measurements/struve/struve_arc_smith_2005.pdf
 retrieved: 2026-12-30
 retrievalStatus: retrieved
 opened: part
+readFrom: account
 status: current
 correctedFormOf: none
 startingGrade: re_testable

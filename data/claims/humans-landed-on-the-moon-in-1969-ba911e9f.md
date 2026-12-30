@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: claim
 id: humans-landed-on-the-moon-in-1969-ba911e9f
 canonicalRestatement: |

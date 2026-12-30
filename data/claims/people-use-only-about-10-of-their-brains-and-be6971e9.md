@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: claim
 id: people-use-only-about-10-of-their-brains-and-be6971e9
 canonicalRestatement: |

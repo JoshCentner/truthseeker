@@ -1,11 +1,12 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: origin
 id: jodrell-bank-apollo-11-luna-15
 url: https://www.jb.man.ac.uk/news/2009/luna15-apollo11/
 retrieved: 2026-12-27
 retrievalStatus: retrieved
 opened: part
+readFrom: original
 status: current
 correctedFormOf: none
 startingGrade: contemporaneous_record

@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: claim
 id: a-spacecraft-from-the-apollo-11-mission-landed-04e3af6f
 canonicalRestatement: |

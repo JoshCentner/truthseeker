@@ -1,11 +1,12 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: origin
 id: politifact-2016
 url: https://www.politifact.com/factchecks/2016/feb/17/bernie-sanders/pretty-much-money-sanders-says-80-richest-own-more/
 retrieved: 2026-10-07
 retrievalStatus: retrieved
 opened: full
+readFrom: original
 status: current
 correctedFormOf: none
 startingGrade: re_testable

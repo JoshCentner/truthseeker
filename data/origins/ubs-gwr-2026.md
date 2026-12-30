@@ -1,11 +1,12 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: origin
 id: ubs-gwr-2026
 url: https://www.ubs.com/global/en/media/display-page-ndp/en-20260630-gwr-2026.html
 retrieved: 2026-10-07
 retrievalStatus: retrieved
 opened: full
+readFrom: original
 status: current
 correctedFormOf: none
 startingGrade: physical_documentary

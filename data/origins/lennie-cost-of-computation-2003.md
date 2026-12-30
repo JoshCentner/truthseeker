@@ -1,11 +1,12 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: origin
 id: lennie-cost-of-computation-2003
 url: https://www2.bcs.rochester.edu/sites/plennie/pdfs/Lennie03a.pdf
 retrieved: 2026-12-28
 retrievalStatus: retrieved
 opened: part
+readFrom: original
 status: current
 correctedFormOf: none
 startingGrade: re_testable

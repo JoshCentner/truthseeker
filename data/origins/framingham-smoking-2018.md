@@ -1,11 +1,12 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: origin
 id: framingham-smoking-2018
 url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6235683
 retrieved: 2026-12-27
 retrievalStatus: retrieved
 opened: part
+readFrom: original
 status: current
 correctedFormOf: none
 startingGrade: re_testable

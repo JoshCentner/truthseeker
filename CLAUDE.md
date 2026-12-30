@@ -62,6 +62,7 @@ code lives in `src-data/` now. Older specs, briefs and TASKS entries still name 
 - **The home page is one page of views** (`src-data/site/app.ts`): the address's `#fragment` picks one in
   CSS, and `SITE_SCRIPT` is the site's only script. The picture is read off the engine's result; only the
   words come from a record's optional "In plain words" tables.
+- **Source ratings are for readers only** (`src-data/ratings.ts`, ADR 0005): never read by the engine, never totalled, never on an answer.
 - **The site's process page is drawn from `src-process/steps.ts` and `rules.ts`.** Their words are read by visitors. A new
   pipeline step must be on the list or the run throws; a new rule needs a test for and against or it won't compile.
 - **Every model call goes through `ProcessLog.watch()`** and says which step it is and why it ran. Never call a client directly.

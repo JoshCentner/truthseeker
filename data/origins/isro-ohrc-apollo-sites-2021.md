@@ -1,11 +1,12 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: origin
 id: isro-ohrc-apollo-sites-2021
 url: https://www.backyardastronomyguy.com/apollo-isro
 retrieved: 2026-12-27
 retrievalStatus: retrieved
 opened: part
+readFrom: account
 status: current
 correctedFormOf: none
 startingGrade: testimony

@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: claim
 id: the-earth-is-flat-061bf530
 canonicalRestatement: |

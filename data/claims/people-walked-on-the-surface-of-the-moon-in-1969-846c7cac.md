@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: claim
 id: people-walked-on-the-surface-of-the-moon-in-1969-846c7cac
 canonicalRestatement: |

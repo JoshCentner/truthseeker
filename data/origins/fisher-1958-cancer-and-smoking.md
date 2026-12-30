@@ -1,11 +1,12 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: origin
 id: fisher-1958-cancer-and-smoking
 url: https://www.york.ac.uk/depts/maths/histstat/fisher275.htm
 retrieved: 2026-12-27
 retrievalStatus: retrieved
 opened: part
+readFrom: original
 status: current
 correctedFormOf: none
 startingGrade: testimony

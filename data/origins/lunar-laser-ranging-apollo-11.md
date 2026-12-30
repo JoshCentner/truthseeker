@@ -1,11 +1,12 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: origin
 id: lunar-laser-ranging-apollo-11
 url: https://arxiv.org/pdf/0710.0890
 retrieved: 2026-12-27
 retrievalStatus: retrieved
 opened: part
+readFrom: account
 status: current
 correctedFormOf: none
 startingGrade: re_testable

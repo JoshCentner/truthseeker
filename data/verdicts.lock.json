@@ -5,119 +5,119 @@
   "schemaVersion": "0.2.0",
   "claims": {
     "a-spacecraft-from-the-apollo-11-mission-landed-04e3af6f": {
-      "inputHash": "27846b8f7efe94f9e07d79e64a0023cf708a97184ee158aa5341c8c37dce8d3b",
+      "inputHash": "b1bf94f79a1b25bd0042c2a7134d634f0292d90d4b06db052954c98418d072b9",
       "band": "established",
       "qualifier": null,
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
     "children-who-get-the-mmr-vaccine-are-diagnosed-7c4ef73b": {
-      "inputHash": "52582c1fc56f58431538cd12e01b2b75ca75f282d29461f90988bdbcbc919e8e",
+      "inputHash": "44d419f0beea0b743652cc9823f4d708574e3226e761364e78f0a15c10786e0a",
       "band": "refuted",
       "qualifier": null,
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
     "fewer-than-100-of-the-world-s-richest-people-86c53337": {
-      "inputHash": "40835ed9f52bbbedf6f49ddb18a636ed3426f9c5187c01e042454dbc7a0834a8",
+      "inputHash": "34dfff6816b5e028ea49e23779f9055dba81403103ee3467e50143fbafe3dfee",
       "band": "contested",
       "qualifier": "insufficient_evidence",
       "tree": "aggregation",
       "refusalReason": null
     },
     "getting-the-mmr-vaccine-makes-a-child-more-f22ea257": {
-      "inputHash": "f989744b9630902970ad544eb116b402158c9427c8d7d3d53ef01ac8c5937ffa",
+      "inputHash": "a06ba5f9cf215eb0b51f9a998034a60bb486d949539569ac13dea5b3b189d34c",
       "band": "refuted",
       "qualifier": null,
       "tree": "tree2_causal",
       "refusalReason": null
     },
     "humans-landed-on-the-moon-in-1969-ba911e9f": {
-      "inputHash": "ca4645eb42fb06fd27ab997bd8f7f8e7ee91623d0dd0a221f4a2150057cfcb6f",
+      "inputHash": "73a52110955e0c1ac7dff4dd932353f8ecf1277f0d7017db63b6573083f8a6ce",
       "band": "established",
       "qualifier": null,
       "tree": "aggregation",
       "refusalReason": null
     },
     "in-2016-80-of-the-world-s-wealth-was-owned-by-020e0082": {
-      "inputHash": "e343b7e38cf28e2f8488ac7ef83b6afddcf6e046ff107fdffbeb1863ba8279b0",
+      "inputHash": "56ef8116b46faa2d79f02902714888dcf163371778983cb1d90902009e34e4e7",
       "band": "doubtful",
       "qualifier": null,
       "tree": "aggregation",
       "refusalReason": null
     },
     "in-2016-80-people-together-owned-80-of-the-e390ee93": {
-      "inputHash": "ca6887e65bfe9beacefb3285b5f12007004bac7068d5c18a99e7be59bb782aed",
+      "inputHash": "2995864bcbf8765533d5e7b3ee36eeb0f316597da44f523a6cbe6196b54a2d8f",
       "band": "doubtful",
       "qualifier": "doubtful_no_surviving_support",
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
     "in-2016-fewer-than-100-of-the-world-s-richest-d619ab8d": {
-      "inputHash": "1ade7e2dc5e1e26a331bfe031105e79ee9500fc83ad062e2369b02384180d74f",
+      "inputHash": "e67c8968850d869b6eb0ef3b8358460f7639d066cdfa7f593372a8b971b634cd",
       "band": "contested",
       "qualifier": "insufficient_evidence",
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
     "in-2026-8-people-together-own-80-of-the-world-s-bcb97579": {
-      "inputHash": "7bffdbdf6feda3f5fa437d53f88cb95073b4eb4c6b2865e858730a312f55fc8b",
+      "inputHash": "b15e8730ad64ce17026bc2c0eba2d98f940c91a98d8daf4c6aee16a2691f9b60",
       "band": "doubtful",
       "qualifier": "doubtful_no_surviving_support",
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
     "in-2026-fewer-than-100-of-the-world-s-richest-df5e3df1": {
-      "inputHash": "b7282b8491f95931aafb146e405642e0ed4557ecc3b18ec8ba5134e533dc2608",
+      "inputHash": "9e251f841f3bf9e1afb50d6a4710199ed3995204fd3289b852d46182e13dca6d",
       "band": "contested",
       "qualifier": "insufficient_evidence",
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
     "people-use-only-about-10-of-their-brains-and-be6971e9": {
-      "inputHash": "5aa0d18e4695cf01be934ce63351c7bc61f15a2b5bfc3e7d76b74513a32d51b8",
+      "inputHash": "d8847a6db52789cb3eb825f6b2ce645318913d1bb89a1fb2854e73b061a984e8",
       "band": "refuted",
       "qualifier": null,
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
     "people-walked-on-the-surface-of-the-moon-in-1969-846c7cac": {
-      "inputHash": "d96b6b8fc21c2aa31df12f38e5e20b3a2036b9d29c7580c80fe2082f9cb235b9",
+      "inputHash": "a47c345a1119540f603ef12ca753c46a5a4490a4576fe1f2c2b1b12681fcaed3",
       "band": "established",
       "qualifier": null,
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
     "people-who-smoke-cigarettes-get-lung-cancer-f282eba6": {
-      "inputHash": "d4c64f70d308834739f5bf5bfb7e7c91b607e91f903e00fe1945d8c31d78fcc4",
+      "inputHash": "cc92d44f4e9e5da5146329305adc834c5d4835bc2c4601161438b7ffc0d5c180",
       "band": "established",
       "qualifier": null,
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
     "smoking-cigarettes-for-years-makes-a-person-f61420be": {
-      "inputHash": "20411be3c6884524de2df6d1d9df9474842021dd6f83ac2e7c74c6c55b4d69bf",
+      "inputHash": "223ed615b7a260f238f2bd9f4fe038a5627c23ccca3d2198a5596d87daf43360",
       "band": "probable",
       "qualifier": null,
       "tree": "tree2_causal",
       "refusalReason": null
     },
     "the-apollo-11-moonwalk-broadcast-could-not-have-1c770f7d": {
-      "inputHash": "2f745e2c4ca0faeb705604f4ffa2a4cf2b36d7859f870e8ed6a51adf3fdba738",
+      "inputHash": "3d4d04d26ea58cdbfaf1b75f3a7a86bbdd4777aa7a90b68edae0261371886afa",
       "band": "contested",
       "qualifier": "insufficient_evidence",
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
     "the-earth-is-flat-061bf530": {
-      "inputHash": "6d8c07aadabfffafaac22459f216ee1b1879a0c87c33fcbde27cd49e0535cc96",
+      "inputHash": "9a6db5bc403d07528958c36c9f593fde14a1198f8d558e9e8f6069dd6073d62d",
       "band": "refuted",
       "qualifier": null,
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
     "the-great-wall-of-china-is-visible-from-space-3df4fb19": {
-      "inputHash": "367ccbe05abe27933fb7d72239ba4679303fc6bb35904d0f084637b20e749be6",
+      "inputHash": "f7f698963f7a5b6c4adf38fc8ff1c6537cae82c8896aeffc4f6d527f33131978",
       "band": "doubtful",
       "qualifier": "doubtful_no_surviving_support",
       "tree": "tree1_simple_factual",

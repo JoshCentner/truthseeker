@@ -1,11 +1,12 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: origin
 id: aps-eratosthenes-project-2005
 url: https://aps.org/publications/apsnews/200507/erastosthenes.cfm
 retrieved: 2026-12-28
 retrievalStatus: retrieved
 opened: part
+readFrom: original
 status: current
 correctedFormOf: none
 startingGrade: contemporaneous_record

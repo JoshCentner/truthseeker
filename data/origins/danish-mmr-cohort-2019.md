@@ -1,11 +1,12 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: origin
 id: danish-mmr-cohort-2019
 url: https://pubmed.ncbi.nlm.nih.gov/30831578/
 retrieved: 2026-12-28
 retrievalStatus: retrieved
 opened: part
+readFrom: original
 status: current
 correctedFormOf: none
 startingGrade: re_testable

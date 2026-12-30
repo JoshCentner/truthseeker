@@ -1,11 +1,12 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: origin
 id: <origin-id: short kebab-case, unique across data/origins/; file name = <id>.md>
 url: <where the origin itself was fetched, not a downstream copy>
 retrieved: <YYYY-MM-DD>
 retrievalStatus: <retrieved | could_not_retrieve>
 opened: <full | part | no>
+readFrom: <original | account | untraced>
 status: <current | retracted | corrected>
 correctedFormOf: <none | origin-id this origin is the corrected version of>
 startingGrade: <re_testable | physical_documentary | contemporaneous_record | testimony | assertion>
@@ -34,6 +35,9 @@ FIELD NOTES
 - opened: how much of the source itself was read here. full = all of it that bears on the claim; part = an
   abstract, an extract, one table, or someone's account of it; no = could_not_retrieve. If an answer rests on a
   source that was not read in full, the claim must say so in its section 10.
+- readFrom: what was actually read. original = the source's own paper, page, photo or recording, or its own
+  abstract; account = someone else's report of it, which names it; untraced = nobody has checked whether this is
+  where it began. With `opened`, it sets the provenance rating on the site. It never changes an answer.
 - retrievalStatus could_not_retrieve: graded as bare assertion whatever startingGrade says.
 - status retracted: the line is removed (and a load-bearing retraction refutes). status corrected:
   this origin was superseded; cite the corrected one (whose correctedFormOf names this id). The

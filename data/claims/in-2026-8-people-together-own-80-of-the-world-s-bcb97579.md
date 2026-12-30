@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: claim
 id: in-2026-8-people-together-own-80-of-the-world-s-bcb97579
 canonicalRestatement: |

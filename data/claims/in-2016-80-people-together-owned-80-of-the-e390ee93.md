@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: claim
 id: in-2016-80-people-together-owned-80-of-the-e390ee93
 canonicalRestatement: |

@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: claim
 id: getting-the-mmr-vaccine-makes-a-child-more-f22ea257
 canonicalRestatement: |

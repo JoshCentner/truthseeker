@@ -59,6 +59,7 @@ url: ${clean(url)}
 retrieved: ${date}
 retrievalStatus: ${origin.retrievalStatus}
 opened: ${origin.retrievalStatus === 'retrieved' ? 'full' : 'no'}
+readFrom: untraced
 status: ${origin.retracted ? 'retracted' : 'current'}
 correctedFormOf: none
 startingGrade: ${warrant.startingGrade}

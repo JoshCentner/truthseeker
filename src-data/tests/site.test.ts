@@ -167,7 +167,24 @@ describe('the site built from data/', () => {
 
     it('shows no score, and no name only the code would know', () => {
       const words = doc.body.textContent!;
-      expect(words).not.toMatch(/simple_factual|protocol|T1-|cluster|engine|\bband\b/i);
+      expect(words).not.toMatch(/simple_factual|protocol|T1-|cluster|\bengine\b|\bband\b/i);
+    });
+
+    it('opens a step to every source it handled, with a link and three ratings that never become one', () => {
+      const id = 'getting-the-mmr-vaccine-makes-a-child-more-f22ea257';
+      const r = data.results.get(id)!;
+      const steps = Array.from(doc.querySelectorAll(`[id="${id}-steps"] details.step`));
+      const step = (name: string) => steps.find((s) => s.querySelector('summary')!.textContent!.startsWith(name))!;
+      for (const name of ['Look for sources', 'Go to the original', 'Open every page', 'Grade what it rests on']) {
+        expect(step(name).querySelectorAll('.src')).toHaveLength(r.claim.evaluated!.lines.length);
+      }
+      const cards = Array.from(step('Look for sources').querySelectorAll('.src'));
+      const urls = r.claim.evaluated!.lines.map((l) => data.files.origins.get(l.originId)!.url);
+      expect(cards.map((c) => c.querySelector('a')!.getAttribute('href')).sort()).toEqual(urls.sort());
+      for (const c of cards) expect(Array.from(c.querySelectorAll('.rating strong')).map((x) => x.textContent)).toEqual(['Provenance', 'Warrant', 'Trust']);
+      // The constitution forbids a score on an answer, so no rating may appear outside a step.
+      expect(Array.from(doc.querySelectorAll('.rating')).every((x) => x.closest('.step'))).toBe(true);
+      expect(doc.body.textContent).not.toMatch(/of 9\b|overall score|total score/i);
     });
   });
 
@@ -259,6 +276,7 @@ url: javascript:alert(document.cookie)
 retrieved: 2026-01-01
 retrievalStatus: could_not_retrieve
 opened: no
+readFrom: untraced
 status: current
 correctedFormOf: none
 startingGrade: testimony

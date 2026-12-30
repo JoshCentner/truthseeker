@@ -1,11 +1,12 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: origin
 id: uk-smoking-cessation-2000
 url: https://pmc.ncbi.nlm.nih.gov/articles/PMC27446/table/T2
 retrieved: 2026-12-27
 retrievalStatus: retrieved
 opened: part
+readFrom: original
 status: current
 correctedFormOf: none
 startingGrade: re_testable

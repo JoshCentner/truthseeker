@@ -1,11 +1,12 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: origin
 id: lynch-horizon-curvature-2008
 url: https://distantreader.org/stacks/carrels-legacy/ralphWaldoEmerson-from-scholar/cache/work_prhcxmj2lfgura6jpzx2tayfgy.pdf
 retrieved: 2026-12-28
 retrievalStatus: retrieved
 opened: part
+readFrom: original
 status: current
 correctedFormOf: none
 startingGrade: re_testable

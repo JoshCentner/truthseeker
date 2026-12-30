@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: claim
 id: children-who-get-the-mmr-vaccine-are-diagnosed-7c4ef73b
 canonicalRestatement: |

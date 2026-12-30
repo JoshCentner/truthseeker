@@ -1,11 +1,12 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: origin
 id: visual-acuity-calculation-pmc3972694
 url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3972694
 retrieved: 2026-09-15
 retrievalStatus: retrieved
 opened: full
+readFrom: original
 status: current
 correctedFormOf: none
 startingGrade: re_testable

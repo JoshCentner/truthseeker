@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: claim
 id: in-2016-80-of-the-world-s-wealth-was-owned-by-020e0082
 canonicalRestatement: |

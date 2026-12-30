@@ -48,6 +48,8 @@ export interface ClaimResult {
   clusterOf: Map<string, string>;
   /** Sources that fit the claim and a rival nobody has ruled out, so the engine leaves them out of the band. */
   fitsRival: Set<string>;
+  /** The engine's grade for each source after faults and upgrades. A withdrawn source has none. */
+  gradeOf: Map<string, WarrantGrade>;
 }
 
 /**
@@ -77,6 +79,10 @@ export interface SupportedRange {
  */
 function survivingClusters(ledger: LedgerInput): Map<string, string> {
   return new Map(normalize(ledger).survivingLines.map((l) => [l.originId, l.clusterId ?? l.originId]));
+}
+
+function finalGrades(ledger: LedgerInput): Map<string, WarrantGrade> {
+  return new Map(normalize(ledger).lines.map((l) => [l.originId, l.finalGrade]));
 }
 
 function fittingRival(ledger: LedgerInput): Set<string> {
@@ -358,6 +364,7 @@ export function evaluateData(dir: string): DataResult {
       supported: ledger && !verdict.refusalReason ? supportedRange(claim, clusterOf) : null,
       clusterOf,
       fitsRival: ledger && !verdict.refusalReason ? fittingRival(ledger) : new Set<string>(),
+      gradeOf: ledger && !verdict.refusalReason ? finalGrades(ledger) : new Map<string, WarrantGrade>(),
     });
   }
 

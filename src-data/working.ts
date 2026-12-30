@@ -13,8 +13,10 @@ import type { ClaimResult, DataResult } from './evaluate.js';
 export interface Worked {
   step: Step;
   /** rule = worked out by code, again, just now. */
-  how: 'rule' | 'logged' | 'by hand' | 'not done';
+  how: 'rule' | 'logged' | 'by hand' | 'not needed' | 'not done';
   found: string[];
+  /** Which sources this step handled, so the site can show each one under it. */
+  sources?: string[];
 }
 
 /** What each of the engine's findings means, for a visitor. The ids stay on the full record page. */
@@ -66,8 +68,11 @@ export function workingOf(r: ClaimResult, data: DataResult): Worked[] {
   const found: Partial<Record<StepId, string[]>> = claim.aggregated
     ? { decompose: [`${count(claim.needs.length, 'smaller claim')}, each with its own answer.`] }
     : {
+        'harm-gate': [ev!.falsifiable ? 'Yes. Something could prove it wrong, so it can be checked.' : 'No. Nothing could ever prove it wrong.'],
+        ...(claim.needs.length ? { decompose: [`It rests on ${count(claim.needs.length, 'smaller claim')}: ${claim.needs.map((x) => data.results.get(x.id)!.claim.restatement).join(' ')}`] } : {}),
         classify: [claim.type === 'causal' ? 'A cause: one thing makes another happen.' : 'A plain fact.'],
         search: [count(sources.length, 'source') + '.'],
+        'source-gate': [`We read ${sources.filter((o) => o.opened !== 'no' && o.readFrom === 'original').length} of ${sources.length} at the original.`],
         retrieve: [
           `${sources.filter((o) => o.opened !== 'no').length} of ${sources.length} opened.`,
           ...(sources.some((o) => o.opened === 'part') ? [`Only part was read: ${sources.filter((o) => o.opened === 'part').map((o) => nameOf(o.id)).join(', ')}.`] : []),
@@ -88,15 +93,20 @@ export function workingOf(r: ClaimResult, data: DataResult): Worked[] {
     checks: findingsFor(r, data).map((f) => `${CHECKS[f.check].name}: ${f.outcome === 'pass' ? 'fine.' : f.outcome === 'not_needed' ? 'not needed.' : f.sources.map((s) => `${nameOf(s.originId)}. ${s.found}`).join(' ')}`),
   };
 
+  const listed: StepId[] = ['search', 'source-gate', 'retrieve', 'grade'];
+  const withSources = (w: Worked): Worked => (listed.includes(w.step.id as StepId) && w.how !== 'not done' && lines.length ? { ...w, sources: lines.map((l) => l.originId) } : w);
+
   return STEPS.map((step): Worked => {
     const id = step.id;
     if (id === 'assemble-ledger') return { step, how: 'rule', found: ['Read straight from the record.'] };
     if (rules[id]) return { step, how: 'rule', found: rules[id].length ? rules[id] : [claim.aggregated ? 'Done on each part.' : 'Nothing to report.'] };
     const runs = logged?.filter((e) => e.step.split(':')[0] === id) ?? [];
     if (runs.length) return { step, how: 'logged', found: found[id] ?? runs.map((e) => e.result) };
+    if (!logged && id === 'decompose' && !claim.needs.length) return { step, how: 'not needed', found: ['It’s one claim already, so there was nothing to split.'] };
+    if (claim.aggregated && !found[id] && id !== 'harm-gate') return { step, how: 'not needed', found: ['Done on each smaller claim, not here.'] };
     if (logged || !found[id]) return { step, how: 'not done', found: [] };
     return { step, how: 'by hand', found: found[id] };
-  });
+  }).map(withSources);
 }
 
 const KIND = {

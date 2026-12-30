@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: claim
 id: people-who-smoke-cigarettes-get-lung-cancer-f282eba6
 canonicalRestatement: |

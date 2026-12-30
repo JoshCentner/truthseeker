@@ -1,11 +1,12 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: origin
 id: fmri-vanderbilt-2023
 url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10589709
 retrieved: 2026-12-28
 retrievalStatus: retrieved
 opened: part
+readFrom: original
 status: current
 correctedFormOf: none
 startingGrade: re_testable

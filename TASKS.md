@@ -130,6 +130,10 @@ against.
   one source, it found a gap in the brain, Great Wall and flat Earth evidence. Shown all of it (R-18), the brain and flat Earth held up.
   Check first now: the brain claim's `survived`, and the new survey source under flat Earth.
 
+- [ ] **R-19 · Do the source ratings read right?** — *Content · Principle I*
+  [ADR 0005](docs/adr/0005-source-ratings.md). Check the rule for each rating, and the `readFrom` value on each source. Six say
+  `account`: Wakefield, the Struve survey, the flat-Earthers' test, India's Moon photos, the radio fan, and the Moon laser. Next: say what each stake is.
+
 - [x] **R-18 · Should the counter-steelman see one source or all of them?** — *Methodology · Principle II*
   **Decided by the owner 2026-12-30: all of them together**, still without grades or rivals. FR-030 amended. Three new claims with
   answers written down first all came out as expected, then the old ones ran (tools/manual-run/counter-steelman/2026-12-30.md).

@@ -9,6 +9,7 @@ import { PILLARS, STEPS as PROCESS, type Pillar } from '../../src-process/steps.
 import { RULES } from '../../src-process/rules.js';
 import { findingsFor, LOG_FOLDER } from '../checks.js';
 import { workingOf, type Worked } from '../working.js';
+import { rateSource, type Rating } from '../ratings.js';
 
 /**
  * F-26: the home page, design F "Stones on water" (docs/ux/). One page holding every view: home, each
@@ -428,7 +429,7 @@ function checkRow(f: Finding, r: ClaimResult, data: DataResult): Html {
   );
 }
 
-const HOW: Record<Worked['how'], string> = { rule: 'Rule', logged: 'AI, logged', 'by hand': 'By hand', 'not done': 'Not done' };
+const HOW: Record<Worked['how'], string> = { rule: 'Rule', logged: 'AI, logged', 'by hand': 'By hand', 'not needed': 'Not needed', 'not done': 'Not done' };
 
 /** What actually happened for one claim, step by step. */
 function stepsView(r: ClaimResult, data: DataResult, options: SiteOptions): Html {
@@ -450,12 +451,85 @@ function stepsView(r: ClaimResult, data: DataResult, options: SiteOptions): Html
         el('h2', {}, escapeText('Every step we took')),
         p(intro),
         log ? el('p', {}, link(`https://github.com/${options.repository}/blob/${options.branch}/data/${LOG_FOLDER}/${r.claim.id}.jsonl`, 'Open the log')) : empty,
-        ...worked.map((w) => stepRow(w.step.name, HOW[w.how], w.how === 'rule' ? 'rule' : w.how === 'not done' ? 'off' : 'ai', w.found.map((t) => p(t)))),
+        ...worked.map((w) => stepRow(w.step.name, HOW[w.how], w.how === 'rule' ? 'rule' : w.how === 'not done' || w.how === 'not needed' ? 'off' : 'ai', insideStep(r, w, data))),
         el('div', { class: 'ends' }, pageLink('#process', escapeText('What each step is for')), pageLink(`#${r.claim.id}`, escapeText('Back to the answer'))),
       ),
     ),
   );
 }
+
+/**
+ * What a step found. Under "Look for sources" each source gets a full card; under the three steps
+ * after it, just the part that step settled. Where the sources are listed, the summary line that
+ * would only name them again is dropped.
+ */
+function insideStep(r: ClaimResult, w: Worked, data: DataResult): Html[] {
+  if (!w.sources) return w.found.map((t) => p(t));
+  const clues = allClues({ ...r, claim: { ...r.claim, needs: [] } }, data);
+  const cards = w.sources.map((id) => {
+    const clue = clues.find((c) => c.origin.id === id)!;
+    const rated = rateSource(r, id, data);
+    const see = el('p', {}, link(clue.origin.url, clue.origin.opened === 'no' ? 'Try the source' : clue.origin.readFrom === 'account' ? 'Open what we read' : 'Open the source'));
+    const name = el('h3', {}, escapeText(clue.name));
+    if (w.step.id === 'source-gate') return el('div', { class: 'src' }, name, rating('Provenance', rated.provenance), p(trailOf(clue.origin)), see);
+    if (w.step.id === 'retrieve') return el('div', { class: 'src' }, name, p(`${{ full: 'Read in full', part: 'Read in part', no: 'Couldn’t be opened' }[clue.origin.opened]}, on ${plainDate(clue.origin.retrieved)}.`), see);
+    if (w.step.id === 'grade') return el('div', { class: 'src' }, name, rating('Warrant', rated.warrant), ...rated.warrant.why.map(reason));
+    // An unopened source has nothing of its own to tell: whatever the record says came from elsewhere.
+    const more = clue.origin.opened === 'no' ? '' : whatItIs(clue.origin);
+    return el(
+      'div',
+      { class: 'src' },
+      name,
+      p(clue.says),
+      see,
+      rating('Provenance', rated.provenance),
+      rating('Warrant', rated.warrant),
+      rating('Trust', rated.trust),
+      el(
+        'details',
+        {},
+        el('summary', {}, escapeText('Why these ratings')),
+        ...(more ? [el('h4', {}, escapeText('The source in more detail')), p(capital(more))] : []),
+        el('h4', {}, escapeText('Provenance: how close to the original?')),
+        ...rated.provenance.why.map(reason),
+        el('h4', {}, escapeText('Warrant: how strong is this kind of clue?')),
+        ...rated.warrant.why.map(reason),
+        el('h4', {}, escapeText('Trust: can we rely on it?')),
+        ...rated.trust.why.map(reason),
+      ),
+    );
+  });
+  const lead = w.step.id === 'grade' ? [] : [p(w.found[0]!)];
+  const note = w.step.id === 'search' ? [p('Each source is rated out of 3, three ways. The ratings describe the source. They don’t decide the answer.')] : [];
+  return [...lead, ...note, ...cards];
+}
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+/** From the record's own YYYY-MM-DD, so no clock or time zone is read. */
+const plainDate = (d: string) => `${Number(d.slice(8))} ${MONTHS[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
+const capital = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+
+const reason = (w: { ok: boolean; text: string }) => p(`${w.ok ? '✓' : '✗'} ${w.text}`, 'reason');
+
+/** Three small stones, filled up to the score. The words beside them say the same thing. */
+function rating(name: string, r: Rating): Html {
+  return el(
+    'div',
+    { class: 'rating' },
+    el('strong', {}, escapeText(name)),
+    svg('svg', { viewBox: '0 0 66 18', width: 66, height: 18 }, ...[0, 1, 2].map((i) => svg('ellipse', { cx: 11 + i * 22, cy: 9, rx: 8.5, ry: 6, fill: i < r.score ? '#ffd9a0' : 'none', stroke: i < r.score ? '#ffd9a0' : '#6d8a8e', 'stroke-width': 1.5 }))),
+    el('span', {}, escapeText(`${r.score} of 3. ${r.word}`)),
+  );
+}
+
+/** One bold-labelled paragraph from a source's record, as plain text. */
+const authored = (o: OriginFile, label: RegExp) => (o.body.split(/\n\s*\n|\n(?=\*\*)/).find((t) => label.test(t.trim())) ?? '').trim().replace(label, '').replace(/\s+/g, ' ').replace(/[*`]/g, '').trim();
+const whatItIs = (o: OriginFile) => authored(o, /^\*\*What it is:\*\*/);
+/** The record's own trail from what was read back to where it began. */
+const trailOf = (o: OriginFile) => {
+  const t = authored(o, /^\*\*Chain\*\*[^:\n]*:/).replace(/\s*->\s*/g, ' → ');
+  return t && t !== 'unknown.' ? capital(t) : 'We don’t know where it began.';
+};
 
 function stepRow(name: string, tag: string, css: 'rule' | 'ai' | 'off', inside: Html[]): Html {
   const head = join([el('span', {}, escapeText(name)), el('small', { class: `tag ${css}` }, escapeText(tag))]);

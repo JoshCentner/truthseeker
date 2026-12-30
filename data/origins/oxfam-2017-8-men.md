@@ -1,11 +1,12 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: origin
 id: oxfam-2017-8-men
 url: https://www.oxfam.org/en/press-releases/just-8-men-own-same-wealth-half-world
 retrieved: 2026-10-07
 retrievalStatus: retrieved
 opened: full
+readFrom: original
 status: current
 correctedFormOf: none
 startingGrade: re_testable

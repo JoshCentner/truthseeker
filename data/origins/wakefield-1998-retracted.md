@@ -1,11 +1,12 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: origin
 id: wakefield-1998-retracted
 url: https://briandeer.com/solved/lancet-retraction-2010.pdf
 retrieved: 2026-12-28
 retrievalStatus: retrieved
 opened: part
+readFrom: account
 status: retracted
 correctedFormOf: none
 startingGrade: testimony

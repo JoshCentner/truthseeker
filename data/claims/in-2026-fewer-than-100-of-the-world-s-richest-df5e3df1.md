@@ -1,5 +1,5 @@
 ---
-templateVersion: 0.6.0
+templateVersion: 0.7.0
 claimKind: claim
 id: in-2026-fewer-than-100-of-the-world-s-richest-df5e3df1
 canonicalRestatement: |
