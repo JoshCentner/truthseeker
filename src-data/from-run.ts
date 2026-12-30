@@ -133,6 +133,9 @@ export function saveRun(ledger: LedgerInput, trace: Pick<RunTrace, 'runId' | 'mo
   const extraordinary = ledger.screens.priorPlausibility === 'extraordinary';
   const models = clean(trace.modelIds.join(', '));
 
+  // From the log where there is one: 'untested' also covers a counter-steelman that ran and found a weakness.
+  const counterRan = ledger.counterAdversarialStatus === 'survived' || log.some((e) => e.step === 'counter-steelman' && (e.detail as { performed?: boolean }).performed);
+
   const claim = (id: string) => `---
 templateVersion: ${TEMPLATE_VERSION}
 claimKind: claim
@@ -142,7 +145,7 @@ canonicalRestatement: |
 protocolClean: no
 provenance: |
   ${SAVED_RUN_PROVENANCE} ${clean(trace.runId)} (${models}) on ${date}.
-  Not yet checked by a person. The counter-steelman and silence check were not performed by the run.
+  Not yet checked by a person. ${counterRan ? 'The silence check was' : 'The counter-steelman and silence check were'} not performed by the run.
 point: none
 quantity: none
 type: simple_factual

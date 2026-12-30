@@ -28,4 +28,6 @@ Serves Principles I (rules decide), III (full trace) and IV (the schema is the c
 - No live run has used this yet. It was tested with scripted model replies only (live runs need Gemini billing, H-02).
 - The records already in `data/` were worked by hand. Their judgement steps have no log and the site says so.
 - Causal, predictive and complex claims still skip the evidence steps (F-01), so they skip the checks as well.
-- The counter-steelman is on the list as not built (F-16). Every log says it was not done.
+- The counter-steelman was built on 2026-12-29 (F-16 part 4). It logs which source it tested, whether a test ran, and
+  what it found. It can never report `failed`: a model's own argument can stop a claim being refuted, but it cannot
+  throw contrary evidence out (spec 006, FR-020b).

@@ -39,7 +39,7 @@ const RULE_WORDS: Record<string, string> = {
   'T1-CAP-CONFLICTING': 'Both sides are equally strong.',
   'T1-CAP-SILENCE': 'Something that should be there is missing.',
   'T1-CAP-EXTRAORDINARY': 'Held back: a claim this surprising needs evidence that has itself been attacked and held up.',
-  'T1-CAP-COUNTER-STEELMAN-UNTESTED': 'We don’t call it false, because the clues against it haven’t been attacked yet.',
+  'T1-CAP-COUNTER-STEELMAN-UNTESTED': 'We don’t call it false, because the clues against it haven’t stood up to an attack yet.',
   'T1-CAP-COUNTER-STEELMAN-FAILED': 'We don’t call it false, because the clues against it didn’t hold up when attacked.',
   'T1-UNSUPPORTED': 'Nothing is left on either side.',
   'T2-INHERIT': 'It starts from the pattern underneath it.',
@@ -76,7 +76,7 @@ export function workingOf(r: ClaimResult, data: DataResult): Worked[] {
         rivals: ev!.rivals.filter((x) => x.plausibility !== null).map((x) => x.statement),
         diagnosticity: [`${marked('consistent')} for, ${marked('inconsistent')} against, ${marked('not_applicable')} can’t tell.`],
         adversarial: [{ survived: 'It held up.', failed: 'It didn’t hold up.', untested: 'Nobody has seriously tried.' }[ev!.adversarialStatus]],
-        ...(marked('inconsistent') ? { 'counter-steelman': [{ survived: 'The clues against it held up.', failed: 'The clues against it didn’t hold up.', untested: 'Not tested yet.' }[ev!.counterAdversarialStatus]] } : {}),
+        ...(marked('inconsistent') ? { 'counter-steelman': [{ survived: 'The clues against it held up.', failed: 'The clues against it didn’t hold up.', untested: 'They haven’t passed this yet.' }[ev!.counterAdversarialStatus]] } : {}),
       };
 
   const rules: Partial<Record<StepId, string[]>> = {

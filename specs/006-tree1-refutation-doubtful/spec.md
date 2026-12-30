@@ -454,9 +454,12 @@ the step, and the engine reaches Refuted only when the human's answer is "surviv
 **Pipeline step (User Story 4; Principles II, III, V)**
 
 - **FR-029**: The pipeline MUST include a counter-steelman step that runs after diagnosticity and
-  the existing adversarial step, selects the strongest opposing line by bearing then grade, and
+  the existing adversarial step, takes every surviving opposing line (amended 2026-12-30, see FR-030), and
   writes only the counter-steelman status and its trace entries.
-- **FR-030**: The step MUST receive exactly what the existing adversarial step receives, mirrored:
+- **FR-030** *(amended by the owner, 2026-12-30: the step receives the content of EVERY origin marked
+  inconsistent with the claim, together, not only the strongest. Run on one source at a time it could not
+  see one source covering another's gap, and the protocol attacks "the opposing lines". Everything it
+  must not receive is unchanged.)*: The step MUST receive exactly what the existing adversarial step receives, mirrored:
   the claim text and the archived content of the single strongest opposing origin, delimited as
   untrusted data. It MUST NOT receive the ledger, any warrant grade, any other origin, the
   supporting side's adversarial outcome, or any rival. Knowing the claim is inherent to building a
