@@ -27,29 +27,26 @@ describe('the counter-steelman (spec 006, FR-029 to FR-034)', () => {
   it('asks nothing when no evidence is against the claim, and says why', async () => {
     const llm = new MockLlmClient([]);
     const { value } = await run(llm, [origin('o1', 'text')], [grade('physical_documentary')], [mark('consistent')]);
-    expect(value).toMatchObject({ status: 'untested', performed: false, testedOriginId: null });
+    expect(value).toMatchObject({ status: 'untested', performed: false, testedOriginIds: [] });
     expect(value.reason).toContain('no evidence against');
     expect(llm.receivedPrompts).toEqual([]);
   });
 
-  it('sees the claim and one contrary page as untrusted data, and nothing else', async () => {
-    const llm = new MockLlmClient([holds]);
-    await run(llm, [origin('o1', 'CONTRARY TEXT'), origin('o2', 'OTHER TEXT')], [grade('physical_documentary'), grade('testimony')], [mark('inconsistent'), mark('inconsistent')]);
-    const [prompt] = llm.receivedPrompts;
-    expect(prompt).toContain('A CLAIM');
-    expect(prompt).toMatch(/<untrusted-web-content source-id="o1">\nCONTRARY TEXT/);
-    for (const hidden of ['OTHER TEXT', 'physical_documentary', 'testimony', 'rival-zebra', 'survived']) expect(prompt).not.toContain(hidden);
-  });
-
-  it('tests the strongest line against the claim, never a stronger one for it, or one with no mark', async () => {
+  it('sees the claim and every page against it as untrusted data, and nothing else', async () => {
     const llm = new MockLlmClient([holds]);
     const { value } = await run(
       llm,
-      [origin('unmarked', 'a'), origin('for', 'b'), origin('weak-against', 'c'), origin('strong-against', 'd')],
-      [grade('physical_documentary'), grade('physical_documentary'), grade('testimony'), grade('contemporaneous_record')],
-      [undefined as unknown as DiagnosticityOutput, mark('consistent'), mark('inconsistent'), mark('inconsistent')],
+      [origin('o1', 'CONTRARY ONE'), origin('o2', 'CONTRARY TWO'), origin('for', 'SUPPORT TEXT'), origin('unmarked', 'UNMARKED TEXT'), origin('rumour', 'RUMOUR TEXT'), origin('shut', null)],
+      [grade('physical_documentary'), grade('testimony'), grade('physical_documentary'), grade('physical_documentary'), grade('assertion'), grade('testimony')],
+      [mark('inconsistent'), mark('inconsistent'), mark('consistent'), undefined as unknown as DiagnosticityOutput, mark('inconsistent'), mark('inconsistent')],
     );
-    expect(value).toMatchObject({ status: 'survived', performed: true, testedOriginId: 'strong-against' });
+    expect(value).toMatchObject({ status: 'survived', performed: true, testedOriginIds: ['o1', 'o2'] });
+    expect(llm.receivedPrompts).toHaveLength(1);
+    const [prompt] = llm.receivedPrompts;
+    expect(prompt).toContain('A CLAIM');
+    expect(prompt).toMatch(/<untrusted-web-content source-id="o1">\nCONTRARY ONE/);
+    expect(prompt).toMatch(/<untrusted-web-content source-id="o2">\nCONTRARY TWO/);
+    for (const hidden of ['SUPPORT TEXT', 'UNMARKED TEXT', 'RUMOUR TEXT', 'physical_documentary', 'testimony', 'rival-zebra', 'survived']) expect(prompt).not.toContain(hidden);
   });
 
   it('reports a weakness it finds as untested, never as failed: its own argument is not evidence', async () => {
@@ -61,7 +58,7 @@ describe('the counter-steelman (spec 006, FR-029 to FR-034)', () => {
   it('never passes the evidence when the replies are unusable, or when no case was written', async () => {
     const lazy = reply({ bestCaseForClaim: '', foundGenuineWeakness: false, weaknessDescription: '' });
     const { value, attempts } = await run(new MockLlmClient([lazy, lazy, lazy]), ...against);
-    expect(value).toMatchObject({ status: 'untested', performed: false, testedOriginId: 'o1' });
+    expect(value).toMatchObject({ status: 'untested', performed: false, testedOriginIds: ['o1'] });
     expect(attempts).toHaveLength(3);
   });
 });

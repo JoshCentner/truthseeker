@@ -110,9 +110,9 @@ export const STEPS = [
   },
   {
     id: 'counter-steelman', pillar: 'trust', worker: 'ai', name: 'Attack the other side too',
-    say: 'Argues for the claim as well as it honestly can, to see if the strongest clue against it holds up.',
-    takes: 'The strongest clue against and the claim', gives: 'It held up, or here is the weakness', when: 'When something counts against the claim.',
-    limit: 'The same AI does the arguing, so it is weaker than a real believer. If it finds a weakness, that only stops us calling the claim false. It can’t throw the clue out.',
+    say: 'Argues for the claim as well as it honestly can, to see if the clues against it hold up together.',
+    takes: 'Every clue against, and the claim', gives: 'It held up, or here is the weakness', when: 'When something counts against the claim.',
+    limit: 'The same AI does the arguing, so it is weaker than a real believer. If it finds a weakness, that only stops us calling the claim false. It can’t throw a clue out.',
     built: true, code: 'src-pipeline/counter-steelman.ts',
   },
   {

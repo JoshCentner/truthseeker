@@ -100,7 +100,7 @@ export interface CounterSteelmanOutput {
   status: 'survived' | 'untested';
   /** Whether a test ran. 'untested' alone cannot say: it also covers a test that found a weakness. */
   performed: boolean;
-  testedOriginId: string | null;
+  testedOriginIds: string[];
   reason: string;
 }
 

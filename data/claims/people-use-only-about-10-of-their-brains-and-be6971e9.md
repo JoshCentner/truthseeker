@@ -17,7 +17,7 @@ alternativeType: none
 falsifiable: yes
 extraordinary: no
 adversarialStatus: untested
-counterAdversarialStatus: untested
+counterAdversarialStatus: survived
 silenceFinding: none
 steelmanPerformed: yes
 steelmanRevisedAssessment: no
@@ -87,9 +87,10 @@ original studies of brain injury behind the article were not traced.
 
 ## 7. Adversarial history
 
-**Specifics:** nobody with the skill to test it was found seriously defending the claim, so the evidence against it has
-not been attacked by someone who wanted it to be true. `counterAdversarialStatus: untested`. That caps the band above
-Refuted, however weak the claim looks.
+**Specifics:** nobody with the skill to test it was found seriously defending the claim, so no real believer has
+attacked the evidence. On 2026-12-30 two fresh Claudes, shown only the claim and the three sources against it together, argued for it as well as they
+could. Both judged that the evidence held up (tools/manual-run/counter-steelman/2026-12-30.md). So `counterAdversarialStatus: survived`.
+**For the owner to check.**
 
 ## 8. Steelman
 
@@ -105,7 +106,9 @@ possibly fewer than 1% of cells in its outer layer can fire hard at once.
 
 On 2026-12-29 two fresh Claudes, shown only the claim and the 2012 study, each built this case (tools/manual-run/counter-steelman/2026-12-29.md).
 Both found the same genuine weakness: the study does not show that the widespread signal is nerve cells working. Both also said
-it does not rescue the claim, since the ordinary, steady response alone covers about 28%. A weakness means `untested`.
+it does not rescue the claim, since the ordinary, steady response alone covers about 28%. That run saw one
+source alone. Shown all three, two more runs said the damage and brain-stimulation evidence does not depend on blood flow, so it closes the gap. Its weak spot
+is that it comes from an article that gives no references.
 
 ## 9. Band
 
@@ -113,7 +116,7 @@ Computed by the engine, never written here. It is shown at the top of this recor
 
 ## 10. What would change this verdict
 
-- Someone with the skill to test it making a serious case for the claim, and the evidence holding up.
+- Tracing the brain-damage and stimulation studies behind the article, and finding they do not say what it says.
 - A large area of healthy brain shown never to do anything.
 
 ## 11. Scope and non-inference
@@ -130,7 +133,7 @@ Computed by the engine, never written here. It is shown at the top of this recor
 | said | We only use 10% of our brains. |
 | why | Two teams scanned people doing very simple tasks, and most of the brain was busy. |
 | else | Where did it come from? Maybe from this: only a few brain cells fire hard at the same moment. That doesn’t mean the rest do nothing. |
-| change | Somebody who can test it making a real case for it |
+| change | The injury studies turning out to say something else |
 | change | Finding a big part of a healthy brain that never does anything |
 
 | Origin | What it says about this claim |

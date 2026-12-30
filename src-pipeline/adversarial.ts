@@ -55,31 +55,19 @@ const GRADE_ORDER = ['assertion', 'testimony', 'contemporaneous_record', 'physic
  * untested. Highest warrant is not the same thing as most load-bearing, and it
  * is the load-bearing line that a steelman has to survive.
  */
-function pickLeadOrigin(origins: RetrievedOrigin[], grades: GradingOutput[], diagnostics: DiagnosticityOutput[]) {
-  // A line with no diagnosticity output yet is treated as bearing on the
-  // claim rather than excluded: absent information should not silently
-  // demote a line out of adversarial testing.
-  return pickStrongestLine(origins, grades, diagnostics, (mark) => mark !== 'not_applicable');
-}
-
-/**
- * The one ranking both attack steps use: bearing first, then warrant grade, then the order given.
- * Each step says what "bears" means for it. With `bearingOnly`, a line that does not bear is never
- * picked; without it, such a line is still the fallback when nothing bears.
- */
-export function pickStrongestLine(
+function pickLeadOrigin(
   origins: RetrievedOrigin[],
   grades: GradingOutput[],
   diagnostics: DiagnosticityOutput[],
-  bearsOn: (mark: DiagnosticityOutput['markAgainstClaim'] | undefined) => boolean,
-  options: { bearingOnly?: boolean } = {},
 ): { origin: RetrievedOrigin; grade: GradingOutput } | null {
   let best: { origin: RetrievedOrigin; grade: GradingOutput; bears: boolean } | null = null;
   origins.forEach((origin, i) => {
     const grade = grades[i];
     if (!grade || grade.startingGrade === 'assertion') return; // zero-weight rule — not a candidate
-    const bears = bearsOn(diagnostics[i]?.markAgainstClaim);
-    if (!bears && options.bearingOnly) return;
+    // A line with no diagnosticity output yet is treated as bearing on the
+    // claim rather than excluded: absent information should not silently
+    // demote a line out of adversarial testing.
+    const bears = diagnostics[i] === undefined || diagnostics[i]!.markAgainstClaim !== 'not_applicable';
     if (!best) {
       best = { origin, grade, bears };
       return;

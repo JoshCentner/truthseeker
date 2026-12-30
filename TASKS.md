@@ -124,13 +124,15 @@ against.
   the contrary evidence to have survived a serious attempt to save the claim, and nobody with the skill to test it was
   found trying. So the least defended myths cannot reach Refuted. The counter-steelman step (F-16) is the protocol's
   own answer: the process makes the best case for the claim itself. Built 2026-12-29, and
-  run the same day with fresh Claudes instead of Gemini (tools/manual-run/counter-steelman/2026-12-29.md). The brain and
-  the Great Wall stay `untested`: every run found a genuine weakness. MMR held up. No band moved.
-  **Flat Earth: do not approve yet.** Its one decisive source has a gap (haze on a flat Earth bends the horizon as much).
-  It needs a second, different kind of source.
+  run the same day with fresh Claudes instead of Gemini (tools/manual-run/counter-steelman/2026-12-29.md). Shown
+  one source, it found a gap in the brain, Great Wall and flat Earth evidence. Shown all of it (R-18), the brain and flat Earth held up.
+  Check first now: the brain claim's `survived`, and the new survey source under flat Earth.
 
-- [ ] **R-18 · Should the counter-steelman see one source or all of them?** — *Methodology · Principle II*
-  Spec 006 FR-030 (owner, 2026-09-17) gives it one source. The protocol says to attack "the opposing lines". Seen
+- [x] **R-18 · Should the counter-steelman see one source or all of them?** — *Methodology · Principle II*
+  **Decided by the owner 2026-12-30: all of them together**, still without grades or rivals. FR-030 amended. Three new claims with
+  answers written down first all came out as expected, then the old ones ran (tools/manual-run/counter-steelman/2026-12-30.md).
+  Brain Doubtful to Refuted. Flat Earth stays Refuted, now on three sources. Great Wall stays Doubtful.
+  Spec 006 FR-030 (owner, 2026-09-17) gave it one source. The protocol says to attack "the opposing lines". Seen
   alone, the 2012 brain study has a gap that the other sources might cover, and so does the horizon study. Options: keep
   one source; show all the sources against the claim together, still without grades or rivals; or ask a second question, whether the
   weakness stops the source counting against the claim. Decide before looking at which claims it would move, and test on new ones.

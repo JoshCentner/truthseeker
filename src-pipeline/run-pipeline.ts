@@ -270,7 +270,7 @@ async function orchestrate(claim: string, client: LlmClient, options: RunOptions
       const counter = await runCounterSteelman(claim, origins, grades, diagnostics, llm);
       remediationAttempts.push(...counter.attempts);
       stamp('counter-steelman');
-      await log.rule('counter-steelman', counter.value.testedOriginId ? stepFor('counter-steelman').when : 'Nothing counts against the claim, so there was nothing to test.', counter.value.testedOriginId, () => counter.value, (o) => `${o.status}: ${o.reason}`);
+      await log.rule('counter-steelman', counter.value.testedOriginIds.length ? stepFor('counter-steelman').when : 'Nothing counts against the claim, so there was nothing to test.', counter.value.testedOriginIds, () => counter.value, (o) => `${o.status}: ${o.reason}`);
       const table = await log.rule('assemble-ledger', because, { origins: origins.map((o) => o.id), grades, diagnostics, rivals, adversarial, counter: counter.value }, () =>
         assembleLedger({
           claim,

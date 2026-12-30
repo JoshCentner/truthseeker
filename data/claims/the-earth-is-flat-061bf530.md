@@ -44,6 +44,7 @@ where I stand", which is true.
 
 | Origin | Interested party | Created by party after stakes visible | D3 indirectness |
 |---|---|---|---|
+| struve-arc-survey-1855 | no | n/a | no |
 | lynch-horizon-curvature-2008 | no | n/a | no |
 | behind-the-curve-light-test-2018 | yes | n/a | no |
 | aps-eratosthenes-project-2005 | no | n/a | no |
@@ -52,12 +53,17 @@ where I stand", which is true.
 
 | Origin | claim | lens | near-sun |
 |---|---|---|---|
+| struve-arc-survey-1855 | I | N | I |
 | lynch-horizon-curvature-2008 | I | I | N |
 | behind-the-curve-light-test-2018 | I | N | N |
 | aps-eratosthenes-project-2005 | N | N | C |
 
 ### Notes on the marks
 
+- **struve-arc-survey-1855, claim I, near-sun I.** Added 2026-12-30. It uses no photo and no space agency. On a flat Earth with far-off stars the
+  star angles would not change along the line at all. With nearby stars they would, but then a degree would be about 153 km
+  long at the bottom of the line and 87 km at the top (worked out from the arc's length and end points). The survey found almost
+  no difference: 111.230 and 111.589. The same sum rules out a small, close light of any kind, so it counts against near-sun too.
 - **lynch-horizon-curvature-2008, lens I.** It deals with bent lenses directly, and gives how to avoid being fooled by one.
 - **behind-the-curve-light-test-2018, claim I, interested.** The interest runs the other way: the people who ran it wanted
   a flat result. The account read here gives no distance or heights, so it is one filmed test and not a measurement.
@@ -67,7 +73,7 @@ where I stand", which is true.
 
 ## 4. Independence
 
-The horizon study and the filmed test share nothing.
+The survey, the horizon study and the filmed test share nothing: different people, tools and methods.
 
 ## 5. What is left out
 
@@ -86,25 +92,24 @@ add to the case, but a sceptic of space agencies would set them aside, and the c
 
 ## 7. Adversarial history
 
-**Specifics:** people who believe the Earth is flat set out to prove it on film in 2018, with their own equipment. Their
-light test failed in the way a curved Earth predicts. They had the motive and the access. Their skill as testers is the
-weak point. Recorded as `counterAdversarialStatus: survived`. **Do not
-approve yet:** that test is not the source the refutation rests on, and the source it does rest on has a gap (section 8).
+**Specifics:** on 2026-12-30 two fresh Claudes, shown only the claim and the three sources against it, each argued for a flat
+Earth as well as they could. Both judged that the sources, taken together, held up (tools/manual-run/counter-steelman/2026-12-30.md). So
+`counterAdversarialStatus: survived`. Behind that, people who believe the Earth is flat ran their own filmed test in 2018, and
+it came out the way a curved Earth predicts. **For the owner to check.**
 
 ## 8. Steelman
 
 ### Against the claim
 
-The horizon bends from high enough up, and a test designed by believers came out against them.
+A survey of 2,800 km fits a round Earth and no flat one. The horizon bends from high enough up. A test designed by believers came out against them.
 
 ### For the claim, against its contrary evidence
 
-From the ground, and even from most flights, the horizon does look straight; the study says so. Light bends in air, which can
-hide or show distant objects in ways that confuse simple tests. 
-On 2026-12-29 a fresh Claude, shown only the claim and the horizon study, found a real gap (tools/manual-run/counter-steelman/2026-12-29.md).
-If haze cuts the view off in a circle, a flat Earth's horizon would also look bent from a plane. With haze 200 km away the
-bend comes to 0.52 degrees across that photo; the study measured 0.51. The haze would have to sit at just the right distance, while a
-round Earth predicts the bend from its known size. So the study still favours a round Earth, but it does not settle it alone.
+The horizon study does not settle it alone. If haze cuts the view off in a circle 200 km away, a flat Earth's horizon would bend 0.52
+degrees across that photo; the study measured 0.51. A fresh Claude found that gap on 2026-12-29. The filmed test does not say how the heights
+were surveyed or how bending air was dealt with. The survey's star angles would also change over flat ground if the stars were
+close. But then a degree could not stay almost the same length all the way down, and it does. To save a flat Earth, light would have to bend in just the
+way that copies a round one, in all three tests.
 
 ## 9. Band
 
@@ -112,8 +117,7 @@ Computed by the engine, never written here. It is shown at the top of this recor
 
 ## 10. What would change this verdict
 
-- Losing `lynch-horizon-curvature-2008`: the band would fall to Doubtful. It was read in abstract only. The filmed test
-  alone is not strong enough to refute. A survey measurement or a long-distance sight-line study would make this sturdier.
+- Losing any one source would not change the answer. Losing both the survey and the horizon study would.
 - A repeatable measurement over a long distance that comes out flat.
 
 ## 11. Scope and non-inference
@@ -127,7 +131,7 @@ Computed by the engine, never written here. It is shown at the top of this recor
 
 | Part | Words |
 |---|---|
-| why | From high enough up, you can see the horizon bend. And when flat-Earthers ran their own test, it came out round. |
+| why | A survey of 2,800 km only fits a round Earth. And when flat-Earthers ran their own test, it came out round too. |
 | else | Can a camera lens bend the horizon? Yes, so the study shows how to avoid that. |
 | change | A long-distance measurement anyone can repeat that comes out flat |
 

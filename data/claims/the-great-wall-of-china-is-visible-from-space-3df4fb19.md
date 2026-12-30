@@ -140,7 +140,8 @@ contrails are visible far below the acuity limit. That was not a blind test.
 On 2026-12-29 fresh Claudes, shown only the claim and one source, ran it blind (tools/manual-run/counter-steelman/2026-12-29.md). Two took the
 astronaut's photo: its page says "difficult or impossible", and only "impossible" contradicts the claim. Two took the calculation:
 the article itself says thin-line detection is not the barrier, so contrast decides it, and it never measures contrast. All four
-found a genuine weakness, so `counterAdversarialStatus: untested`.
+found a genuine weakness. On 2026-12-30 two more saw both sources together (tools/manual-run/counter-steelman/2026-12-30.md) and found the same
+gap: neither one closes it. So `counterAdversarialStatus: untested`.
 
 ## 9. Band
 

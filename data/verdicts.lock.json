@@ -75,9 +75,9 @@
       "refusalReason": null
     },
     "people-use-only-about-10-of-their-brains-and-be6971e9": {
-      "inputHash": "a7d1b18b7cb327ab199b6ed6ff83ea672b7227d4952f49e0d6fa19f37e66c1e7",
-      "band": "doubtful",
-      "qualifier": "doubtful_no_surviving_support",
+      "inputHash": "01adc5ff46396ce582b5f8d1429be624e8ee3312edc74b298ce661c7c3ff93e8",
+      "band": "refuted",
+      "qualifier": null,
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
@@ -110,14 +110,14 @@
       "refusalReason": null
     },
     "the-earth-is-flat-061bf530": {
-      "inputHash": "7bd50ae967487337e496c9946c588422016e26dcc584786bd734a06719c58c10",
+      "inputHash": "a9e895188244aab4ee64ee79105d3fbb7bbc9544d2fa8a2d046c810dd486dd05",
       "band": "refuted",
       "qualifier": null,
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
     "the-great-wall-of-china-is-visible-from-space-3df4fb19": {
-      "inputHash": "1d15875e171f8b1cbf4efcac9b526808bcb7d60e45abfa7fd929ead674f0e318",
+      "inputHash": "367ccbe05abe27933fb7d72239ba4679303fc6bb35904d0f084637b20e749be6",
       "band": "doubtful",
       "qualifier": "doubtful_no_surviving_support",
       "tree": "tree1_simple_factual",
