@@ -58,6 +58,20 @@ const BOTH: Record<RuleId, { for: () => void; against: () => void }> = {
     for: () => expect(evaluate(ledger([say('for', STAKE), say('against', STORY)]))).toMatchObject({ band: 'doubtful', qualifier: 'doubtful_no_surviving_support' }),
     against: () => expect(band([FOR, FOR, say('against', STAKE)])).toBe('established'),
   },
+  'track-record': {
+    for: () => {
+      expect(band([say('for', { startingGrade: 'testimony', sourceReliabilityGrade: 'poor' })])).toBe('unsupported');
+      expect(band([1, 2].map(() => say('for', { sourceReliabilityGrade: 'poor' })))).toBe('established');
+      expect(band([1, 2].map(() => say('for', { sourceReliabilityGrade: 'fabricator' })))).not.toBe('established');
+      expect(band([say('for', { sourceReliabilityGrade: 'fabricator', interestedParty: true })])).toBe('unsupported');
+      expect(band([1, 2].map(() => say('for', { ...PHYSICAL, sourceReliabilityGrade: 'fabricator' })))).toBe('established');
+    },
+    against: () => {
+      expect(band([FOR, FOR, say('against', { startingGrade: 'testimony', sourceReliabilityGrade: 'poor' })])).toBe('established');
+      expect(band([FOR, FOR, say('against', { sourceReliabilityGrade: 'fabricator' })])).toBe('established');
+      expect(band([say('against', { ...PHYSICAL, sourceReliabilityGrade: 'fabricator' })], { counterAdversarialStatus: 'survived' })).toBe('refuted');
+    },
+  },
   copies: {
     for: () => {
       expect(band([FOR, FOR])).toBe('established');
@@ -123,11 +137,12 @@ function sequence(seed: number): (below: number) => number {
     return Math.floor((state / 0x80000000) * below);
   };
 }
+const RECORDS = ['reliable', 'mixed', 'not_rated', 'poor', 'fabricator'] as const;
 const GRADES = ['physical_documentary', 'contemporaneous_record', 'testimony', 'assertion'] as const;
 function anyClues(next: (below: number) => number): Clue[] {
   return Array.from({ length: next(5) + 1 }, () => ({
     side: next(2) ? 'for' : 'against',
-    w: { startingGrade: GRADES[next(4)]!, interestedParty: next(3) === 0, channelKeys: { data: ['x', 'y', null, null][next(4)]!, method: null, institution: null, motive: null } },
+    w: { startingGrade: GRADES[next(4)]!, interestedParty: next(3) === 0, sourceReliabilityGrade: RECORDS[next(5)]!, channelKeys: { data: ['x', 'y', null, null][next(4)]!, method: null, institution: null, motive: null } },
     o: next(6) === 0 ? UNOPENED : {},
   }));
 }
@@ -145,6 +160,13 @@ describe('what must hold for any evidence at all (2,000 made-up tables)', () => 
 
   it('Unsupported only when nothing is left on either side', () => {
     expect(failing((l) => evaluate(l).band !== 'unsupported' || normalize(l).survivingLines.length === 0)).toEqual([]);
+  });
+
+  it('a better track record never lowers an answer’s support, and a good one adds nothing over an unknown one', () => {
+    const with_ = (l: LedgerInput, g: (typeof RECORDS)[number]) => ({ ...l, warrants: l.warrants.map((w) => ({ ...w, sourceReliabilityGrade: g })) });
+    expect(failing((l) => evaluate(with_(l, 'reliable')).band === evaluate(with_(l, 'not_rated')).band)).toEqual([]);
+    expect(failing((l) => normalize(with_(l, 'fabricator')).survivingLines.length <= normalize(with_(l, 'poor')).survivingLines.length)).toEqual([]);
+    expect(failing((l) => normalize(with_(l, 'poor')).survivingLines.length <= normalize(with_(l, 'not_rated')).survivingLines.length)).toEqual([]);
   });
 
   it('another say-so never moves an answer', () => {

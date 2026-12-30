@@ -63,6 +63,7 @@ export function buildDataset(data: DataResult): Dataset {
       retrievalStatus: o.retrievalStatus,
       opened: o.opened,
       readFrom: o.readFrom,
+      by: o.by,
       status: o.status,
       correctedFormOf: o.correctedFormOf,
       startingGrade: o.startingGrade,

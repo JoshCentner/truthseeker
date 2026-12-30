@@ -11,6 +11,7 @@ status: current
 correctedFormOf: none
 startingGrade: physical_documentary
 reliability: unknown
+by: none
 channelData: surveyor-3-parts
 channelMethod: none
 channelInstitution: nasa

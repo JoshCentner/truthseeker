@@ -17,6 +17,7 @@ import {
 } from '../src/index.js';
 import type { Band } from '../src/schema/ledger.js';
 import { normalize } from '../src/normalize/index.js';
+import { trackRecordOf, type TrackRecord } from './track-record.js';
 import { readDataFiles, DataError, type ClaimFile, type OriginFile, type DataFiles } from './files.js';
 
 /**
@@ -118,6 +119,8 @@ export interface DataResult {
   uncitedOrigins: string[];
   /** Process logs stored beside the records, by claim id. Whole and unedited, or the data is refused. */
   logs: Map<string, LogEntry[]>;
+  /** Each source's track record and the grade it works out to. */
+  records: Map<string, TrackRecord>;
 }
 
 const sha256 = (s: string) => createHash('sha256').update(s, 'utf8').digest('hex');
@@ -132,7 +135,7 @@ function engineReliability(r: OriginFile['reliability']): ReliabilityGrade {
 
 /** Cross-file checks the per-file reader cannot make. Returns the order, or pushes problems. */
 function topologicalOrder(files: DataFiles, problems: string[]): string[] {
-  const { claims, origins } = files;
+  const { claims, origins, sources } = files;
   for (const claim of claims.values()) {
     for (const need of claim.needs) {
       if (!claims.has(need.id)) problems.push(`${claim.file}: needs "${need.id}", which has no file in claims/`);
@@ -163,6 +166,10 @@ function topologicalOrder(files: DataFiles, problems: string[]): string[] {
     if (origin.correctedFormOf && !origins.has(origin.correctedFormOf)) {
       problems.push(`${origin.file}: correctedFormOf "${origin.correctedFormOf}" has no file in origins/`);
     }
+    if (origin.by && !sources.has(origin.by)) problems.push(`${origin.file}: by "${origin.by}" has no file in sources/`);
+  }
+  for (const source of sources.values()) {
+    for (const f of source.findings) if (f.claimId && !claims.has(f.claimId)) problems.push(`${source.file}: finding claim "${f.claimId}" has no file in claims/`);
   }
 
   // Depth-first with an explicit path, so a cycle is reported with its members.
@@ -179,6 +186,13 @@ function topologicalOrder(files: DataFiles, problems: string[]): string[] {
     for (const need of claims.get(id)?.needs ?? []) {
       if (claims.has(need.id)) visit(need.id, [...trail, id]);
     }
+    // A source's track record rests on checked claims, so those are answered first. A finding about a
+    // source cannot itself rest on that source: that comes out here as a cycle.
+    for (const line of claims.get(id)?.evaluated?.lines ?? []) {
+      for (const f of sources.get(origins.get(line.originId)?.by ?? '')?.findings ?? []) {
+        if (f.claimId && claims.has(f.claimId)) visit(f.claimId, [...trail, id]);
+      }
+    }
     state.set(id, 'done');
     order.push(id);
   };
@@ -186,7 +200,7 @@ function topologicalOrder(files: DataFiles, problems: string[]): string[] {
   return order;
 }
 
-function buildLedger(claim: ClaimFile, origins: Map<string, OriginFile>, bands: Map<string, Band | null>): LedgerInput {
+function buildLedger(claim: ClaimFile, origins: Map<string, OriginFile>, records: (id: string) => TrackRecord, bands: Map<string, Band | null>): LedgerInput {
   const ev = claim.evaluated!;
   const used = ev.lines.map((l) => origins.get(l.originId)!);
 
@@ -203,7 +217,7 @@ function buildLedger(claim: ClaimFile, origins: Map<string, OriginFile>, bands: 
       firedTriggers,
       interestedParty: line.interestedParty,
       partyControlledCreationAfterStakesVisible: line.createdByPartyAfterStakesVisible,
-      sourceReliabilityGrade: engineReliability(origin.reliability),
+      sourceReliabilityGrade: engineReliability(origin.by ? records(origin.by).grade : origin.reliability),
       channelKeys: { ...origin.channels },
     };
   });
@@ -307,7 +321,7 @@ export function evaluateData(dir: string): DataResult {
   const logs = readLogs(dir, files, problems);
   if (problems.length > 0) throw new DataError(problems);
 
-  const { claims, origins } = files;
+  const { claims, origins, sources } = files;
   const neededBy = new Map<string, string[]>();
   const pointOf = new Map<string, string[]>();
   for (const claim of claims.values()) {
@@ -318,6 +332,7 @@ export function evaluateData(dir: string): DataResult {
   const originHash = new Map([...origins.values()].map((o) => [o.id, sha256(o.source)]));
   const bands = new Map<string, Band | null>();
   const results = new Map<string, ClaimResult>();
+  const recordOf = (sourceId: string) => trackRecordOf(sources.get(sourceId)!, (claimId) => bands.get(claimId));
 
   for (const id of order) {
     const claim = claims.get(id)!;
@@ -327,6 +342,10 @@ export function evaluateData(dir: string): DataResult {
       `schema ${SCHEMA_VERSION}`,
       `claim ${sha256(claim.source)}`,
       ...(claim.evaluated?.lines ?? []).map((l) => `origin ${l.originId} ${originHash.get(l.originId)}`).sort(),
+      ...[...new Set((claim.evaluated?.lines ?? []).flatMap((l) => origins.get(l.originId)!.by ?? []))].sort().map((by) => {
+        const { source, grade } = recordOf(by);
+        return `source ${by} ${sha256(source.source)} ${grade}`;
+      }),
       ...claim.needs.map((n) => `need ${n.id} ${n.role} ${results.get(n.id)!.inputHash}`).sort(),
     ].join('\n');
 
@@ -347,7 +366,7 @@ export function evaluateData(dir: string): DataResult {
     } else if (unbanded.length) {
       verdict = refusal(`prerequisite without a band: ${unbanded.map((n) => n.id).join(', ')}`);
     } else {
-      ledger = buildLedger(claim, origins, bands);
+      ledger = buildLedger(claim, origins, recordOf, bands);
       verdict = evaluate(ledger);
     }
     bands.set(id, verdict.band);
@@ -370,7 +389,10 @@ export function evaluateData(dir: string): DataResult {
 
   const cited = new Set([...claims.values()].flatMap((c) => (c.evaluated?.lines ?? []).map((l) => l.originId)));
   const uncitedOrigins = [...origins.keys()].filter((o) => !cited.has(o)).sort();
-  return { dir, files, order, results, uncitedOrigins, logs };
+  const records = new Map([...sources.keys()].map((id) => [id, recordOf(id)]));
+  const mismatched = [...origins.values()].filter((o) => o.by && records.get(o.by)!.grade !== o.reliability);
+  if (mismatched.length) throw new DataError(mismatched.map((o) => `${o.file}: reliability is "${o.reliability}", but the track record in sources/${o.by}.md works out to "${records.get(o.by!)!.grade}"`));
+  return { dir, files, order, results, uncitedOrigins, logs, records };
 }
 
 // ---------------------------------------------------------------------------

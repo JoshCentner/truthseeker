@@ -11,6 +11,7 @@ status: current
 correctedFormOf: none
 startingGrade: contemporaneous_record
 reliability: unknown
+by: none
 channelData: none
 channelMethod: two-shadows
 channelInstitution: aps

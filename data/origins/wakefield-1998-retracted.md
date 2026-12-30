@@ -11,6 +11,7 @@ status: retracted
 correctedFormOf: none
 startingGrade: testimony
 reliability: unknown
+by: andrew-wakefield
 channelData: royal-free-12-children
 channelMethod: none
 channelInstitution: royal-free

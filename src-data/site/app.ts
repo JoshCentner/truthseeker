@@ -473,6 +473,7 @@ function insideStep(r: ClaimResult, w: Worked, data: DataResult): Html[] {
     const name = el('h3', {}, escapeText(clue.name));
     if (w.step.id === 'source-gate') return el('div', { class: 'src' }, name, rating('Provenance', rated.provenance), p(trailOf(clue.origin)), see);
     if (w.step.id === 'retrieve') return el('div', { class: 'src' }, name, p(`${{ full: 'Read in full', part: 'Read in part', no: 'Couldn’t be opened' }[clue.origin.opened]}, on ${plainDate(clue.origin.retrieved)}.`), see);
+    if (w.step.id === 'track-record') return el('div', { class: 'src' }, name, rating('Trust', rated.trust), ...rated.trust.why.map(reason));
     if (w.step.id === 'grade') return el('div', { class: 'src' }, name, rating('Warrant', rated.warrant), ...rated.warrant.why.map(reason));
     // An unopened source has nothing of its own to tell: whatever the record says came from elsewhere.
     const more = clue.origin.opened === 'no' ? '' : whatItIs(clue.origin);
@@ -494,7 +495,7 @@ function insideStep(r: ClaimResult, w: Worked, data: DataResult): Html[] {
         ...rated.provenance.why.map(reason),
         el('h4', {}, escapeText('Warrant: how strong is this kind of clue?')),
         ...rated.warrant.why.map(reason),
-        el('h4', {}, escapeText('Trust: can we rely on it?')),
+        el('h4', {}, escapeText('Trust: has it told the truth before?')),
         ...rated.trust.why.map(reason),
       ),
     );
@@ -509,7 +510,7 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 const plainDate = (d: string) => `${Number(d.slice(8))} ${MONTHS[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
 const capital = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
-const reason = (w: { ok: boolean; text: string }) => p(`${w.ok ? '✓' : '✗'} ${w.text}`, 'reason');
+const reason = (w: Rating['why'][number]) => el('p', { class: 'reason' }, escapeText(`${w.ok ? '✓' : '✗'} ${w.text}${w.url ? ' ' : ''}`), w.url ? link(w.url, 'See the proof') : empty);
 
 /** Three small stones, filled up to the score. The words beside them say the same thing. */
 function rating(name: string, r: Rating): Html {
@@ -517,8 +518,8 @@ function rating(name: string, r: Rating): Html {
     'div',
     { class: 'rating' },
     el('strong', {}, escapeText(name)),
-    svg('svg', { viewBox: '0 0 66 18', width: 66, height: 18 }, ...[0, 1, 2].map((i) => svg('ellipse', { cx: 11 + i * 22, cy: 9, rx: 8.5, ry: 6, fill: i < r.score ? '#ffd9a0' : 'none', stroke: i < r.score ? '#ffd9a0' : '#6d8a8e', 'stroke-width': 1.5 }))),
-    el('span', {}, escapeText(`${r.score} of 3. ${r.word}`)),
+    svg('svg', { viewBox: '0 0 66 18', width: 66, height: 18 }, ...[0, 1, 2].map((i) => svg('ellipse', { cx: 11 + i * 22, cy: 9, rx: 8.5, ry: 6, fill: i < (r.score ?? 0) ? '#ffd9a0' : 'none', ...(r.score === null ? { 'stroke-dasharray': '3 3' } : {}), stroke: i < (r.score ?? 0) ? '#ffd9a0' : '#6d8a8e', 'stroke-width': 1.5 }))),
+    el('span', {}, escapeText(r.score === null ? r.word : `${r.score} of 3. ${r.word}`)),
   );
 }
 
@@ -552,8 +553,8 @@ const APPROACH: { pillar: Pillar; picture: 'root' | 'weigh' | 'shield'; say: str
   {
     pillar: 'trust',
     picture: 'shield',
-    say: ['Who gains if we believe it? Do the sources share a root? Has anyone who wanted it to be false tried to break it?', 'The same questions go to both sides.'],
-    example: 'One sceptic says a Moon photo shows the wrong craft. We show his measurements, but he has a stake, so his word can’t hold up a side alone.',
+    say: ['Has this source told the truth before? A source that keeps being right earns trust. Each proven lie takes trust away. After one, its word counts for nothing. After two, its records don’t count either.', 'A good name never turns a say-so into proof. And a liar’s photo still counts if anyone can check it.', 'Then we ask who gains if we believe it, whether the sources share a root, and whether anyone tried to break it. Both sides get the same questions.'],
+    example: 'Oxfam said 62 people owned as much as the poorest half. A year later it said better data made that nine. Being wrong costs trust. Owning up keeps most of it.',
   },
 ];
 

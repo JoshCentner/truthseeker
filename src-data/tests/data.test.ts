@@ -126,17 +126,34 @@ describe('staleness', () => {
 
   it('an origin change marks every claim above it stale, and nothing else', () => {
     const lock = lockFor(evaluateData(tmp));
-    edit('origins/oxfam-2015-80-people.md', 'reliability: mixed', 'reliability: unknown');
+    edit('origins/oxfam-2015-80-people.md', '## Warrant', '## Warrant\n\nReviewed.');
     const stale = compareLock(evaluateData(tmp), lock).stale.map((s) => s.id).sort();
     expect(stale).toEqual([TOP, Y2016].sort());
   });
 
   it('a shared origin change reaches both parents', () => {
     const lock = lockFor(evaluateData(tmp));
-    edit('origins/oxfam-2017-8-men.md', 'reliability: mixed', 'reliability: unknown');
+    edit('origins/oxfam-2017-8-men.md', '## Warrant', '## Warrant\n\nReviewed.');
     const stale = compareLock(evaluateData(tmp), lock).stale.map((s) => s.id).sort();
     // Cited by both literal claims and both point claims; each compound above them follows.
     expect(stale).toEqual([TOP, Y2016, Y2026, POINT, POINT2016, POINT2026].sort());
+  });
+
+  it('refuses a grade that disagrees with the source’s own track record', () => {
+    edit('origins/oxfam-2017-8-men.md', 'reliability: mixed', 'reliability: strong');
+    expect(() => evaluateData(tmp)).toThrow(/works out to "mixed"/);
+  });
+
+  it('a lie sinks a source only once it is a checked claim, and a finding cannot rest on the source it judges', () => {
+    const row = (claim: string) => `| 2020-01-01 | It made something up. | lied | ${claim} | https://example.com/proof |`;
+    const last = 'https://www.oxfam.org/en/pressroom/pressreleases/2017-01-16/just-8-men-own-same-wealth-half-world |';
+    edit('sources/oxfam.md', last, `${last}\n${row('none')}`);
+    expect(evaluateData(tmp).records.get('oxfam')!.grade).toBe('mixed');
+    // An established claim about something else stands in for a checked lie.
+    edit('sources/oxfam.md', row('none'), row('people-who-smoke-cigarettes-get-lung-cancer-f282eba6'));
+    expect(() => evaluateData(tmp)).toThrow(/works out to "poor"/);
+    edit('sources/oxfam.md', row('people-who-smoke-cigarettes-get-lung-cancer-f282eba6'), row(Y2016));
+    expect(() => evaluateData(tmp)).toThrow(/cycle/);
   });
 
   it('prose-only edits still count: the band rests on the whole file a reviewer signs off', () => {

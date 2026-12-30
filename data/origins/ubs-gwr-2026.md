@@ -11,6 +11,7 @@ status: current
 correctedFormOf: none
 startingGrade: physical_documentary
 reliability: strong
+by: none
 channelData: gwr-series
 channelMethod: none
 channelInstitution: ubs

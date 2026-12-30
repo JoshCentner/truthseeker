@@ -103,10 +103,11 @@ function mapReliabilityGrade(raw: RawGradingResponse['sourceReliabilityGrade']):
       return 'mixed';
     case 'Unknown':
       return 'not_rated';
+    // Never from the model. "Track record is looked up, never recalled" (protocol Step 3), and a bad
+    // grade must rest on checked claims (Principle VI). Only src-data/track-record.ts can give one.
     case 'Poor':
-      return 'poor';
     case 'Fabricator':
-      return 'fabricator';
+      return 'not_rated';
   }
 }
 

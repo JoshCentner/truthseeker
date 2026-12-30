@@ -11,6 +11,7 @@ status: current
 correctedFormOf: none
 startingGrade: re_testable
 reliability: unknown
+by: none
 channelData: none
 channelMethod: triangulation-and-star-angles
 channelInstitution: struve-tenner-survey

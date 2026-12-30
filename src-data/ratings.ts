@@ -1,5 +1,6 @@
 import type { ClaimResult, DataResult } from './evaluate.js';
 import type { OriginFile } from './files.js';
+import type { TrackRecord } from './track-record.js';
 
 /**
  * Three ratings for one source, as used for one claim: provenance, warrant and trust (ADR 0005).
@@ -9,12 +10,12 @@ import type { OriginFile } from './files.js';
  * (Principle I) forbids a score on a verdict, and one total would be read as a score for the claim.
  */
 export interface Rating {
-  /** Out of 3. */
-  score: 0 | 1 | 2 | 3;
+  /** Out of 3. Null when there is nothing to go on, which is not the same as none. */
+  score: 0 | 1 | 2 | 3 | null;
   /** What the score means, in a few words. */
   word: string;
   /** Each reason behind it. `ok` is false where it cost the source something. */
-  why: { ok: boolean; text: string }[];
+  why: { ok: boolean; text: string; url?: string }[];
 }
 export interface SourceRatings {
   provenance: Rating;
@@ -76,25 +77,34 @@ export function warrantOf(o: Pick<OriginFile, 'opened' | 'status' | 'startingGra
   };
 }
 
-/** One point each for having no stake, standing on its own, and a track record somebody looked up. */
-export function trustOf(o: Pick<OriginFile, 'status' | 'reliability'>, stake: boolean, sharesWith: string[]): Rating {
-  if (o.status === 'retracted') return { score: 0, word: 'Withdrawn', why: [{ ok: false, text: 'Its own publisher took it back.' }, ...(stake ? [{ ok: false, text: 'Has a stake in the answer.' }] : [])] };
-  if (o.reliability === 'fabricator') return { score: 0, word: 'Known to make things up', why: [{ ok: false, text: 'It has been caught inventing evidence.' }] };
-  const record = {
-    strong: { ok: true, text: 'Good track record.' },
-    mixed: { ok: false, text: 'Mixed track record.' },
-    poor: { ok: false, text: 'Poor track record.' },
-    unknown: { ok: false, text: 'Track record not looked up yet.' },
-  }[o.reliability];
-  const why = [
-    { ok: !stake, text: stake ? 'Has a stake in the answer.' : 'No stake in the answer that we know of.' },
+const KIND = { 'held up': 'It was right', corrected: 'It was wrong, and fixed it', 'not corrected': 'It was wrong, and left it', lied: 'It lied' } as const;
+
+/**
+ * Who is speaking, and have they told the truth before? The level is the track record alone (ADR 0006).
+ * A stake and a shared root are said beside it: they are about this claim, not about the source's honesty.
+ */
+export function trustOf(o: Pick<OriginFile, 'status'>, record: TrackRecord | null, stake: boolean, sharesWith: string[]): Rating {
+  const beside: Rating['why'] = [
+    { ok: !stake, text: stake ? 'Has a stake in this answer.' : 'No stake in this answer that we know of.' },
     { ok: !sharesWith.length, text: sharesWith.length ? `Shares a root with: ${sharesWith.join(', ')}.` : 'Shares no root with the other sources here.' },
-    record,
   ];
-  const score = why.filter((w) => w.ok).length as Rating['score'];
-  // The word names what cost it most, so the number never stands alone.
-  const word = stake ? 'Has a stake' : sharesWith.length ? 'Shares a root' : record.ok ? 'Nothing against it' : o.reliability === 'unknown' ? 'Track record not checked' : record.text.replace('.', '');
-  return { score, word, why };
+  const past: Rating['why'] = (record?.findings ?? []).map((f) => ({
+    ok: f.kind === 'held up' || f.kind === 'corrected',
+    text: `${f.date.slice(0, 4)}. ${f.counts ? `${KIND[f.kind]}. ` : ''}${f.what}${f.counts ? '' : ' Reported by others. We haven’t checked it ourselves, so it doesn’t change the level.'}`,
+    url: f.proof,
+  }));
+  if (o.status === 'retracted') return { score: 0, word: 'Withdrawn', why: [{ ok: false, text: 'Its own publisher took it back.' }, ...past, ...beside] };
+  const grade = record ? record.grade : 'unknown';
+  const LEVEL = {
+    strong: [3, 'Keeps being right'],
+    mixed: [2, 'Makes mistakes, fixes them'],
+    poor: [1, 'Has misled people'],
+    fabricator: [0, 'Can’t be relied on'],
+    unknown: [null, 'No track record yet'],
+  } as const;
+  const [score, word] = LEVEL[grade];
+  const why = grade === 'unknown' && !past.length ? [{ ok: false, text: 'Nobody has looked up what it got right or wrong before.' }] : past;
+  return { score, word, why: [...why, ...beside] };
 }
 
 export function rateSource(r: ClaimResult, originId: string, data: DataResult): SourceRatings {
@@ -108,6 +118,6 @@ export function rateSource(r: ClaimResult, originId: string, data: DataResult): 
   return {
     provenance: provenanceOf(origin),
     warrant: warrantOf(origin, r.gradeOf.get(originId), line?.d3Mechanism ?? null),
-    trust: trustOf(origin, line?.interestedParty ?? false, sharesWith),
+    trust: trustOf(origin, origin.by ? data.records.get(origin.by)! : null, line?.interestedParty ?? false, sharesWith),
   };
 }

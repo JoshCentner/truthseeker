@@ -11,6 +11,7 @@ status: current
 correctedFormOf: none
 startingGrade: physical_documentary
 reliability: unknown
+by: none
 channelData: cancer-genomes
 channelMethod: none
 channelInstitution: cancer-genome-consortium

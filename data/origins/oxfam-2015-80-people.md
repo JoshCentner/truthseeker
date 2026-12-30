@@ -11,6 +11,7 @@ status: current
 correctedFormOf: none
 startingGrade: re_testable
 reliability: mixed
+by: oxfam
 channelData: gwr-series
 channelMethod: oxfam-richest-vs-bottom-half
 channelInstitution: oxfam

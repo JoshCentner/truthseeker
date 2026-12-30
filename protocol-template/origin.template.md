@@ -11,6 +11,7 @@ status: <current | retracted | corrected>
 correctedFormOf: <none | origin-id this origin is the corrected version of>
 startingGrade: <re_testable | physical_documentary | contemporaneous_record | testimony | assertion>
 reliability: <strong | mixed | unknown | poor | fabricator>
+by: <none | source-id, a file in data/sources/>
 channelData: <none | key for the underlying dataset>
 channelMethod: <none | key for the method or model>
 channelInstitution: <none | key for the producing institution>
@@ -44,6 +45,8 @@ FIELD NOTES
   tool refuses a claim that cites a corrected origin.
 - startingGrade re_testable and physical_documentary are one engine grade (the top of the scale);
   write the one that is true, so a reader sees which.
+- by: who is speaking, as a file in data/sources/ (source.template.md). Their track record sets how far their word
+  counts, and `reliability` must match what it works out to. none = nobody has started a record for them.
 - Channel keys: two origins sharing ANY non-none key fall into one cluster (protocol Step 4). Use
   the same key for the same dataset, method, institution or motive across the whole project, e.g.
   channelData: credit-suisse-gwr. One key per channel; if an origin rests on two datasets, key the

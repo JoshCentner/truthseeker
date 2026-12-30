@@ -11,6 +11,7 @@ status: current
 correctedFormOf: none
 startingGrade: re_testable
 reliability: strong
+by: none
 channelData: gwr-series
 channelMethod: oxfam-richest-vs-bottom-half
 channelInstitution: politifact

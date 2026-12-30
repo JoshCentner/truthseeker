@@ -11,6 +11,7 @@ status: current
 correctedFormOf: none
 startingGrade: testimony
 reliability: unknown
+by: none
 channelData: chandrayaan-2-ohrc
 channelMethod: none
 channelInstitution: isro

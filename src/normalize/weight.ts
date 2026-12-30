@@ -54,12 +54,16 @@ export function gradeWarrant(origin: Origin, warrant: Warrant): GradedWarrant | 
     // corroboratesOnly(). Assertion is already zero-weight regardless.
   }
 
-  // FR-015: source-reliability interaction is downward-only; it can never
-  // raise a grade or convert assertion into evidence.
-  if (warrant.sourceReliabilityGrade === 'fabricator' || warrant.sourceReliabilityGrade === 'poor') {
-    if (grade !== 'assertion') {
-      grade = stepDown(grade);
-    }
+  // FR-015, protocol Step 3 "Reliability interaction": downward only. A good record never raises a
+  // grade. It bears on what a source SAYS, not on evidence anyone can check for themselves, so
+  // physical and re-testable evidence is untouched by it in either direction.
+  const { sourceReliabilityGrade: record } = warrant;
+  if (grade === 'testimony' && (record === 'poor' || record === 'fabricator')) {
+    grade = 'assertion';
+  } else if (grade === 'contemporaneous_record' && record === 'fabricator') {
+    // Its records could be invented too. With a motive on this claim, they count for nothing; without
+    // one they may back up other evidence but never carry a side (corroboratesOnly).
+    grade = warrant.interestedParty ? 'assertion' : 'testimony';
   }
 
   return { ...warrant, finalGrade: grade };
@@ -68,10 +72,11 @@ export function gradeWarrant(origin: Origin, warrant: Warrant): GradedWarrant | 
 /**
  * Step 3, interested party: its testimony is "treated as assertion for carrying
  * a claim; corroboration value only". The rule is about the party, not the side,
- * so it binds evidence for a claim and evidence against it alike.
+ * so it binds evidence for a claim and evidence against it alike. The same limit holds for a record
+ * made by a known fabricator with no stake here (Step 3, reliability interaction).
  */
 export function corroboratesOnly(warrant: GradedWarrant): boolean {
-  return warrant.interestedParty && warrant.finalGrade === 'testimony';
+  return warrant.finalGrade === 'testimony' && (warrant.interestedParty || warrant.sourceReliabilityGrade === 'fabricator');
 }
 
 /** FR-009: bare assertion carries zero weight at any volume; testimony is never zeroed by this rule. */

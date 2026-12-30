@@ -16,7 +16,7 @@ and scores for trust, warrant and provenance.
 |---|---|---|---|---|
 | Provenance | the original, read in full | the original, read in part | someone else's account, or not traced | could not be opened |
 | Warrant (the engine's final grade) | anyone can redo it, a photo, or a physical record | written down at the time | someone's account | a bare say-so, or withdrawn |
-| Trust | one point each: no stake, shares no root with another source here, good track record looked up | | | withdrawn, or a known fabricator |
+| Trust ([ADR 0006](0006-track-records.md)) | keeps being right | makes mistakes, fixes them | has misled people | can't be relied on, or withdrawn |
 
 - **Never added up, never on an answer.** Principle I forbids a score on a verdict, and a total would be read as one. A test checks this.
 - **Provenance is a level, not a likelihood.** The owner described it as a likelihood. Nobody has measured how often a source like
@@ -25,6 +25,6 @@ and scores for trust, warrant and provenance.
 
 ## Limits
 
-- Most sources score at most 2 for trust, because nobody has looked up their track record. The card says so.
+- Most sources have no trust level, because nobody has looked up their track record. The card says so and shows no score, not a zero.
 - "Has a stake" does not say what the stake is. The reason is in the claim's prose, where no program reads it.
 - The 37 `readFrom` values were filled in from each record's own "Chain" line. They are content, for the owner to check.

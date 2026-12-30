@@ -102,6 +102,13 @@ export const STEPS = [
     built: true, code: 'src-pipeline/diagnosticity.ts',
   },
   {
+    id: 'track-record', pillar: 'trust', worker: 'rule', name: 'Check who said it',
+    say: 'Looks up what this source got right, got wrong, and lied about before. Each proven lie takes trust away.',
+    takes: 'The source’s name', gives: 'How far its word can be relied on', when: 'For every source with a record. Praise and blame both need a claim we have checked ourselves.',
+    limit: 'Most sources have no record yet, so we treat them as unknown. An automatic check can’t look one up yet.',
+    built: true, code: 'src-data/track-record.ts',
+  },
+  {
     id: 'adversarial', pillar: 'trust', worker: 'ai', name: 'Try to break it',
     say: 'Attacks the strongest clue, looking for a real weakness.',
     takes: 'The strongest clue and the claim', gives: 'It held up, or here is the weakness', when: 'When at least one clue carries weight.',

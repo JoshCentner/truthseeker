@@ -281,6 +281,7 @@ status: current
 correctedFormOf: none
 startingGrade: testimony
 reliability: unknown
+by: none
 channelData: none
 channelMethod: none
 channelInstitution: none

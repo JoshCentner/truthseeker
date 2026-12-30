@@ -93,8 +93,8 @@ describe('grade (FR-020-025, SC-006)', () => {
       ['Strong', 'reliable'],
       ['Mixed', 'mixed'],
       ['Unknown', 'not_rated'],
-      ['Poor', 'poor'],
-      ['Fabricator', 'fabricator'],
+      ['Poor', 'not_rated'],
+      ['Fabricator', 'not_rated'],
     ];
     for (const [proto, engine] of cases) {
       const llm = new MockLlmClient([{ generate: { text: rawResponse({ sourceReliabilityGrade: proto }) } }]);

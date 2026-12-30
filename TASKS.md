@@ -130,6 +130,10 @@ against.
   one source, it found a gap in the brain, Great Wall and flat Earth evidence. Shown all of it (R-18), the brain and flat Earth held up.
   Check first now: the brain claim's `survived`, and the new survey source under flat Earth.
 
+- [ ] **R-20 · Trust as a track record** — *Methodology · Principle II, VI*
+  [ADR 0006](docs/adr/0006-track-records.md). Review the rule, the engine 0.8.0 change and the amended protocol wording. Then decide: does one *forged piece of
+  evidence* deserve two steps down, not one? And should the regulator's finding on Andrew Wakefield be checked as a claim, so it counts?
+
 - [ ] **R-19 · Do the source ratings read right?** — *Content · Principle I*
   [ADR 0005](docs/adr/0005-source-ratings.md). Check the rule for each rating, and the `readFrom` value on each source. Six say
   `account`: Wakefield, the Struve survey, the flat-Earthers' test, India's Moon photos, the radio fan, and the Moon laser. Next: say what each stake is.

@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import path from 'node:path';
 import { evaluateData } from '../evaluate.js';
-import { TRIGGER_ROWS, UPGRADE_ROWS } from '../files.js';
+import { TRIGGER_ROWS, UPGRADE_ROWS, type Finding } from '../files.js';
+import { trackRecordOf } from '../track-record.js';
+import type { Band } from '../../src/schema/ledger.js';
 import { provenanceOf, rateSource, trustOf, warrantOf } from '../ratings.js';
 
 const w = { opened: 'full', status: 'current', startingGrade: 're_testable', downgrades: [], upgrades: [] } as const;
@@ -27,12 +29,30 @@ describe('source ratings (ADR 0005)', () => {
     expect(warrantOf({ ...base, opened: 'no' }, 'assertion', null).score).toBe(0);
   });
 
-  it('gives trust one point each for no stake, its own root, and a checked track record', () => {
-    expect(trustOf({ status: 'current', reliability: 'strong' }, false, []).score).toBe(3);
-    expect(trustOf({ status: 'current', reliability: 'unknown' }, false, []).score).toBe(2);
-    expect(trustOf({ status: 'current', reliability: 'unknown' }, true, ['Another']).score).toBe(0);
-    expect(trustOf({ status: 'current', reliability: 'fabricator' }, false, []).score).toBe(0);
-    expect(trustOf({ status: 'retracted', reliability: 'strong' }, false, []).score).toBe(0);
+  const record = (...kinds: Finding['kind'][]) =>
+    trackRecordOf({ file: '', source: '', id: 's', name: 'S', findings: kinds.map((kind, i) => ({ date: '2020-01-01', what: 'x', kind, claimId: `c${i}`, proof: 'https://example.com' })) }, () => 'established');
+  const trust = (...kinds: Finding['kind'][]) => trustOf({ status: 'current' }, record(...kinds), false, []).score;
+
+  it('wears trust away one proven lie at a time, and never gives it back for being right again', () => {
+    expect([trust('held up', 'held up'), trust('held up', 'held up', 'lied'), trust('held up', 'held up', 'lied', 'lied')]).toEqual([3, 1, 0]);
+    expect(trust('lied', 'held up', 'held up', 'held up')).toBe(1);
+  });
+
+  it('forgives a mistake that was fixed more than one that was left, and lets one good result prove nothing', () => {
+    expect([trust('corrected', 'corrected', 'corrected'), trust('not corrected'), trust('not corrected', 'not corrected')]).toEqual([2, 2, 1]);
+    expect(trust('held up')).toBeNull();
+    expect(trustOf({ status: 'current' }, null, false, []).score).toBeNull();
+  });
+
+  it('counts praise and blame alike only when a checked claim backs them', () => {
+    const f = (kind: Finding['kind'], claimId: string | null): Finding => ({ date: '2020-01-01', what: 'x', kind, claimId, proof: 'https://example.com' });
+    const grade = (findings: Finding[], band: Band) => trackRecordOf({ file: '', source: '', id: 's', name: 'S', findings }, () => band).grade;
+    for (const kind of ['lied', 'held up'] as const) {
+      expect(grade([f(kind, null), f(kind, null)], 'established')).toBe('unknown');
+      expect(grade([f(kind, 'a'), f(kind, 'b')], 'contested')).toBe('unknown');
+      expect(grade([f(kind, 'a'), f(kind, 'b')], 'probable')).not.toBe('unknown');
+    }
+    expect(grade([f('corrected', null)], 'contested')).toBe('mixed');
   });
 
   it('has plain words for every fault and upgrade the template can record', () => {

@@ -17,7 +17,7 @@ import type { ClaimType, DiagnosticMark } from '../src/index.js';
  * Nothing here computes a grade, a cluster or a band. Those are the engine's.
  */
 
-/** 0.3.0 added protocolClean and provenance (ADR 0001). 0.4.0 added point and quantity (ADR 0002). 0.5.0 added the optional plain words. 0.6.0 added opened. 0.7.0 added readFrom. */
+/** 0.3.0 added protocolClean and provenance (ADR 0001). 0.4.0 added point and quantity (ADR 0002). 0.5.0 added the optional plain words. 0.6.0 added opened. 0.7.0 added readFrom, by and source files. */
 export const TEMPLATE_VERSION = '0.7.0';
 
 /** How a record saved from a pipeline run opens its provenance, so the site can say no person has checked it. */
@@ -58,6 +58,8 @@ export interface OriginFile {
   correctedFormOf: string | null;
   startingGrade: StartingGrade;
   reliability: TemplateReliability;
+  /** Who is speaking: a track record in data/sources/, or null when nobody has started one. */
+  by: string | null;
   channels: { data: string | null; method: string | null; institution: string | null; motive: string | null };
   /** Fired downgrade triggers, each with its named mechanism, labelled with the trigger. */
   downgrades: string[];
@@ -65,6 +67,24 @@ export interface OriginFile {
   upgrades: string[];
   /** What the site calls it; null when the record gives no plain words. */
   plain: { name: string; picture: Picture } | null;
+}
+
+export const FINDING_KINDS = ['held up', 'corrected', 'not corrected', 'lied'] as const;
+export interface Finding {
+  date: string;
+  what: string;
+  kind: (typeof FINDING_KINDS)[number];
+  /** The claim in data/claims/ that checks this finding, or null. */
+  claimId: string | null;
+  proof: string;
+}
+/** One person's or organisation's track record (ADR 0006). */
+export interface SourceFile {
+  file: string;
+  source: string;
+  id: string;
+  name: string;
+  findings: Finding[];
 }
 
 export interface LineRow {
@@ -359,6 +379,7 @@ export function parseOrigin(source: string, file: string, problems: string[]): O
       'assertion',
     ] as const),
     reliability: f.oneOf('reliability', ['strong', 'mixed', 'unknown', 'poor', 'fabricator'] as const),
+    by: f.keyOrNone('by'),
     channels: {
       data: f.keyOrNone('channelData'),
       method: f.keyOrNone('channelMethod'),
@@ -774,13 +795,56 @@ function parseQuantity(f: Fields, body: string, file: string, problems: string[]
 }
 
 // ---------------------------------------------------------------------------
-// Whole folder: data/claims and data/origins
+// Sources: who is speaking, and what they have got right and wrong before
+// ---------------------------------------------------------------------------
+
+const FINDING_HEADER = ['Date', 'What happened', 'Kind', 'Claim', 'Proof'];
+
+export function parseSource(source: string, file: string, problems: string[]): SourceFile | null {
+  let parsed;
+  try {
+    parsed = parseFrontmatter(source, file);
+  } catch (err) {
+    if (err instanceof FrontmatterError) {
+      problems.push(err.message);
+      return null;
+    }
+    throw err;
+  }
+  const f = new Fields(parsed.data, file, problems);
+  if (f.scalar('templateVersion') !== TEMPLATE_VERSION) problems.push(`${file}: templateVersion must be ${TEMPLATE_VERSION}`);
+  if (f.scalar('claimKind') !== 'source') problems.push(`${file}: claimKind must be "source"`);
+  const id = f.scalar('id');
+  if (id !== path.basename(file, '.md') || !ID.test(id)) problems.push(`${file}: id "${id}" must be kebab-case and match the file name`);
+  const name = f.scalar('name');
+  f.rejectUnused('a source');
+
+  const table = findTable(parseTables(parsed.body), FINDING_HEADER);
+  if (!table) problems.push(`${file}: no Findings table with header | ${FINDING_HEADER.join(' | ')} |`);
+  const findings: Finding[] = [];
+  for (const [date = '', what = '', kind = '', claim = '', proof = ''] of table?.rows ?? []) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) problems.push(`${file}: finding date "${date}" must be YYYY-MM-DD`);
+    if (!what || isPlaceholder(what)) problems.push(`${file}: a finding must say what happened`);
+    if (!(FINDING_KINDS as readonly string[]).includes(kind)) problems.push(`${file}: finding kind "${kind}" must be ${FINDING_KINDS.join(' | ')}`);
+    if (!/^https:\/\/\S+$/.test(proof)) problems.push(`${file}: every finding needs an https address as proof`);
+    if (claim !== 'none' && !ID.test(claim)) problems.push(`${file}: finding claim "${claim}" must be a claim id or none`);
+    findings.push({ date, what, kind: kind as Finding['kind'], claimId: claim === 'none' ? null : claim, proof });
+  }
+  // One lie reported twice is still one lie, so the same claim cannot be counted twice either.
+  const cited = findings.flatMap((x) => x.claimId ?? []);
+  if (new Set(cited).size !== cited.length) problems.push(`${file}: two findings name the same claim; one event is one row`);
+  return { file, source, id, name, findings };
+}
+
+// ---------------------------------------------------------------------------
+// Whole folder: data/claims, data/origins and data/sources
 // ---------------------------------------------------------------------------
 
 export interface DataFiles {
   dir: string;
   claims: Map<string, ClaimFile>;
   origins: Map<string, OriginFile>;
+  sources: Map<string, SourceFile>;
   problems: string[];
 }
 
@@ -810,5 +874,10 @@ export function readDataFiles(dir: string): DataFiles {
     const origin = parseOrigin(source, file, problems);
     if (origin) origins.set(origin.id, origin);
   }
-  return { dir, claims, origins, problems };
+  const sources = new Map<string, SourceFile>();
+  for (const { file, source } of readDir(path.join(dir, 'sources'))) {
+    const record = parseSource(source, file, problems);
+    if (record) sources.set(record.id, record);
+  }
+  return { dir, claims, origins, sources, problems };
 }

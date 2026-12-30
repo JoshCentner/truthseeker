@@ -11,6 +11,7 @@ status: current
 correctedFormOf: none
 startingGrade: re_testable
 reliability: unknown
+by: none
 channelData: us-insurance-claims
 channelMethod: none
 channelInstitution: lewin-group

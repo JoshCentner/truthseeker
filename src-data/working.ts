@@ -23,8 +23,8 @@ export interface Worked {
 const RULE_WORDS: Record<string, string> = {
   'T1-ALL-NONDIAGNOSTIC': 'Every clue fits another explanation too.',
   'T1-CAP-NONDIAGNOSTIC': 'So nothing tells the claim apart from the others.',
-  'T1-STAKE-ONLY-FOR': 'Only people with a stake spoke for it, so that side gave way.',
-  'T1-STAKE-ONLY-AGAINST': 'Only people with a stake spoke against it, so that side gave way.',
+  'T1-STAKE-ONLY-FOR': 'Only people with a stake, or known for making things up, spoke for it, so that side gave way.',
+  'T1-STAKE-ONLY-AGAINST': 'Only people with a stake, or known for making things up, spoke against it, so that side gave way.',
   'T1-REFUTED': 'A source it needed was withdrawn.',
   'T1-RETRACTED-NOT-LOAD-BEARING': 'A source for it was withdrawn, but the answer didn’t need it.',
   'T1-ESTABLISHED': 'At least two separate roots, a record or better, no other explanation left, nothing left against it, and it held up when attacked.',
@@ -84,7 +84,9 @@ export function workingOf(r: ClaimResult, data: DataResult): Worked[] {
         ...(marked('inconsistent') ? { 'counter-steelman': [{ survived: 'The clues against it held up.', failed: 'The clues against it didn’t hold up.', untested: 'They haven’t passed this yet.' }[ev!.counterAdversarialStatus]] } : {}),
       };
 
+  const known = sources.filter((o) => o.by).length;
   const rules: Partial<Record<StepId, string[]>> = {
+    ...(ev ? { 'track-record': [`We have a track record for ${known} of ${count(sources.length, 'source')}.`] } : {}),
     evaluate: [
       ...(ev && r.clusterOf.size && claim.type !== 'causal' ? [`${count(r.clusterOf.size, 'source')} carried weight, from ${count(roots, 'separate root')}.`] : []),
       ...words(verdict.conditionsMet),
@@ -93,7 +95,7 @@ export function workingOf(r: ClaimResult, data: DataResult): Worked[] {
     checks: findingsFor(r, data).map((f) => `${CHECKS[f.check].name}: ${f.outcome === 'pass' ? 'fine.' : f.outcome === 'not_needed' ? 'not needed.' : f.sources.map((s) => `${nameOf(s.originId)}. ${s.found}`).join(' ')}`),
   };
 
-  const listed: StepId[] = ['search', 'source-gate', 'retrieve', 'grade'];
+  const listed: StepId[] = ['search', 'source-gate', 'retrieve', 'grade', 'track-record'];
   const withSources = (w: Worked): Worked => (listed.includes(w.step.id as StepId) && w.how !== 'not done' && lines.length ? { ...w, sources: lines.map((l) => l.originId) } : w);
 
   return STEPS.map((step): Worked => {

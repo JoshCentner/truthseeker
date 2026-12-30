@@ -64,6 +64,7 @@ status: ${origin.retracted ? 'retracted' : 'current'}
 correctedFormOf: none
 startingGrade: ${warrant.startingGrade}
 reliability: ${reliability[warrant.sourceReliabilityGrade]}
+by: none
 channelData: none
 channelMethod: none
 channelInstitution: none

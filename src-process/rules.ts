@@ -16,6 +16,7 @@ export const RULES = [
   { id: 'say-so', source: 'Step 3, zero-weight rule', say: 'A bare say-so counts for nothing, however many people repeat it.' },
   { id: 'unopened', source: 'Step 2, provenance', say: 'A source nobody could open counts for nothing.' },
   { id: 'stake', source: 'Step 3, interested party', say: 'Someone with a stake in the answer can’t hold up a side on their word alone.' },
+  { id: 'track-record', source: 'Step 3, source reliability', say: 'After one proven lie, a source’s word counts for nothing. After two, neither do records only it could have made. Evidence anyone can check still counts.' },
   { id: 'copies', source: 'Step 4, independence', say: 'Sources that share a root count once.' },
   { id: 'kind', source: 'Step 3, warrant hierarchy', say: 'Stories people tell can’t settle it. It takes a record, or something anyone can redo.' },
   { id: 'attacked', source: 'Step 7 and Counter-steelman', say: 'The top and bottom answers need evidence that held up when someone tried to break it.' },
