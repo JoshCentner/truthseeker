@@ -116,7 +116,9 @@ against.
   `src-pipeline/run-pipeline.ts`), and the `opened` value given to each source. Sources read through an extract were
   marked `part`; older sources were marked `full` from what their records say.
 
-- [ ] **R-17 · Validate four new claims, and decide whether a myth nobody serious defends can be Refuted** — *Content*, *Methodology*
+- [x] **R-17 · Validate four new claims, and decide whether a myth nobody serious defends can be Refuted** — *Content*, *Methodology*
+  Approved by the owner to merge, 2026-12-30, with the counter-steelman step (F-16 part 4). Still worth doing: trace the injury
+  and stimulation studies behind the brain article, and run MMR with all its sources together.
   Drafted by hand on 2026-12-28 from live sources, most read in abstract or extract: MMR and autism (the pattern and the
   cause), 10% of the brain, flat Earth; eleven sources. Check first: `counterAdversarialStatus: survived` on MMR (the
   2009 vaccine-court test cases) and on flat Earth (believers' own filmed test).
@@ -351,14 +353,14 @@ Priority order. Depends-on lines are hard blockers; everything else can be reord
   a `tools/cost-report.mts` over stored traces, and a written tiering decision. R-06's limit
   gets set here too.
 
-- [~] **F-16 · Engine 0.3.0: Tree 1 refutation per protocol, Doubtful reachable, symmetric
-  steelman** — *Methodology · Schema · Principle I, II* — **NEXT UP; supersedes the 0.2.0
+- [x] **F-16 · Engine 0.3.0: Tree 1 refutation per protocol, Doubtful reachable, symmetric
+  steelman** — *Methodology · Schema · Principle I, II* — **DONE 2026-12-30; supersedes the 0.2.0
   counter-evidence path.** Outcome of R-01. Three parts, in this order because each is a
   precondition for the next:
     *2026-12-25, merged to `main`:* parts 1 to 3 built, approved by the owner
   to merge (engine stamped 0.4.0, because 0.3.0 was already stamped on verdicts using the old rule).
   Part 4, the pipeline counter-steelman step, was built on 2026-12-29 on `feat/014-more-claims`, tested with scripted
-  replies only. Awaiting the owner's review: the prompt in `src-pipeline/counter-steelman.ts`.
+  replies and with fresh Claudes. Approved by the owner to merge, 2026-12-30.
 
 1. **Protocol amendment** to AGENT-PROTOCOL-v3.md: add a symmetric steelman step ("strongest
      case FOR the claim against the contrary evidence") with output Survived / Failed / Untested,

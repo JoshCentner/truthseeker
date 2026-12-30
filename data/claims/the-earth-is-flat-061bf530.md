@@ -7,8 +7,8 @@ canonicalRestatement: |
 protocolClean: no
 provenance: |
   Worked through by hand on 2026-12-28, following the protocol step by step with live web sources. One
-  session did every step, so it was not blind (Constitution Principle II). The grades and marks are a
-  draft and have not yet been validated by the owner.
+  session did every step, so it was not blind (Constitution Principle II). The owner approved
+  publishing this answer on 2026-12-30. He has not reviewed each grade and mark one by one.
 point: none
 quantity: none
 type: simple_factual
@@ -95,7 +95,7 @@ add to the case, but a sceptic of space agencies would set them aside, and the c
 **Specifics:** on 2026-12-30 two fresh Claudes, shown only the claim and the three sources against it, each argued for a flat
 Earth as well as they could. Both judged that the sources, taken together, held up (tools/manual-run/counter-steelman/2026-12-30.md). So
 `counterAdversarialStatus: survived`. Behind that, people who believe the Earth is flat ran their own filmed test in 2018, and
-it came out the way a curved Earth predicts. **For the owner to check.**
+it came out the way a curved Earth predicts. Accepted by the owner on 2026-12-30.
 
 ## 8. Steelman
 

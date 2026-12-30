@@ -12,7 +12,7 @@
       "refusalReason": null
     },
     "children-who-get-the-mmr-vaccine-are-diagnosed-7c4ef73b": {
-      "inputHash": "7395f2285860bfb79c071a13ec5a31ab386a0656f3dac3cfaf1b11bc9a16cc5d",
+      "inputHash": "52582c1fc56f58431538cd12e01b2b75ca75f282d29461f90988bdbcbc919e8e",
       "band": "refuted",
       "qualifier": null,
       "tree": "tree1_simple_factual",
@@ -26,7 +26,7 @@
       "refusalReason": null
     },
     "getting-the-mmr-vaccine-makes-a-child-more-f22ea257": {
-      "inputHash": "f8938ed2e6503bcbb2796761ab9877319e029f5fba20da00bcb7beff2d27edec",
+      "inputHash": "f989744b9630902970ad544eb116b402158c9427c8d7d3d53ef01ac8c5937ffa",
       "band": "refuted",
       "qualifier": null,
       "tree": "tree2_causal",
@@ -75,7 +75,7 @@
       "refusalReason": null
     },
     "people-use-only-about-10-of-their-brains-and-be6971e9": {
-      "inputHash": "01adc5ff46396ce582b5f8d1429be624e8ee3312edc74b298ce661c7c3ff93e8",
+      "inputHash": "5aa0d18e4695cf01be934ce63351c7bc61f15a2b5bfc3e7d76b74513a32d51b8",
       "band": "refuted",
       "qualifier": null,
       "tree": "tree1_simple_factual",
@@ -110,7 +110,7 @@
       "refusalReason": null
     },
     "the-earth-is-flat-061bf530": {
-      "inputHash": "a9e895188244aab4ee64ee79105d3fbb7bbc9544d2fa8a2d046c810dd486dd05",
+      "inputHash": "6d8c07aadabfffafaac22459f216ee1b1879a0c87c33fcbde27cd49e0535cc96",
       "band": "refuted",
       "qualifier": null,
       "tree": "tree1_simple_factual",

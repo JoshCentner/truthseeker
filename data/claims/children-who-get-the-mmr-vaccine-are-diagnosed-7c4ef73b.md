@@ -7,8 +7,8 @@ canonicalRestatement: |
 protocolClean: no
 provenance: |
   Worked through by hand on 2026-12-28, following the protocol step by step with live web sources. One
-  session did every step, so it was not blind (Constitution Principle II). The grades and marks are a
-  draft and have not yet been validated by the owner.
+  session did every step, so it was not blind (Constitution Principle II). The owner approved
+  publishing this answer on 2026-12-30. He has not reviewed each grade and mark one by one.
 point: none
 quantity: none
 type: simple_factual
@@ -96,7 +96,7 @@ together with another ingredient caused autism. They had lawyers, experts and ye
 February 2009, and reviews and an appeal upheld the rulings
 (https://www.uscfc.uscourts.gov/sites/cfc/files/wheeler_cedillo_decision.pdf,
 https://www.nbcnews.com/health/health-news/no-link-between-vaccines-autism-appeals-court-rules-flna1c9477176).
-Recorded as `counterAdversarialStatus: survived`. **For the owner to check:** the court weighed the evidence of its day,
+Recorded as `counterAdversarialStatus: survived`. Accepted by the owner on 2026-12-30. The weak point: the court weighed the evidence of its day,
 so it tested the kind of study used here, and the Yokohama one was already published; the two larger ones came later.
 
 ## 8. Steelman

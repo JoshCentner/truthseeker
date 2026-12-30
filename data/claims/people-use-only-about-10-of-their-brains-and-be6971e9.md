@@ -7,8 +7,8 @@ canonicalRestatement: |
 protocolClean: no
 provenance: |
   Worked through by hand on 2026-12-28, following the protocol step by step with live web sources. One
-  session did every step, so it was not blind (Constitution Principle II). The grades and marks are a
-  draft and have not yet been validated by the owner.
+  session did every step, so it was not blind (Constitution Principle II). The owner approved
+  publishing this answer on 2026-12-30. He has not reviewed each grade and mark one by one.
 point: none
 quantity: none
 type: simple_factual
@@ -90,7 +90,7 @@ original studies of brain injury behind the article were not traced.
 **Specifics:** nobody with the skill to test it was found seriously defending the claim, so no real believer has
 attacked the evidence. On 2026-12-30 two fresh Claudes, shown only the claim and the three sources against it together, argued for it as well as they
 could. Both judged that the evidence held up (tools/manual-run/counter-steelman/2026-12-30.md). So `counterAdversarialStatus: survived`.
-**For the owner to check.**
+Accepted by the owner on 2026-12-30.
 
 ## 8. Steelman
 
