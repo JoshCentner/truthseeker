@@ -310,7 +310,95 @@ function claimView(r: ClaimResult, data: DataResult): Html {
       water,
       el('div', { class: 'why' }, p(reasonOf(r)), leansOn(r, data), p(r.claim.aggregated ? 'Tap a stone to open that part.' : 'Tap a stone to see its story.', 'hint')),
       ...stories,
+      r.claim.needs.length ? pageLink(`#${id}-pyramid`, escapeText('See the whole pyramid'), { class: 'pyramid-link' }) : empty,
+      ...r.neededBy.map((whole) => pageLink(`#${whole}-pyramid`, escapeText(r.neededBy.length > 1 ? `See where this fits: ${data.results.get(whole)!.claim.restatement}` : 'See where this fits'), { class: 'pyramid-link' })),
       pageLink(`#${id}-deeper`, join([escapeText('Go deeper'), icon('next')]), { class: 'dive' }),
+    ),
+  );
+}
+
+/**
+ * A claim standing on the smaller claims it needs, standing on their clues. Only for a claim that has
+ * smaller claims: any other is one stone on its own clues, which its answer page already shows.
+ * Every answer here is the engine's, read off each claim's own result.
+ */
+function pyramidView(r: ClaimResult, data: DataResult): Html {
+  const { claim } = r;
+  const id = `${claim.id}-pyramid`;
+  const stories: Html[] = [];
+  const answerStone = (word: string) => el('span', { class: 'part-stone' }, svg('svg', { viewBox: '0 0 160 84', class: 'pile' }, stone(80, 42, 148, 64, null)), el('strong', {}, escapeText(word)));
+
+  const base = (of: ClaimResult, css = 'clues') =>
+    el(
+      'div',
+      { class: css },
+      css === 'clues' ? empty : p('The same clues answer both.', 'both-note'),
+      ...SIDES.flatMap((side) => {
+        const found = piles(cluesOn(of, side, data));
+        if (!found.length) return [];
+        const group = [
+          p(side.word, 'side'),
+          ...found.map((pile, i) => {
+            const storyId = `${id}-${of.claim.id}-${side.key}-${i + 1}`;
+            stories.push(story(storyId, side, pile));
+            return tapButton('stone', storyId, drawPile(pile), el('span', {}, escapeText(pileName(pile))));
+          }),
+        ];
+        return css === 'clues' ? group : [el('div', { class: 'group' }, ...group)];
+      }),
+      of !== r && of.claim.needs.length ? pageLink(`#${of.claim.id}-pyramid`, escapeText('It has a pyramid too')) : empty,
+    );
+
+  // A cause and its pattern can stand on exactly the same clues. Drawing them twice would look like twice the evidence.
+  const marks = (of: ClaimResult) => SIDES.map((s) => `${s.key}: ${piles(cluesOn(of, s, data)).map((x) => x.map((c) => c.origin.id + c.state).sort().join('+')).sort().join(' ')}`).join('|');
+  const shared = claim.evaluated && claim.needs.length === 1 && marks(r) === marks(data.results.get(claim.needs[0]!.id)!);
+
+  const columns = claim.needs.map((need) => {
+    const child = data.results.get(need.id)!;
+    return {
+      top: pageLink(
+        `#${need.id}`,
+        join([
+          answerStone(answerOf(child)),
+          el('span', {}, escapeText(child.claim.restatement)),
+          need.role === 'supplementary' ? el('span', { class: 'side' }, escapeText('A side question. The answer doesn’t rest on it.')) : empty,
+        ]),
+        { class: need.role === 'supplementary' ? 'block aside' : 'block' },
+      ),
+      under: shared ? empty : base(child),
+    };
+  });
+  // A cause claim also has clues of its own, about whether the one thing makes the other happen.
+  if (claim.evaluated) {
+    columns.push({
+      top: el('div', { class: 'block own-clues' }, el('span', { class: 'part-stone' }, svg('svg', { viewBox: '0 0 160 84', class: 'pile' }, pebble(80, 42, 148, 64, { fill: 'none', stroke: '#c9d8d6', 'stroke-width': 2, 'stroke-dasharray': '5 6' })), el('strong', {}, escapeText('Is it the cause?'))), el('span', {}, escapeText('Clues about whether one thing really makes the other happen.'))),
+      under: shared ? empty : base(r),
+    });
+  }
+  const rule = claim.aggregated
+    ? 'The top can’t be stronger than the weakest claim it rests on.'
+    : 'If the pattern isn’t real, the cause can’t be either.';
+
+  return view(
+    id,
+    'deeper pyramid',
+    el('div', { class: 'bar' }, el('div', { class: 'in asked' }, backTo(claim.id, 'Back to the answer'), h1('What this answer stands on'))),
+    el(
+      'div',
+      { class: 'depth depth-1' },
+      el(
+        'div',
+        { class: 'in' },
+        el(
+          'div',
+          { class: `tiers wide-${columns.length > 2 ? 'three' : 'two'}` },
+          el('div', { class: 'tier peak' }, pageLink(`#${claim.id}`, join([answerStone(answerOf(r)), el('span', {}, escapeText(claim.restatement))]), { class: 'block' })),
+          el('div', { class: 'tier mid' }, ...columns.map((c) => c.top)),
+          el('div', { class: shared ? 'tier foot joined' : 'tier foot' }, ...(shared ? [base(r, 'clues both')] : columns.map((c) => c.under))),
+        ),
+        ...stories,
+        el('div', { class: 'why' }, p(rule), p('Tap a claim to open it. Tap a clue to see its story.', 'hint')),
+      ),
     ),
   );
 }
@@ -662,7 +750,7 @@ function homeView(data: DataResult, options: SiteOptions): Html {
 export function renderHomePage(data: DataResult, options: SiteOptions): string {
   const claims = [...data.results.values()].sort((a, b) => a.claim.id.localeCompare(b.claim.id));
   const views = [
-    ...claims.flatMap((r) => [claimView(r, data), deeperView(r, data, options), stepsView(r, data, options)]),
+    ...claims.flatMap((r) => [claimView(r, data), ...(r.claim.needs.length ? [pyramidView(r, data)] : []), deeperView(r, data, options), stepsView(r, data, options)]),
     approachView(),
     processView(data, options),
     ...howViews(data),
