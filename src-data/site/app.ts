@@ -311,7 +311,95 @@ function claimView(r: ClaimResult, data: DataResult): Html {
       water,
       el('div', { class: 'why' }, p(reasonOf(r)), leansOn(r, data), p(r.claim.aggregated ? 'Tap a stone to open that part.' : 'Tap a stone to see its story.', 'hint')),
       ...stories,
+      r.claim.needs.length ? pageLink(`#${id}-pyramid`, escapeText('See the whole pyramid'), { class: 'pyramid-link' }) : empty,
+      ...r.neededBy.map((whole) => pageLink(`#${whole}-pyramid`, escapeText(r.neededBy.length > 1 ? `See where this fits: ${data.results.get(whole)!.claim.restatement}` : 'See where this fits'), { class: 'pyramid-link' })),
       pageLink(`#${id}-deeper`, join([escapeText('Go deeper'), icon('next')]), { class: 'dive' }),
+    ),
+  );
+}
+
+/**
+ * A claim standing on the smaller claims it needs, standing on their clues. Only for a claim that has
+ * smaller claims: any other is one stone on its own clues, which its answer page already shows.
+ * Every answer here is the engine's, read off each claim's own result.
+ */
+function pyramidView(r: ClaimResult, data: DataResult): Html {
+  const { claim } = r;
+  const id = `${claim.id}-pyramid`;
+  const stories: Html[] = [];
+  const answerStone = (word: string) => el('span', { class: 'part-stone' }, svg('svg', { viewBox: '0 0 160 84', class: 'pile' }, stone(80, 42, 148, 64, null)), el('strong', {}, escapeText(word)));
+
+  const base = (of: ClaimResult, css = 'clues') =>
+    el(
+      'div',
+      { class: css },
+      css === 'clues' ? empty : p('The same clues answer both.', 'both-note'),
+      ...SIDES.flatMap((side) => {
+        const found = piles(cluesOn(of, side, data));
+        if (!found.length) return [];
+        const group = [
+          p(side.word, 'side'),
+          ...found.map((pile, i) => {
+            const storyId = `${id}-${of.claim.id}-${side.key}-${i + 1}`;
+            stories.push(story(storyId, side, pile));
+            return tapButton('stone', storyId, drawPile(pile), el('span', {}, escapeText(pileName(pile))));
+          }),
+        ];
+        return css === 'clues' ? group : [el('div', { class: 'group' }, ...group)];
+      }),
+      of !== r && of.claim.needs.length ? pageLink(`#${of.claim.id}-pyramid`, escapeText('It has a pyramid too')) : empty,
+    );
+
+  // A cause and its pattern can stand on exactly the same clues. Drawing them twice would look like twice the evidence.
+  const marks = (of: ClaimResult) => SIDES.map((s) => `${s.key}: ${piles(cluesOn(of, s, data)).map((x) => x.map((c) => c.origin.id + c.state).sort().join('+')).sort().join(' ')}`).join('|');
+  const shared = claim.evaluated && claim.needs.length === 1 && marks(r) === marks(data.results.get(claim.needs[0]!.id)!);
+
+  const columns = claim.needs.map((need) => {
+    const child = data.results.get(need.id)!;
+    return {
+      top: pageLink(
+        `#${need.id}`,
+        join([
+          answerStone(answerOf(child)),
+          el('span', {}, escapeText(child.claim.restatement)),
+          need.role === 'supplementary' ? el('span', { class: 'side' }, escapeText('A side question. The answer doesn’t rest on it.')) : empty,
+        ]),
+        { class: need.role === 'supplementary' ? 'block aside' : 'block' },
+      ),
+      under: shared ? empty : base(child),
+    };
+  });
+  // A cause claim also has clues of its own, about whether the one thing makes the other happen.
+  if (claim.evaluated) {
+    columns.push({
+      top: el('div', { class: 'block own-clues' }, el('span', { class: 'part-stone' }, svg('svg', { viewBox: '0 0 160 84', class: 'pile' }, pebble(80, 42, 148, 64, { fill: 'none', stroke: '#c9d8d6', 'stroke-width': 2, 'stroke-dasharray': '5 6' })), el('strong', {}, escapeText('Is it the cause?'))), el('span', {}, escapeText('Clues about whether one thing really makes the other happen.'))),
+      under: shared ? empty : base(r),
+    });
+  }
+  const rule = claim.aggregated
+    ? 'The top can’t be stronger than the weakest claim it rests on.'
+    : 'If the pattern isn’t real, the cause can’t be either.';
+
+  return view(
+    id,
+    'deeper pyramid',
+    el('div', { class: 'bar' }, el('div', { class: 'in asked' }, backTo(claim.id, 'Back to the answer'), h1('What this answer stands on'))),
+    el(
+      'div',
+      { class: 'depth depth-1' },
+      el(
+        'div',
+        { class: 'in' },
+        el(
+          'div',
+          { class: `tiers wide-${columns.length > 2 ? 'three' : 'two'}` },
+          el('div', { class: 'tier peak' }, pageLink(`#${claim.id}`, join([answerStone(answerOf(r)), el('span', {}, escapeText(claim.restatement))]), { class: 'block' })),
+          el('div', { class: 'tier mid' }, ...columns.map((c) => c.top)),
+          el('div', { class: shared ? 'tier foot joined' : 'tier foot' }, ...(shared ? [base(r, 'clues both')] : columns.map((c) => c.under))),
+        ),
+        ...stories,
+        el('div', { class: 'why' }, p(rule), p('Tap a claim to open it. Tap a clue to see its story.', 'hint')),
+      ),
     ),
   );
 }
@@ -558,6 +646,105 @@ const APPROACH: { pillar: Pillar; picture: 'root' | 'weigh' | 'shield'; say: str
   },
 ];
 
+/** Ten claims about one thing. Three are false, and they sit at the core. */
+function tenStones(whole: boolean): Html {
+  const FALSE = [1, 2, 4];
+  const spots = [1, 2, 3, 4].flatMap((count, row) => Array.from({ length: count }, (_, i) => [195 + (i - (count - 1) / 2) * 92, 34 + row * 58] as const));
+  return svg(
+    'svg',
+    { viewBox: '0 0 390 242', class: 'wide' },
+    ...spots.map(([x, y], i) => {
+      const isFalse = FALSE.includes(i);
+      if (whole) return stone(x, y, 84, 46, isFalse ? 'close' : null, isFalse ? 'sunk' : 'floats');
+      return isFalse ? stone(x, y, 84, 46, null) : pebble(x, y, 84, 46, { fill: 'none', stroke: '#6d8a8e', 'stroke-width': 1.5, 'stroke-dasharray': '3 6' });
+    }),
+  );
+}
+
+/** The owner's own case for why this exists, in his voice. Prose, so it is written here and not drawn from any record. */
+function whyView(data: DataResult): Html {
+  const moon = 'humans-landed-on-the-moon-in-1969-ba911e9f';
+  const depth = (i: number, title: string, ...rest: Html[]) => el('div', { class: `depth depth-${i}` }, el('div', { class: 'in' }, el('h2', {}, escapeText(title)), ...rest));
+  return view(
+    'why',
+    'deeper essay',
+    el(
+      'div',
+      { class: 'sky' },
+      el('div', { class: 'in' }, el('div', { class: 'asked' }, backTo('home', 'Back to the start'), p('Why this matters')), h1('You were only shown three stones', 'answer three')),
+    ),
+    SHORE,
+    el(
+      'div',
+      { class: 'depth depth-1' },
+      el(
+        'div',
+        { class: 'in' },
+        p('We’ve split ourselves into camps. Left and right. Up and down. This country and that one. In every camp, we’re the good ones and they’re the bad ones.'),
+        p('Then you sit down with one of them. You walk through what they believe, and why. Most of the time you find a person who wants good things for the people around them.'),
+        p('Researchers in the US measured this in 2019. Republicans guessed that 52% of Democrats think most police are bad people. The real number was 15%. Democrats guessed that 49% of Republicans deny racism exists. The real number was 21%.'),
+        el('p', {}, escapeText('Both sides were angry at people who mostly weren’t there. '), link('https://amp.cnn.com/cnn/2019/11/14/opinions/perception-gap-republican-democrat-yudkin', 'See the numbers')),
+      ),
+    ),
+    depth(
+      2,
+      'Same ideals, different facts',
+      p('We don’t all live in the same reality. I grew up in Melbourne. Someone who grew up in the middle of Russia was told different things, by people they had every reason to trust. So was someone born 200 years ago.'),
+      p('Different values are fine. We should argue about those. The trouble starts when we can’t agree on the facts.'),
+      p('Two people can share the same ideals, be given different facts, and do opposite things. Both will be sure they’re doing right.'),
+      p('That’s how good people end up doing harm. Plenty of bigotry comes from people who think they’re protecting someone. That doesn’t excuse it, and the harm is just as real. But it tells us where to start.'),
+      p('History is full of it. Wars, persecutions, massacres. Greed and power drove them too. But again and again, ordinary people went along because they’d been told something false about other people. It’s still happening.'),
+    ),
+    depth(
+      3,
+      'Ten stones',
+      p('Picture everything there is to know about something as a pyramid of ten stones. Each stone is a claim. Seven are true. Three are false, and they sit right at the core.'),
+      p('Now say those three are the only ones you were ever shown.'),
+      tenStones(false),
+      p('What you were shown', 'caption'),
+      p('The people who taught you said the others were evil. Maybe they punished you for asking. So you believed your three stones, and you acted on them. I would have too.'),
+      tenStones(true),
+      p('What was there all along. The crossed stones are false.', 'caption'),
+      p('You weren’t stupid. You weren’t bad. You were shown three stones.'),
+    ),
+    depth(
+      4,
+      'Democracy needs all ten',
+      el('p', {}, escapeText('In 1947 Winston Churchill told the British parliament that democracy is “the worst form of Government except for all those other forms” that have been tried. He was repeating a saying. Nobody knows who said it first. '), link('https://www.winstonchurchill.org/resources/quotes/the-worst-form-of-government', 'See the quote')),
+      p('It’s the best we’ve got because we all get a say, and we can change our minds. But it leans on one thing. We have to know enough to choose what’s good for us.'),
+      p('Right now, too many of us are choosing with three stones. And some of the people who decide what we see do better when it stays that way. Politicians can win votes with fear. Media can sell outrage. Tech companies can sell our attention.'),
+      el('p', {}, escapeText('It doesn’t take a secret plan. When researchers tested Twitter’s feed in 2023, it pushed angry posts attacking the other side. People said those posts made them feel worse about the other side. They didn’t even prefer them. '), link('https://pmc.ncbi.nlm.nih.gov/articles/PMC11894805/', 'See the study')),
+      p('A few gain and the rest of us pay for it. As AI gets more powerful, that gets easier to do.'),
+      p('There’s an old line in the Bible: “the truth shall make you free.” It was about faith. It works for votes too. The more of us who can see what’s true, the better we choose, and the harder it is for anyone to choose for us.'),
+      p('Democracy can be amazing. It just needs us to see the whole pyramid.'),
+    ),
+    depth(
+      2,
+      'See the whole pyramid',
+      p('That’s why I built Truthseeker. It takes a claim, breaks it into the smaller claims it stands on, and asks three questions of all the evidence, on every side:'),
+      el('ul', { class: 'asks' }, ...(['provenance', 'warrant', 'trust'] as const).map((k) => el('li', {}, escapeText(PILLARS[k].question)))),
+      p('Then fixed rules work out the answer. The same evidence gets the same answer every time, no matter who’s asking.'),
+      p('You see what holds up the thing you believe. You also see what you’d have to ignore to keep believing it.'),
+      p('AI can make a lie look as good as the truth. It can also help us check far more than any one person could. This is my attempt at the second one.'),
+    ),
+    depth(
+      3,
+      'What it can’t do',
+      p('The rules don’t take sides. The people and the AI feeding them still can. Someone picks the sources. Someone judges them. So every step is out in the open. If we got one wrong, show us and we’ll fix it.'),
+      p('And it only works on facts. It can’t tell you what to value.'),
+    ),
+    depth(
+      4,
+      'If one of your stones is false',
+      p('Some claims turn out to be false, with a mountain of evidence against them. One of them might be yours. That’s a rotten feeling, but it isn’t a failing. Someone handed you that stone. Someone probably handed it to them.'),
+      p('So share the rest of the pyramid. Ask them where they heard it. Then ask that person. Keep going until you find where it started.'),
+      p('We’ll never agree on everything. We don’t need to. We need to be looking at the same pyramid.'),
+      p('Josh Centner', 'signed'),
+      data.results.get(moon)?.claim.needs.length ? pageLink(`#${moon}-pyramid`, escapeText('See a real pyramid'), { class: 'pyramid-link' }) : pageLink('#home', escapeText('Pick a claim'), { class: 'pyramid-link' }),
+    ),
+  );
+}
+
 function approachView(): Html {
   return view(
     'approach',
@@ -728,6 +915,7 @@ function homeView(data: DataResult, options: SiteOptions): Html {
           el('p', { class: 'get' }, link(`${repoUrl}/archive/refs/heads/${options.branch}.zip`, 'Download'), link(repoUrl, 'GitHub')),
         ),
         claimPicker(el('ul', { id: 'claim-list' }, ...items)),
+        el('p', { class: 'more' }, pageLink('#why', escapeText('Why this matters'))),
         el('p', { class: 'more' }, pageLink('#approach', escapeText('Our approach')), pageLink('#process', escapeText('Our process')), pageLink('records.html', escapeText('Records'))),
       ),
     ),
@@ -737,7 +925,8 @@ function homeView(data: DataResult, options: SiteOptions): Html {
 export function renderHomePage(data: DataResult, options: SiteOptions): string {
   const claims = [...data.results.values()].sort((a, b) => a.claim.id.localeCompare(b.claim.id));
   const views = [
-    ...claims.flatMap((r) => [claimView(r, data), deeperView(r, data, options), stepsView(r, data, options)]),
+    ...claims.flatMap((r) => [claimView(r, data), ...(r.claim.needs.length ? [pyramidView(r, data)] : []), deeperView(r, data, options), stepsView(r, data, options)]),
+    whyView(data),
     approachView(),
     processView(data, options),
     ...howViews(data),

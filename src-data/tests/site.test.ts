@@ -7,6 +7,7 @@ import { JSDOM } from 'jsdom';
 import { evaluateData, type DataResult } from '../evaluate.js';
 import { claimIdFor } from '../identity.js';
 import { renderSite } from '../site/build.js';
+import { lookup } from '../site/vocabulary.js';
 import { DATASET_TABLES } from '../site/pages.js';
 import { FRAMING_ASKS, TEMPLATE_VERSION } from '../files.js';
 import { STEPS } from '../../src-process/steps.js';
@@ -141,8 +142,16 @@ describe('the site built from data/', () => {
       expect(leans('a-spacecraft-from-the-apollo-11-mission-landed-04e3af6f')).toBeUndefined();
     });
 
+    it('says why it matters one tap from the start, with a link for every figure and quote, and what it cannot do', () => {
+      expect(doc.querySelector('#home a[href="#why"]')).not.toBeNull();
+      const why = doc.getElementById('why')!;
+      for (const para of Array.from(why.querySelectorAll('p')).filter((x) => /1947|researchers tested/.test(x.textContent!))) expect(para.querySelector('a')).not.toBeNull();
+      expect(Array.from(why.querySelectorAll('h2')).map((h) => h.textContent)).toContain('What it can’t do');
+      expect(Array.from(doc.querySelectorAll('#why, #approach, #process')).map((v) => v.textContent).join(' ')).not.toMatch(/provenance|warrant/i);
+    });
+
     it('sets out the approach, and the process from the same list the pipeline runs', () => {
-      expect(Array.from(doc.querySelectorAll('#approach .stone span')).map((s) => s.textContent)).toEqual(['Provenance', 'Warrant', 'Trust']);
+      expect(Array.from(doc.querySelectorAll('#approach .stone span')).map((s) => s.textContent)).toEqual(['Where it came from', 'How strong it is', 'Who said it']);
       const text = doc.getElementById('process')!.textContent!;
       for (const s of STEPS) for (const part of [s.name, s.say, s.when, s.limit]) expect(text, s.id).toContain(part);
       for (const rule of RULES) {
@@ -163,6 +172,27 @@ describe('the site built from data/', () => {
       const moon = doc.getElementById('humans-landed-on-the-moon-in-1969-ba911e9f')!;
       const parts = Array.from(moon.querySelectorAll('.part')).map((part) => part.textContent!.includes('A side question'));
       expect(parts).toEqual([false, false, true]);
+    });
+
+    it('draws a pyramid for every claim with smaller claims, and for no other', () => {
+      for (const r of data.results.values()) {
+        const pyramid = doc.getElementById(`${r.claim.id}-pyramid`);
+        expect(pyramid !== null, r.claim.id).toBe(r.claim.needs.length > 0);
+        if (!pyramid) continue;
+        const answer = (el: Element) => el.querySelector('.part-stone strong')!.textContent;
+        expect(answer(pyramid.querySelector('.peak')!)).toBe(lookup(r.verdict.band!).plain);
+        const below = Array.from(pyramid.querySelectorAll('.mid a.block'));
+        expect(below.map((x) => [x.getAttribute('href'), answer(x)])).toEqual(r.claim.needs.map((x) => [`#${x.id}`, lookup(data.results.get(x.id)!.verdict.band!).plain]));
+        expect(doc.getElementById(r.claim.id)!.querySelector(`a[href="#${r.claim.id}-pyramid"]`)).not.toBeNull();
+        for (const x of r.claim.needs) expect(doc.getElementById(x.id)!.querySelector(`a[href="#${r.claim.id}-pyramid"]`)).not.toBeNull();
+        for (const b of Array.from(pyramid.querySelectorAll('.foot button'))) expect(pyramid.querySelector(`[id="${b.getAttribute('aria-controls')}"].story`)).not.toBeNull();
+      }
+    });
+
+    it('draws clues shared by a cause and its pattern once, so they do not look like twice the evidence', () => {
+      const foot = (id: string) => doc.getElementById(`${id}-pyramid`)!.querySelector('.foot')!;
+      expect(foot('getting-the-mmr-vaccine-makes-a-child-more-f22ea257').querySelectorAll('.clues')).toHaveLength(1);
+      expect(foot('smoking-cigarettes-for-years-makes-a-person-f61420be').querySelectorAll('.clues')).toHaveLength(2);
     });
 
     it('shows no score, and no name only the code would know', () => {
