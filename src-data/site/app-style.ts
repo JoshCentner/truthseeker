@@ -82,6 +82,21 @@ summary::-webkit-details-marker { display: none; }
 .lean { margin-top: 10px; font-size: 16px; color: var(--sun); } .answer.three { font-size: 34px; line-height: 1.1; } .clue p + p { margin-top: 10px; } .clue .was { color: var(--sun); }
 .ends a { display: flex; align-items: center; min-height: 48px; }
 
+.pyramid-link { align-self: center; display: flex; align-items: center; justify-content: center; text-align: center; min-height: 48px; margin-top: 14px; padding: 8px 22px; border: 1.5px solid var(--sun); border-radius: 26px; color: var(--sun); text-decoration: none; font-size: 16px; line-height: 1.25; }
+.pyramid .depth { padding-top: 14px; flex: 1; } .tiers { margin: 0 -16px; }
+.tier { position: relative; isolation: isolate; display: grid; text-align: center; font-size: 15px; line-height: 1.25; margin-bottom: 5px; }
+.tier::before { content: ''; position: absolute; inset: 0; z-index: -1; }
+.peak { padding: 12px 25% 16px; } .peak::before { background: #3a6672; clip-path: polygon(26% 0, 74% 0, 91% 100%, 9% 100%); } .peak .block { font-size: 16px; } .peak .part-stone { max-width: 170px; margin: 0 auto; } .peak .part-stone strong { font-size: 19px; }
+.mid { padding: 12px 8% 14px; gap: 8px; } .mid::before { background: #295763; clip-path: polygon(7.5% 0, 92.5% 0, 96% 100%, 4% 100%); }
+.foot { padding: 8px 5% 18px; gap: 8px; } .foot::before { background: #1b4753; clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%); }
+.wide-two .mid, .wide-two .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wide-three .mid, .wide-three .foot { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.block { display: block; text-decoration: none; overflow-wrap: break-word; } .mid .part-stone { max-width: 130px; margin: 0 auto; } .mid .part-stone strong { font-size: 15px; } .wide-three .mid .part-stone strong { font-size: 14px; }
+.block .side, .clues .side { display: block; color: var(--sun); font-size: 15px; } .block .side { margin-top: 6px; } .clues .side { padding: 8px 0 2px; font-weight: 500; }
+.clues .stone { font-size: 15px; } .clues .stone .pile { max-width: 92px; } .clues a { display: flex; min-height: 44px; align-items: center; justify-content: center; font-size: 15px; }
+.aside .part-stone { opacity: .75; } .own-clues .part-stone strong { color: var(--ink); }
+.wide-three .mid { font-size: 14px; padding-left: 7%; padding-right: 7%; } .wide-three .clues .stone { font-size: 14px; } .wide-three .clues .stone span { hyphens: auto; }
+.foot.joined { grid-template-columns: minmax(0, 1fr); } .both-note { color: var(--soft); } .group { display: flex; flex-wrap: wrap; justify-content: center; } .group .side { flex: 0 0 100%; } .group .stone { width: 33%; }
+
 .how .sky { min-height: 176px; } .how .why { text-align: center; } .how .why h1 { font-size: 27px; line-height: 1.2; font-weight: 500; } .how .asked p { flex: 1; }
 .how .lake > .wide { margin-top: 14px; } .how .why { padding-top: 26px; }
 .steps { display: grid; grid-template-columns: 60px 1fr 60px; align-items: center; text-align: center; margin-top: auto; padding-top: 18px; } .steps a { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 30px; } .steps p { color: var(--soft); font-size: 16px; }
