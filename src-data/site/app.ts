@@ -559,10 +559,10 @@ function insideStep(r: ClaimResult, w: Worked, data: DataResult): Html[] {
     const rated = rateSource(r, id, data);
     const see = el('p', {}, link(clue.origin.url, clue.origin.opened === 'no' ? 'Try the source' : clue.origin.readFrom === 'account' ? 'Open what we read' : 'Open the source'));
     const name = el('h3', {}, escapeText(clue.name));
-    if (w.step.id === 'source-gate') return el('div', { class: 'src' }, name, rating('Provenance', rated.provenance), p(trailOf(clue.origin)), see);
+    if (w.step.id === 'source-gate') return el('div', { class: 'src' }, name, rating('Where from', rated.provenance), p(trailOf(clue.origin)), see);
     if (w.step.id === 'retrieve') return el('div', { class: 'src' }, name, p(`${{ full: 'Read in full', part: 'Read in part', no: 'Couldn’t be opened' }[clue.origin.opened]}, on ${plainDate(clue.origin.retrieved)}.`), see);
-    if (w.step.id === 'track-record') return el('div', { class: 'src' }, name, rating('Trust', rated.trust), ...rated.trust.why.map(reason));
-    if (w.step.id === 'grade') return el('div', { class: 'src' }, name, rating('Warrant', rated.warrant), ...rated.warrant.why.map(reason));
+    if (w.step.id === 'track-record') return el('div', { class: 'src' }, name, rating('Who said it', rated.trust), ...rated.trust.why.map(reason));
+    if (w.step.id === 'grade') return el('div', { class: 'src' }, name, rating('How strong', rated.warrant), ...rated.warrant.why.map(reason));
     // An unopened source has nothing of its own to tell: whatever the record says came from elsewhere.
     const more = clue.origin.opened === 'no' ? '' : whatItIs(clue.origin);
     return el(
@@ -571,19 +571,19 @@ function insideStep(r: ClaimResult, w: Worked, data: DataResult): Html[] {
       name,
       p(clue.says),
       see,
-      rating('Provenance', rated.provenance),
-      rating('Warrant', rated.warrant),
-      rating('Trust', rated.trust),
+      rating('Where from', rated.provenance),
+      rating('How strong', rated.warrant),
+      rating('Who said it', rated.trust),
       el(
         'details',
         {},
         el('summary', {}, escapeText('Why these ratings')),
         ...(more ? [el('h4', {}, escapeText('The source in more detail')), p(capital(more))] : []),
-        el('h4', {}, escapeText('Provenance: how close to the original?')),
+        el('h4', {}, escapeText('Where from: how close to the original?')),
         ...rated.provenance.why.map(reason),
-        el('h4', {}, escapeText('Warrant: how strong is this kind of clue?')),
+        el('h4', {}, escapeText('How strong is this kind of clue?')),
         ...rated.warrant.why.map(reason),
-        el('h4', {}, escapeText('Trust: has it told the truth before?')),
+        el('h4', {}, escapeText('Who said it: have they told the truth before?')),
         ...rated.trust.why.map(reason),
       ),
     );

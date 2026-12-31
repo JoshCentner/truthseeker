@@ -211,7 +211,7 @@ describe('the site built from data/', () => {
       const cards = Array.from(step('Look for sources').querySelectorAll('.src'));
       const urls = r.claim.evaluated!.lines.map((l) => data.files.origins.get(l.originId)!.url);
       expect(cards.map((c) => c.querySelector('a')!.getAttribute('href')).sort()).toEqual(urls.sort());
-      for (const c of cards) expect(Array.from(c.querySelectorAll('.rating strong')).map((x) => x.textContent)).toEqual(['Provenance', 'Warrant', 'Trust']);
+      for (const c of cards) expect(Array.from(c.querySelectorAll('.rating strong')).map((x) => x.textContent)).toEqual(['Where from', 'How strong', 'Who said it']);
       // The constitution forbids a score on an answer, so no rating may appear outside a step.
       expect(Array.from(doc.querySelectorAll('.rating')).every((x) => x.closest('.step'))).toBe(true);
       expect(doc.body.textContent).not.toMatch(/of 9\b|overall score|total score/i);
