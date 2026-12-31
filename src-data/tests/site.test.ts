@@ -142,8 +142,16 @@ describe('the site built from data/', () => {
       expect(leans('a-spacecraft-from-the-apollo-11-mission-landed-04e3af6f')).toBeUndefined();
     });
 
+    it('says why it matters one tap from the start, with a link for every figure and quote, and what it cannot do', () => {
+      expect(doc.querySelector('#home a[href="#why"]')).not.toBeNull();
+      const why = doc.getElementById('why')!;
+      for (const para of Array.from(why.querySelectorAll('p')).filter((x) => /1947|researchers tested/.test(x.textContent!))) expect(para.querySelector('a')).not.toBeNull();
+      expect(Array.from(why.querySelectorAll('h2')).map((h) => h.textContent)).toContain('What it can’t do');
+      expect(Array.from(doc.querySelectorAll('#why, #approach, #process')).map((v) => v.textContent).join(' ')).not.toMatch(/provenance|warrant/i);
+    });
+
     it('sets out the approach, and the process from the same list the pipeline runs', () => {
-      expect(Array.from(doc.querySelectorAll('#approach .stone span')).map((s) => s.textContent)).toEqual(['Provenance', 'Warrant', 'Trust']);
+      expect(Array.from(doc.querySelectorAll('#approach .stone span')).map((s) => s.textContent)).toEqual(['Where it came from', 'How strong it is', 'Who said it']);
       const text = doc.getElementById('process')!.textContent!;
       for (const s of STEPS) for (const part of [s.name, s.say, s.when, s.limit]) expect(text, s.id).toContain(part);
       for (const rule of RULES) {

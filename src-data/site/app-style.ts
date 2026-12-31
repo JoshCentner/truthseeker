@@ -97,6 +97,10 @@ summary::-webkit-details-marker { display: none; }
 .wide-three .mid { font-size: 14px; padding-left: 7%; padding-right: 7%; } .wide-three .clues .stone { font-size: 14px; } .wide-three .clues .stone span { hyphens: auto; }
 .foot.joined { grid-template-columns: minmax(0, 1fr); } .both-note { color: var(--soft); } .group { display: flex; flex-wrap: wrap; justify-content: center; } .group .side { flex: 0 0 100%; } .group .stone { width: 33%; }
 
+.essay .depth { padding: 26px 0 34px; } .essay .depth .in > p { font-size: 19px; line-height: 1.5; margin-top: 16px; } .essay .depth h2 { margin-bottom: 4px; } .essay .answer.three { padding-bottom: 14px; } .essay .wide { max-width: 390px; margin-top: 22px; }
+.essay .depth .in > p.caption { font-size: 16px; color: var(--sun); text-align: center; margin: 4px 0 22px; } .essay .depth .in > p.signed { color: var(--soft); font-size: 17px; }
+.asks { margin: 16px 0 0; } .asks li { font-size: 21px; line-height: 1.3; color: var(--sun); padding: 7px 0; } .essay .pyramid-link { width: fit-content; margin: 26px auto 0; }
+
 .how .sky { min-height: 176px; } .how .why { text-align: center; } .how .why h1 { font-size: 27px; line-height: 1.2; font-weight: 500; } .how .asked p { flex: 1; }
 .how .lake > .wide { margin-top: 14px; } .how .why { padding-top: 26px; }
 .steps { display: grid; grid-template-columns: 60px 1fr 60px; align-items: center; text-align: center; margin-top: auto; padding-top: 18px; } .steps a { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 30px; } .steps p { color: var(--soft); font-size: 16px; }
