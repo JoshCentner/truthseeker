@@ -39,7 +39,7 @@ there is and lets him say what follows.
 Not "I was wrong". He will never say it, and a page that asks him to has lost. It's that he shuts the
 phone and says something at the pub that is **true**, in his own words, and feels it was his idea:
 
-> "Look, it doesn't get everyone. But it's the smoking, not your genes."
+> "Look, it doesn't get everyone. But smoking makes it a hell of a lot more likely."
 
 ## What the research says works on someone like this
 

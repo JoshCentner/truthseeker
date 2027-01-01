@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smoking causes lung cancer</title><link rel="stylesheet" href="look.css"></head><body><main id="m"></main><script src="look.js"></script><script>
+const W=['Smoking','One cigarette','Smoking for years'],V=['will give you','sometimes gives you','makes you far more likely to get','has nothing to do with'];let w=0,v=0;
+function said(){if(v===3)return['The twins knock that over.','Identical twins share their genes. Where one smoked and one never did, the smoker was about five times as likely to get it.',0];
+if(w===1)return['Nobody knows that.','The people who were counted smoked for years. One cigarette is a different question.',0];
+if(v===0)return['Your grandad knocks that over.','Of 100 men who smoke, about 16 die of it by 75, if nothing else gets them first. Most don\u2019t.',0];
+if(v===1)return['True, but it dodges the point.','People who never smoked sometimes get it too. Fewer than 1 in 100 men die of it by 75. For smokers it\u2019s about 16.',0];
+if(w===0)return['Nearly. Smoking how much?','The people who were counted smoked for years.',0];
+return['Nobody\u2019s knocked that over.','Not the smoker who lived to 92. Not the twins. Not the cigarette companies, who tried for years.',1]}
+function go(k){if(k==='w')w=(w+1)%3;if(k==='v')v=(v+1)%4;if(k==='end')return show(`<div class="sky"><h1>Smoking for years makes you far more likely to get lung cancer.</h1><p>That's what people mean by \u201csmoking causes lung cancer\u201d. Or it's what they should mean.</p></div><div class="sea"><h2>What we don't know</h2>${UNKNOWN}<h2>Check us</h2>${sources()}<button class="ln" data-go="home">Back to the sentence</button></div>`);
+const[a,b,ok]=said();show(`<div class="sky"><p style="margin:0 0 14px">Nobody agrees on this one. Fix it. Tap the words.</p><h1><button data-go="w" style="font-weight:600;border-bottom:3px dashed #0a2c36;padding:0;line-height:1.15">${W[w]}</button><br><button data-go="v" style="font-weight:600;border-bottom:3px dashed #0a2c36;padding:0;line-height:1.15;margin:8px 0">${V[v]}</button><br>lung cancer.</h1></div><div class="sea">${hundred(v===0?100:v===3?0:w===1?0:16)}<h2 class="${ok?'sun':''}">${a}</h2><p>${b}</p>${ok?'<button class="go" data-go="end">Try to break it</button>':''}</div>`)}
+go('home');
+</script></body></html>
