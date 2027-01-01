@@ -9,11 +9,15 @@
 /** Who does the work. `rule` is code: same input, same output, every time. */
 export type Worker = 'rule' | 'ai';
 
+/**
+ * Named in plain words on the owner's direction, 2026-12-31. In the method and the code these are
+ * provenance, warrant and trust; a visitor never needs those words.
+ */
 export const PILLARS = {
   ask: { name: 'Before we start', question: 'What is being claimed?' },
-  provenance: { name: 'Provenance', question: 'Where did it come from?' },
-  warrant: { name: 'Warrant', question: 'What is it resting on?' },
-  trust: { name: 'Trust', question: 'Why should we rely on it?' },
+  provenance: { name: 'Where it came from', question: 'Where did it come from?' },
+  warrant: { name: 'How strong it is', question: 'How strong is the evidence?' },
+  trust: { name: 'Who said it', question: 'Can we trust who said it?' },
   answer: { name: 'The answer', question: 'What do the rules say?' },
 } as const;
 export type Pillar = keyof typeof PILLARS;
