@@ -18,6 +18,13 @@
       "tree": "tree1_simple_factual",
       "refusalReason": null
     },
+    "children-whose-mothers-lived-within-about-2-km-0a86c2b1": {
+      "inputHash": "51d1667e9bf149dfc17c76075a826a9f24b2d7b9e4a4ca3c84f1d8830aaccb98",
+      "band": "contested",
+      "qualifier": "conflicting_evidence",
+      "tree": "tree1_simple_factual",
+      "refusalReason": null
+    },
     "fewer-than-100-of-the-world-s-richest-people-86c53337": {
       "inputHash": "40835ed9f52bbbedf6f49ddb18a636ed3426f9c5187c01e042454dbc7a0834a8",
       "band": "contested",
@@ -72,6 +79,13 @@
       "band": "contested",
       "qualifier": "insufficient_evidence",
       "tree": "tree1_simple_factual",
+      "refusalReason": null
+    },
+    "living-near-agricultural-pesticide-spraying-0356409e": {
+      "inputHash": "b8ab210b0721fe9a691a540ea8ed36609069dc2229587da5982dfaf4e2b0804f",
+      "band": "contested",
+      "qualifier": null,
+      "tree": "tree2_causal",
       "refusalReason": null
     },
     "people-use-only-about-10-of-their-brains-and-be6971e9": {
