@@ -9,6 +9,7 @@ Work towards a site that is far more visual and far calmer. F is built into the 
 | [approaches.md](approaches.md) | Each approach: idea, structure, bet and risk |
 | [prototypes/index.html](prototypes/index.html) | Try all six. Open it in a browser, works offline |
 | [judge-rubric.md](judge-rubric.md) | How they are judged. Committed before any design |
+| [readers/](readers/) | The hardest reader, and the smoking page built for him over four rounds |
 | [critiques/](critiques/) | What the judge said each round, unedited, and the answer |
 | [screens/](screens/), [measurements.json](measurements.json) | Phone photographs and checks, from `measure.cjs` |
 

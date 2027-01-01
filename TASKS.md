@@ -175,6 +175,15 @@ against.
   read strictly, smoking itself might not pass. The engine also reads only four fields for a cause claim and
   ignores its evidence lines, so nothing checks that the lines support those fields.
 
+- [ ] **R-21 · Three gaps in the smoking record that a hostile reader found** - *Content*
+  Found by testing `docs/ux/readers/` on 2027-01-01. Nothing in `data/` was changed.
+  1. "Smokers drink and do rough jobs too" is a fair other explanation and isn't among the rivals. Add it and score it.
+  2. "By 75, about 16 in 100" leaves out the study's condition: if nothing else kills them first (PMC27446). Both smoking
+     records and the live page say "had died of it". Fix the words.
+  3. Nobody has listed who paid for each study. Readers ask (goes with R-19).
+- [ ] **R-22 · Put the hardest-reader page in front of real people** - *Content*
+  An AI playing Ray is easier to win over than Ray. Three to five people who'd argue, on their own phones.
+
 - [ ] **R-13 · Validate the smoking records and the framing rule** — *Content*
   Two claims and seven sources, drafted by hand on 2026-12-27; several papers were read only in abstract or
   excerpt, as each record says. The framing rule is new: a cause claim must answer four questions (how much
