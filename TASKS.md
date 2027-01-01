@@ -175,6 +175,23 @@ against.
   read strictly, smoking itself might not pass. The engine also reads only four fields for a cause claim and
   ignores its evidence lines, so nothing checks that the lines support those fields.
 
+- [ ] **R-21 · Validate the two pesticide and autism records** — *Content*
+  Worked through on 2027-01-01 at the owner's request ("run do pesticides cause autism"). Both come out
+  **Contested**, by two separate routes: the pattern ties (one line for, one against, same grade and
+  count), and the cause claim would be Contested anyway because no discriminating criterion is met.
+  Three judgments to check, each of which decides the answer:
+  1. `von-ehrenstein-pesticides-autism-2019` marked N for the claim on both records, because it fits the
+     claim and the chance rival equally (about 66 tests, roughly three positive by chance, six found).
+     The `data check` rule caught this, not the session. It leaves the pattern resting on
+     `shelton-charge-pesticides-2014` alone.
+  2. The three nearness studies share `channelData: california-pur`, so they count once. That is what
+     makes the supporting side one cluster rather than three.
+  3. `different-families` and `not-the-chemical` both marked `more` plausible than the claim.
+  Nothing was read in full; every source was read in part.
+- [ ] **R-22 · Run the blind counter-steelman on the pesticide records** — *Methodology · Principle II*
+  Both records carry `counterAdversarialStatus: untested`. The case for the claim against its contrary
+  evidence (section 8) was written by the same session that graded everything, so it is not blind.
+
 - [ ] **R-13 · Validate the smoking records and the framing rule** — *Content*
   Two claims and seven sources, drafted by hand on 2026-12-27; several papers were read only in abstract or
   excerpt, as each record says. The framing rule is new: a cause claim must answer four questions (how much
