@@ -175,6 +175,25 @@ against.
   read strictly, smoking itself might not pass. The engine also reads only four fields for a cause claim and
   ignores its evidence lines, so nothing checks that the lines support those fields.
 
+- [ ] **R-21 · Validate the cooking oil record** — *Content*
+  Run on 2027-01-02 at the owner's request. Comes out **Doubtful (outweighed)**. Three judgments to check:
+  1. `de-alzaa-modern-olives-heating-2018` marked N for the claim. It is the source of the widely repeated
+     "extra virgin olive oil is the most stable cooking oil" line. Its authors are all from Modern Olives
+     Laboratory Services, owned by Cobram Estate Olives Limited, Australia's largest olive oil producer;
+     author Leandro Ravetti is that company's co-chief executive. Its result fits the claim and fits the
+     seller-ran-it rival equally, so it counts for neither. This is the call that decides the record.
+  2. `berasategi-avocado-olive-heating-2012` is graded on its abstract: the full text is paywalled. It is
+     the only clean line **for** the claim, and D1c is fired conservatively because the abstract does not
+     state how the oils were chosen. Opening the full text could change both.
+  3. The reading chosen is virgin against virgin. Grade decides the answer: in the 2024 study, virgin
+     avocado 11.4%, minimally refined 19.7%, refined 23.9%, virgin olive 18.5% polar compounds.
+- [ ] **R-22 · Check whether the avocado oil on sale is actually avocado oil** — *Content*
+  Flagged in section 11 of the cooking oil record as an adjacent claim that does not follow. UC Davis
+  reported at least 82% of US commercial avocado oil samples stale before expiry or mixed with other
+  oils, three labelled "pure" or "extra virgin" being near 100% soybean oil. A laboratory result for
+  virgin avocado oil says nothing about a bottle that is not virgin avocado oil. Worth its own record,
+  and it is what decides the practical question.
+
 - [ ] **R-13 · Validate the smoking records and the framing rule** — *Content*
   Two claims and seven sources, drafted by hand on 2026-12-27; several papers were read only in abstract or
   excerpt, as each record says. The framing rule is new: a cause claim must answer four questions (how much

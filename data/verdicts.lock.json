@@ -122,6 +122,13 @@
       "qualifier": "doubtful_no_surviving_support",
       "tree": "tree1_simple_factual",
       "refusalReason": null
+    },
+    "when-heated-to-frying-temperatures-virgin-olive-71e95bfa": {
+      "inputHash": "1602fa2559973befdce7d493169b5db6d44792931fd56b53928d37547bcfa984",
+      "band": "doubtful",
+      "qualifier": "doubtful_outweighed",
+      "tree": "tree1_simple_factual",
+      "refusalReason": null
     }
   }
 }
